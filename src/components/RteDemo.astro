@@ -1,0 +1,61 @@
+---
+// The published editor, driven by src/lib/rte-demo.ts. The markup is a still picture of what it writes.
+import releases from '../data/releases.json';
+import { demoHtml } from '../data/demo';
+---
+
+<div class="demo" data-rte-demo>
+  <div class="frame"><div class="still" set:html={demoHtml} /></div>
+  <p class="status">A still picture of the editor’s text.</p>
+  <div class="controls" hidden>
+    <button type="button" data-act="toggle">Pause demo</button>
+    <button type="button" data-act="restart">Restart demo</button>
+  </div>
+  <p class="note">The live demo is the published editor, {releases.rte.version}.</p>
+</div>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-rte-demo]');
+  if (stage) {
+    // The editor is fetched only when the demo is about to be seen.
+    const near = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      near.disconnect();
+      void import('../lib/rte-demo').then(({ mountDemo }) => mountDemo(stage));
+    }, { rootMargin: '200px' });
+    near.observe(stage);
+  }
+</script>
+
+<style>
+  .demo { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  /* The height the editor takes, held before it loads so the page below does not move. */
+  .frame { background: #17408B; padding: 10px; min-width: 0; min-height: 425px; display: flex; flex-direction: column; }
+  .frame > :global(*) { flex: 1; }
+  :global(:root[data-theme='dark']) .frame { background: #12306B; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .frame { background: #12306B; } }
+  .still { background: var(--rk-surface); color: var(--rk-fg); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .still :global(:is(h2, p, ul)) { margin: 0; }
+  .still :global(h2) { font-size: 1.25rem; }
+  .still :global(table) { border-collapse: collapse; }
+  .still :global(td) { border: 1px solid var(--rk-line); padding: 5px 9px; }
+  .status { font: 600 0.8rem var(--rk-font-mono); color: var(--rk-brass-ink); min-height: 1.5em; }
+  .note { color: var(--rk-muted); font-size: 0.85rem; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  /* Hidden controls keep their room, so showing them moves nothing. */
+  .controls[hidden] { visibility: hidden; }
+  button {
+    cursor: pointer; background: var(--rk-surface); color: var(--rk-fg); border: 1px solid var(--rk-line);
+    padding: 6px 12px; font: 600 0.82rem var(--rk-font-display);
+  }
+  /* The editor's content area keeps one height, so the page does not jump while the demo writes. */
+  .frame :global(.surface) { height: 300px; overflow: auto; }
+  .frame :global(.demo-glow) { outline: 3px solid #E0A850; outline-offset: -1px; background: #E0A850 !important; color: #10203F !important; box-shadow: 0 0 16px #E0A850; }
+  .frame :global(.surface > * + *) { margin-top: 8px; }
+  /* On a phone the toolbar is one row to swipe. It stays one row, so the text does not jump when the visitor takes over. */
+  @media (max-width: 699px) {
+    .frame :global([role='toolbar']) { flex-wrap: nowrap; overflow-x: auto; }
+    .frame :global([role='toolbar'] > *) { flex: 0 0 auto; flex-wrap: nowrap; }
+  }
+  @media (min-width: 700px) { .frame { min-height: 533px; } }
+</style>

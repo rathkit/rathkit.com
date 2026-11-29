@@ -2,6 +2,7 @@
 import Site from '../../layouts/Site.astro';
 import PackGraph from '../../components/PackGraph.astro';
 import NxGraph from '../../components/NxGraph.astro';
+import RteDemo from '../../components/RteDemo.astro';
 import releases from '../../data/releases.json';
 import { products, related, version, type Product } from '../../data/products';
 
@@ -13,7 +14,7 @@ interface Props {
 }
 const { product } = Astro.props;
 const others = related(product.slug);
-const demos = { rte: null, pack: PackGraph, 'nx-plugin': NxGraph };
+const demos = { rte: RteDemo, pack: PackGraph, 'nx-plugin': NxGraph };
 const Demo = demos[product.slug];
 const links = [
   product.verify && { href: product.verify, label: 'Verify a release' },
