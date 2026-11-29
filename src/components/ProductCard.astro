@@ -13,12 +13,15 @@ const { product, level: Heading = 'h2' } = Astro.props;
   <p class="tag">Beta · {version(product, releases)}</p>
   <Heading><a href={`/kit/${product.slug}/`}>{product.name}</a></Heading>
   <p class="summary">{product.summary}</p>
+  <ul class="parts" aria-label="Pieces">
+    {product.parts.map((part, i) => <li style={`animation-delay:${(0.2 + i * 0.18).toFixed(2)}s`}>{part}</li>)}
+  </ul>
   {product.docs && <p class="docs"><a href={product.docs}>{product.name} docs</a></p>}
 </article>
 
 <style>
   .card {
-    position: relative; background: var(--rk-surface); border: 1px solid var(--rk-line);
+    position: relative; overflow: hidden; background: var(--rk-surface); border: 1px solid var(--rk-line);
     padding: 22px; display: flex; flex-direction: column; gap: 10px;
   }
   .card:hover { border-color: var(--rk-mark); }
@@ -27,6 +30,13 @@ const { product, level: Heading = 'h2' } = Astro.props;
   .card a::after { content: ''; position: absolute; inset: 0; }
   .tag { font: 500 0.75rem var(--rk-font-mono); color: var(--rk-brass-ink); }
   .summary { color: var(--rk-muted); text-wrap: pretty; }
+  .parts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .parts li { font: 0.78rem var(--rk-font-mono); border: 1px solid var(--rk-line); background: var(--rk-sunk); padding: 4px 9px; }
+  /* The pieces fly in once. */
+  @media (prefers-reduced-motion: no-preference) {
+    .parts li { animation: piece-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  }
+  @keyframes piece-in { from { opacity: 0; transform: translateX(-60px); } }
   /* Above the card-wide link, so the docs link is its own target. */
   .docs { margin-top: auto; }
   .card .docs a { position: relative; z-index: 1; color: var(--rk-mark); text-decoration: underline; }

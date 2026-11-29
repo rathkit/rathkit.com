@@ -1,0 +1,78 @@
+---
+// Files flow into one build, unused code is left out, and an edit travels through as a hot update.
+const files = [
+  { name: 'app.tsx', y: 38, dy: 68, delay: 0 },
+  { name: 'editor.ts', y: 106, dy: 0, delay: 0.12 },
+  { name: 'styles.css', y: 174, dy: -68, delay: 0.24 },
+];
+---
+
+<div class="graph" data-motion>
+  <svg viewBox="0 0 360 240" role="img" aria-label="Source files flow into Pack, which writes the built app. Unused code is left out, and an edit travels through as a hot update.">
+    <path class="wires" d="M60 52L180 120M60 120H180M60 188L180 120M180 120H300" />
+    {files.map((file) => (
+      <g class="file" style={`--dy:${file.dy}px;animation-delay:${file.delay}s`}>
+        <rect x="16" y={file.y} width="88" height="28" />
+        <text x="60" y={file.y + 18}>{file.name}</text>
+      </g>
+    ))}
+    <g class="dead">
+      <rect x="124" y="188" width="92" height="26" />
+      <text x="170" y="205">unused()</text>
+    </g>
+    <text class="note" x="170" y="232">left out</text>
+    <g class="core">
+      <rect x="150" y="90" width="60" height="60" />
+      <text x="180" y="124">Pack</text>
+    </g>
+    <g class="out">
+      <rect x="262" y="98" width="82" height="44" />
+      <text x="303" y="124">app.js</text>
+    </g>
+    <circle class="pulse" cx="60" cy="52" r="6" />
+    <text class="hot" x="303" y="166">hot update</text>
+  </svg>
+  <button type="button" hidden>Pause animation</button>
+</div>
+
+<script>
+  import { startMotion } from '../lib/motion';
+  startMotion();
+</script>
+
+<style>
+  .graph { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  svg { display: block; width: 100%; height: auto; background: #17408B; overflow: hidden; }
+  :global(:root[data-theme='dark']) svg { background: #12306B; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) svg { background: #12306B; } }
+  text { font: 11px var(--rk-font-mono); text-anchor: middle; fill: #17408B; }
+  rect { fill: #fff; }
+  .wires { fill: none; stroke: #E0A850; stroke-opacity: 0.5; }
+  .dead rect { fill: none; stroke: #BFD0EA; stroke-dasharray: 4 3; }
+  .dead text, .note { fill: #BFD0EA; }
+  .core rect { fill: #E0A850; }
+  .core text { fill: #10203F; font-weight: 600; }
+  .core, .file { transform-box: fill-box; transform-origin: center; }
+  .pulse { fill: #fff; opacity: 0; }
+  .hot { fill: #E0A850; }
+  button {
+    cursor: pointer; background: var(--rk-surface); color: var(--rk-fg); border: 1px solid var(--rk-line);
+    padding: 4px 10px; font: 600 0.8rem var(--rk-font-display);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .play .file { animation: pack-file 8s cubic-bezier(0.6, 0, 0.3, 1) infinite both; }
+    .play .dead { animation: pack-dead 8s ease-in infinite both; }
+    .play .note { animation: pack-note 8s infinite both; }
+    .play .core { animation: pack-core 8s infinite both; }
+    .play .pulse { animation: pack-pulse 8s linear infinite both; }
+    .play .hot { animation: pack-hot 8s infinite both; }
+    .graph.play.paused * { animation-play-state: paused !important; }
+  }
+  /* Each file shrinks into the middle of Pack, then returns. */
+  @keyframes pack-file { 0%, 10% { transform: none; opacity: 1; } 34%, 40% { transform: translate(120px, var(--dy)) scale(0.2); opacity: 0; } 41% { transform: none; opacity: 0; } 52%, 100% { transform: none; opacity: 1; } }
+  @keyframes pack-dead { 0%, 12% { transform: none; opacity: 1; } 30%, 92% { transform: translateY(70px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  @keyframes pack-note { 0%, 18% { opacity: 0; } 28%, 55% { opacity: 1; } 65%, 100% { opacity: 0; } }
+  @keyframes pack-core { 0%, 30% { transform: scale(0.85); } 38% { transform: scale(1.12); } 44%, 100% { transform: none; } }
+  @keyframes pack-pulse { 0%, 60% { transform: none; opacity: 0; } 63% { transform: none; opacity: 1; } 72% { transform: translate(120px, 68px); opacity: 1; } 80% { transform: translate(240px, 68px); opacity: 1; } 84%, 100% { transform: translate(240px, 68px); opacity: 0; } }
+  @keyframes pack-hot { 0%, 78% { opacity: 0; } 83%, 94% { opacity: 1; } 100% { opacity: 0; } }
+</style>

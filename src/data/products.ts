@@ -16,6 +16,10 @@ export interface Product {
   verify?: string;
   repo: string;
   worksWith: ProductSlug[];
+  /** The pieces that flow onto the product's card. */
+  parts: string[];
+  /** What it does, from its published docs or README. */
+  features: { title: string; text: string }[];
 }
 
 export const products: readonly Product[] = [
@@ -30,6 +34,15 @@ export const products: readonly Product[] = [
     verify: '/docs/verify/',
     repo: 'https://github.com/rathkit/rte',
     worksWith: [],
+    parts: ['core', 'headless', 'element', 'themes'],
+    features: [
+      { title: 'Text and blocks', text: 'Formatting, headings, quotes, code, find and replace, and an HTML source view.' },
+      { title: 'Lists and tables', text: 'Nested and task lists. Tables with merged cells, column widths and header rows.' },
+      { title: 'Images and footnotes', text: 'Images checked by their content, captions, and footnotes that renumber themselves.' },
+      { title: 'Paste cleanup', text: 'Word processor markup is removed and nested lists are rebuilt.' },
+      { title: 'Markdown', text: 'Opt-in reading and writing of Markdown.' },
+      { title: 'Plugins', text: 'Features are plugins on the same public API that yours can use.' },
+    ],
   },
   {
     slug: 'pack',
@@ -42,6 +55,15 @@ export const products: readonly Product[] = [
     verify: '/docs/verify/',
     repo: 'https://github.com/rathkit/pack',
     worksWith: [],
+    parts: ['bundle', 'serve', 'analyze', 'migrate'],
+    features: [
+      { title: 'Bundles', text: 'JavaScript, TypeScript, JSX, JSON and CSS, with tree shaking, code splitting, minifying and source maps.' },
+      { title: 'HTML pages', text: 'Follows the scripts, style sheets and images a page names, and writes it again with the built files.' },
+      { title: 'Resolves like Node', text: 'Plus tsconfig paths, aliases, and the exports and imports maps of packages.' },
+      { title: 'Development server', text: 'Live reload and module replacement in the open page.' },
+      { title: 'Type declarations', text: 'Writes declaration files for your entries, using your project’s TypeScript.' },
+      { title: 'Plugins', text: 'Runs plugins written for other bundlers, from a Node process.' },
+    ],
   },
   {
     slug: 'nx-plugin',
@@ -52,6 +74,13 @@ export const products: readonly Product[] = [
     install: 'nx add @rathkit/nx-plugin',
     repo: 'https://github.com/rathkit/nx-plugin',
     worksWith: ['pack'],
+    parts: ['build', 'serve', 'watch', 'init'],
+    features: [
+      { title: 'Inferred tasks', text: 'A project with a rathkit.config file gets build and watch, and apps get serve.' },
+      { title: 'Cached builds', text: 'A repeated build with unchanged inputs is read from the Nx cache.' },
+      { title: 'Libraries', text: 'Library projects build ES module and CommonJS files.' },
+      { title: 'Targets by hand', text: 'Build and serve executors for targets written in project.json.' },
+    ],
   },
 ];
 

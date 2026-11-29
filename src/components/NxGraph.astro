@@ -1,0 +1,68 @@
+---
+// Nx finds a Pack project, its tasks appear, and a second build comes from the cache.
+const tasks = [
+  { name: 'build', x: 14 },
+  { name: 'serve', x: 134 },
+  { name: 'watch', x: 254 },
+];
+---
+
+<div class="graph" data-motion>
+  <svg viewBox="0 0 360 250" role="img" aria-label="Nx finds a Pack project and adds build, serve and watch tasks. A second build with unchanged inputs is read from the cache.">
+    <g class="wires">
+      <path class="wire" pathLength="100" d="M180 62V92H60V122" />
+      <path class="wire" pathLength="100" d="M180 62V122" />
+      <path class="wire" pathLength="100" d="M180 62V92H300V122" />
+    </g>
+    <g class="project">
+      <rect x="110" y="20" width="140" height="42" />
+      <text x="180" y="46">my-app</text>
+    </g>
+    {tasks.map((task, i) => (
+      <g class="task" style={`animation-delay:${(i * 0.2).toFixed(1)}s`}>
+        <rect x={task.x} y="122" width="92" height="40" />
+        <text x={task.x + 46} y="147">{task.name}</text>
+      </g>
+    ))}
+    <g class="cached">
+      <rect x="14" y="170" width="92" height="30" />
+      <text x="60" y="190">cached ✓</text>
+    </g>
+    <text class="found" x="180" y="224">tasks inferred from your project</text>
+    <text class="again" x="180" y="241">second build: from the cache</text>
+  </svg>
+  <button type="button" hidden>Pause animation</button>
+</div>
+
+<script>
+  import { startMotion } from '../lib/motion';
+  startMotion();
+</script>
+
+<style>
+  .graph { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  svg { display: block; width: 100%; height: auto; background: #17408B; overflow: hidden; }
+  :global(:root[data-theme='dark']) svg { background: #12306B; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) svg { background: #12306B; } }
+  text { font: 12px var(--rk-font-mono); text-anchor: middle; fill: #17408B; }
+  rect { fill: #fff; }
+  .wire { fill: none; stroke: #E0A850; stroke-width: 1.5; stroke-dasharray: 100; }
+  .cached rect { fill: #E0A850; }
+  .cached text { fill: #10203F; font-weight: 600; }
+  .found { fill: #BFD0EA; }
+  .again { fill: #E0A850; }
+  button {
+    cursor: pointer; background: var(--rk-surface); color: var(--rk-fg); border: 1px solid var(--rk-line);
+    padding: 4px 10px; font: 600 0.8rem var(--rk-font-display);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .play .wire { animation: nx-wire 8s infinite both; }
+    .play .task { animation: nx-task 8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both; }
+    .play .found { animation: nx-task 8s infinite both; }
+    .play .cached, .play .again { animation: nx-cached 8s infinite both; }
+    .graph.play.paused * { animation-play-state: paused !important; }
+  }
+  @keyframes nx-wire { 0%, 10% { stroke-dashoffset: 100; } 24%, 100% { stroke-dashoffset: 0; } }
+  @keyframes nx-task { 0%, 20% { opacity: 0; transform: translateY(-20px); } 32%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+  @keyframes nx-cached { 0%, 58% { opacity: 0; } 66%, 94% { opacity: 1; } 100% { opacity: 0; } }
+</style>

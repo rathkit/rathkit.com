@@ -1,5 +1,7 @@
 ---
 import Site from '../../layouts/Site.astro';
+import PackGraph from '../../components/PackGraph.astro';
+import NxGraph from '../../components/NxGraph.astro';
 import releases from '../../data/releases.json';
 import { products, related, version, type Product } from '../../data/products';
 
@@ -11,6 +13,8 @@ interface Props {
 }
 const { product } = Astro.props;
 const others = related(product.slug);
+const demos = { rte: null, pack: PackGraph, 'nx-plugin': NxGraph };
+const Demo = demos[product.slug];
 const links = [
   product.verify && { href: product.verify, label: 'Verify a release' },
   product.docs && { href: product.docs, label: 'Docs' },
@@ -31,6 +35,20 @@ const links = [
       <h1>{product.name}</h1>
       <p class="lede">{product.summary}</p>
     </header>
+
+    {Demo && <Demo />}
+
+    <section class="does">
+      <h2>What it does</h2>
+      <ul class="features">
+        {product.features.map((feature) => (
+          <li>
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
 
     {others.map((other) => (
       <section class="related">
@@ -69,5 +87,17 @@ const links = [
     margin: 0; background: var(--rk-sunk); border: 1px solid var(--rk-line); padding: 14px 16px;
     font: 0.85rem/1.6 var(--rk-font-mono); white-space: pre-wrap; overflow-wrap: anywhere;
   }
+  .does { display: flex; flex-direction: column; gap: 14px; overflow-x: clip; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+  .features li { background: var(--rk-surface); border: 1px solid var(--rk-line); border-top: 3px solid var(--rk-brass); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .features h3 { font-size: 1rem; }
+  .features p { color: var(--rk-muted); text-wrap: pretty; }
+  /* Each feature slides into place as it scrolls into view. It is never hidden, and browsers without scroll timelines show it still. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .features li { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    }
+  }
+  @keyframes reveal { from { opacity: 0.25; transform: translateX(-32px); } }
   ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
 </style>

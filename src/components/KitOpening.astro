@@ -13,7 +13,7 @@ const grid = [
 ].join('');
 ---
 
-<div class="opening">
+<div class="opening" data-motion>
   <svg
     viewBox={`0 0 360 ${height}`}
     role="group"
@@ -55,24 +55,8 @@ const grid = [
 </div>
 
 <script>
-  const opening = document.querySelector<HTMLElement>('.opening');
-  const button = opening?.querySelector('button');
-  if (opening && button && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    let stopped = false;
-    let seen = true;
-    const apply = () => opening.classList.toggle('paused', stopped || !seen);
-    opening.classList.add('play');
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      stopped = !stopped;
-      button.textContent = stopped ? 'Play animation' : 'Pause animation';
-      apply();
-    });
-    new IntersectionObserver(([entry]) => {
-      seen = !!entry?.isIntersecting;
-      apply();
-    }).observe(opening);
-  }
+  import { startMotion } from '../lib/motion';
+  startMotion();
 </script>
 
 <style>
