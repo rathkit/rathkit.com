@@ -41,6 +41,10 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Build
         run: pnpm build
+      - name: Check the built site
+        run: pnpm check
+      - name: Test
+        run: pnpm test
       - name: Upload over FTPS
         if: ${{ env.FTP_HOST != '' && env.FTP_USER != '' && env.FTP_PASSWORD != '' }}
         run: |
