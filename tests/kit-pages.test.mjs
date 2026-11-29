@@ -26,3 +26,9 @@ test('Pack and the Nx plugin link to each other', () => {
   assert.ok(main('kit/nx-plugin').includes('href="/kit/pack/"'));
 });
 test('the menu leads to the kit', () => assert.match(page(''), /href="\/kit\/"[^>]*>The kit</));
+test('each kit page has its own social card', () => {
+  for (const [path, card] of [['kit', 'kit.png'], ...products.map((p) => [`kit/${p.slug}`, `kit-${p.slug}.png`])]) {
+    assert.ok(page(path).includes(`property="og:image" content="https://rathkit.com/og/${card}"`), card);
+    assert.ok(existsSync(`dist/og/${card}`), `${card} missing`);
+  }
+});

@@ -19,7 +19,12 @@ const links = [
 ].filter((link) => !!link);
 ---
 
-<Site title={`${product.name} · Rathkit`} description={`${product.name}: ${product.summary} In beta.`}>
+<Site
+  title={`${product.name} · Rathkit`}
+  description={`${product.name}: ${product.summary} In beta.`}
+  og={`kit-${product.slug}.png`}
+  ogAlt={`rathkit. ${product.name}. ${product.summary}`}
+>
   <div class="product">
     <header class="intro">
       <p class="tag">Beta · {version(product, releases)}</p>
