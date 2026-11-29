@@ -1,7 +1,7 @@
 // Reads the built site: run `pnpm build` first.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const releases = JSON.parse(readFileSync('src/data/releases.json', 'utf8'));
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
@@ -28,4 +28,12 @@ test('the editor is loaded only when needed', () => {
 test('swiping past the editor does not stop the demo', () => {
   const source = readFileSync('src/lib/rte-demo.ts', 'utf8');
   assert.ok(!/pointerdown|touchstart/.test(source), 'taking over must wait for a click, a key or focus');
+});
+test('every button the demo lights is a toolbar item of the installed editor', () => {
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+  const dist = ['core', 'ui'].flatMap((n) => walk(`node_modules/@rathkit/rte-${n}/dist`)).filter((f) => f.endsWith('.js'));
+  const editor = dist.map((f) => readFileSync(f, 'utf8')).join('\n');
+  const lit = [...readFileSync('src/lib/rte-demo.ts', 'utf8').matchAll(/step\('[^']+', '([a-z-]+)'\)/g)].map((m) => m[1]);
+  assert.ok(lit.length >= 6);
+  for (const item of lit) assert.ok(editor.includes(`id: "${item}"`), `no toolbar item "${item}"`);
 });

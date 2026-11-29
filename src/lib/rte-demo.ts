@@ -101,7 +101,7 @@ export function mountDemo(stage: HTMLElement): void {
       await wait(400);
       editor.engine.setSelection({ anchor: caret, focus: caret });
       await enter();
-      await step('Bulleted list', 'bulleted-list');
+      await step('Bulleted list', 'list-bulleted');
       command('list.bulleted');
       await type('Faster paste');
       await enter();
