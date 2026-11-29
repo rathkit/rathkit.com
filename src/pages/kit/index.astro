@@ -1,0 +1,27 @@
+---
+import Site from '../../layouts/Site.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products } from '../../data/products';
+---
+
+<Site
+  title="The kit · Rathkit"
+  description="The Rathkit kit: every library and tool, with its current beta version, install command and docs."
+>
+  <section class="kit">
+    <h1>The kit</h1>
+    <p class="lede">Libraries and tools from Rathkit.</p>
+    <div class="cards">
+      {products.map((p) => <ProductCard product={p} />)}
+      <div class="next"><h2>What's next</h2><p>Room for the next piece of the kit.</p></div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .kit { max-width: 1080px; margin: 0 auto; padding: 56px 16px 0; display: flex; flex-direction: column; gap: 24px; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; line-height: 1.05; }
+  .lede { font-size: 1.15rem; color: var(--rk-muted); }
+  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+  .next { border: 1px dashed var(--rk-muted); padding: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--rk-muted); }
+</style>

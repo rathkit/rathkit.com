@@ -1,0 +1,68 @@
+---
+import Site from '../../layouts/Site.astro';
+import releases from '../../data/releases.json';
+import { products, related, version, type Product } from '../../data/products';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+const others = related(product.slug);
+const links = [
+  product.verify && { href: product.verify, label: 'Verify a release' },
+  product.docs && { href: product.docs, label: 'Docs' },
+  { href: product.repo, label: 'GitHub' },
+  { href: 'https://discord.gg/A5VBxgPaex', label: 'Discord' },
+].filter((link) => !!link);
+---
+
+<Site title={`${product.name} · Rathkit`} description={`${product.name}: ${product.summary} In beta.`}>
+  <div class="product">
+    <header class="intro">
+      <p class="tag">Beta · {version(product, releases)}</p>
+      <h1>{product.name}</h1>
+      <p class="lede">{product.summary}</p>
+    </header>
+
+    {others.map((other) => (
+      <section class="related">
+        {other.slug === 'nx-plugin' ? (
+          <>
+            <h2>Using Nx?</h2>
+            <p>The Rathkit Nx plugin adds build, serve and watch tasks for {product.name} projects.</p>
+            <pre tabindex="0"><code>{other.install}</code></pre>
+          </>
+        ) : (
+          <>
+            <h2>Works with</h2>
+            <p>{other.summary}</p>
+          </>
+        )}
+        <p><a href={`/kit/${other.slug}/`}>About {other.slug === 'nx-plugin' ? 'the plugin' : other.name}</a></p>
+      </section>
+    ))}
+
+    <section class="install">
+      <h2>Install</h2>
+      <pre tabindex="0"><code>{product.install}</code></pre>
+      <ul>{links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+    </section>
+  </div>
+</Site>
+
+<style>
+  .product { max-width: 760px; margin: 0 auto; padding: 56px 16px 0; display: flex; flex-direction: column; gap: 40px; }
+  .intro, .related, .install { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  h1 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 800; line-height: 1.02; }
+  .tag { font: 500 0.75rem var(--rk-font-mono); color: var(--rk-brass-ink); }
+  .lede { font-size: 1.15rem; color: var(--rk-muted); text-wrap: pretty; }
+  .related { background: var(--rk-surface); border: 1px solid var(--rk-line); padding: 22px; }
+  pre {
+    margin: 0; background: var(--rk-sunk); border: 1px solid var(--rk-line); padding: 14px 16px;
+    font: 0.85rem/1.6 var(--rk-font-mono); white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
+</style>

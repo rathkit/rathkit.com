@@ -1,0 +1,29 @@
+---
+import releases from '../data/releases.json';
+import { version, type Product } from '../data/products';
+
+interface Props {
+  product: Product;
+  level?: 'h2' | 'h3';
+}
+const { product, level: Heading = 'h2' } = Astro.props;
+---
+
+<article class="card">
+  <p class="tag">Beta · {version(product, releases)}</p>
+  <Heading><a href={`/kit/${product.slug}/`}>{product.name}</a></Heading>
+  <p class="summary">{product.summary}</p>
+</article>
+
+<style>
+  .card {
+    position: relative; background: var(--rk-surface); border: 1px solid var(--rk-line);
+    padding: 22px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card:hover { border-color: var(--rk-mark); }
+  .card a { color: var(--rk-fg); text-decoration: none; }
+  /* The whole card is the link's target. */
+  .card a::after { content: ''; position: absolute; inset: 0; }
+  .tag { font: 500 0.75rem var(--rk-font-mono); color: var(--rk-brass-ink); }
+  .summary { color: var(--rk-muted); text-wrap: pretty; }
+</style>

@@ -1,0 +1,28 @@
+// Reads the built site: run `pnpm build` first.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { products, version } from '../src/data/products.ts';
+
+const releases = JSON.parse(readFileSync('src/data/releases.json', 'utf8'));
+const page = (p) => readFileSync(join('dist', p, 'index.html'), 'utf8');
+
+test('the overview lists every product', () => {
+  const html = page('kit');
+  for (const p of products) assert.ok(html.includes(`href="/kit/${p.slug}/"`), p.slug);
+});
+test('no page for anything unbuilt', () => assert.ok(!existsSync('dist/kit/next')));
+test('a product page shows its version and install command', () => {
+  for (const p of products) {
+    const html = page(`kit/${p.slug}`);
+    assert.ok(html.includes(version(p, releases)), `${p.slug} version`);
+    assert.ok(html.includes(p.install), `${p.slug} install`);
+  }
+});
+test('Pack and the Nx plugin link to each other', () => {
+  const main = (p) => page(p).match(/<main\b[\s\S]*?<\/main>/)[0];
+  assert.ok(main('kit/pack').includes('href="/kit/nx-plugin/"'));
+  assert.ok(main('kit/nx-plugin').includes('href="/kit/pack/"'));
+});
+test('the menu leads to the kit', () => assert.match(page(''), /href="\/kit\/"[^>]*>The kit</));
