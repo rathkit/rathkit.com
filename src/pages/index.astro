@@ -1,5 +1,8 @@
 ---
 import Site from '../layouts/Site.astro';
+import KitOpening from '../components/KitOpening.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products } from '../data/products';
 ---
 
 <Site
@@ -9,16 +12,22 @@ import Site from '../layouts/Site.astro';
   <section class="hero">
     <p class="eyebrow">Rathkit · RTE and Pack betas on npm</p>
     <h1>Built from scratch.<br />Ships with nothing else.</h1>
+    <div class="art"><KitOpening /></div>
     <p class="lede">
       Rathkit builds libraries and tools with no runtime dependencies. So far there is
-      RTE, a rich text editor with first-party wrappers for the major frameworks, and
-      Pack, a JavaScript and TypeScript bundler written in Rust. Open source, with paid
-      premium options for RTE.
+      RTE, a rich text editor with first-party wrappers for the major frameworks, Pack,
+      a JavaScript and TypeScript bundler written in Rust, and an Nx plugin for Pack.
+      Open source, with paid premium options for RTE.
     </p>
     <div class="cta">
       <a class="btn" href="/docs/">Read the docs</a>
       <a class="btn o" href="https://github.com/rathkit">View on GitHub</a>
     </div>
+  </section>
+
+  <section class="kit" aria-labelledby="kit-h">
+    <h2 id="kit-h">The kit</h2>
+    <div class="cards">{products.map((p) => <ProductCard product={p} level="h3" />)}</div>
   </section>
 
   <section class="proof" aria-labelledby="proof-h">
@@ -58,8 +67,21 @@ import Site from '../layouts/Site.astro';
 </Site>
 
 <style>
-  .hero, .proof, .points { max-width: 1080px; margin: 0 auto; padding-inline: 16px; }
-  .hero { padding-top: 56px; display: flex; flex-direction: column; gap: 24px; }
+  .hero, .kit, .proof, .points { max-width: 1080px; margin: 0 auto; padding-inline: 16px; }
+  /* The opening is seen without scrolling: under the headline on a phone, beside the text on a wide screen. */
+  .hero { padding-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+  @media (min-width: 700px) { .hero { padding-top: 48px; gap: 24px; } }
+  @media (min-width: 900px) {
+    .hero {
+      display: grid; column-gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+      grid-template-areas: 'eyebrow eyebrow' 'title title' 'lede art' 'cta art'; grid-template-rows: auto auto auto 1fr;
+    }
+    .eyebrow { grid-area: eyebrow; }
+    h1 { grid-area: title; }
+    .lede { grid-area: lede; }
+    .cta { grid-area: cta; align-self: start; }
+    .art { grid-area: art; }
+  }
   .eyebrow { font: 500 0.75rem var(--rk-font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--rk-brass-ink); }
   h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); font-weight: 800; line-height: 1.02; }
   .lede { font-size: 1.15rem; color: var(--rk-muted); max-width: 66ch; text-wrap: pretty; }
@@ -71,6 +93,8 @@ import Site from '../layouts/Site.astro';
   }
   .btn.o { background: transparent; color: var(--rk-fg); border-color: var(--rk-line); }
   .btn:hover { filter: brightness(1.08); }
+  .kit { padding-top: 72px; display: flex; flex-direction: column; gap: 16px; }
+  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
   .proof { padding-top: 56px; display: flex; flex-direction: column; gap: 16px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .code {

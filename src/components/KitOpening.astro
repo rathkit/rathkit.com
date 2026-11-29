@@ -1,0 +1,126 @@
+---
+// The home page opening: a crowded tree falls away, three pieces fly in and form the mark, and the products drop out.
+// The markup is the final frame. Motion is added only by the .play class, which the script sets when motion is welcome.
+import { products } from '../data/products';
+import { depNodes, layoutTiles } from '../lib/opening';
+
+const tree = depNodes();
+const { tiles, wires, height } = layoutTiles(products.length + 1);
+const cells = tiles.map((tile, i) => ({ ...tile, product: products[i], delay: `${(i * 0.15).toFixed(2)}s` }));
+const grid = [
+  ...Array.from({ length: Math.floor(height / 40) }, (_, i) => `M0 ${(i + 1) * 40}H360`),
+  ...Array.from({ length: 8 }, (_, i) => `M${(i + 1) * 40} 0V${height}`),
+].join('');
+---
+
+<div class="opening">
+  <svg
+    viewBox={`0 0 360 ${height}`}
+    role="group"
+    aria-label="A crowded dependency tree falls away, three pieces form the Rathkit mark, and the products of the kit appear."
+  >
+    <path class="grid" d={grid} aria-hidden="true" />
+    <g aria-hidden="true">
+      {tree.map((node) => (
+        <g class="dep" style={`animation-delay:${node.delay}s`}>
+          <path class="branch" d={`M180 110L${node.x} ${node.y}`} />
+          <rect class="leaf" x={node.x - 5} y={node.y - 5} width="10" height="10" />
+        </g>
+      ))}
+    </g>
+    <g transform="translate(120 20) scale(2.3)" aria-hidden="true">
+      <g class="piece leg"><polygon class="gold" points="22,24 30,24 44,42 35,42" /></g>
+      <g class="piece stem"><rect class="white" x="8" y="6" width="8" height="36" /></g>
+      <g class="piece bowl"><path class="white" d="M15.8 6H26A12 12 0 0 1 26 30H15.8V22H26A4 4 0 0 0 26 14H15.8Z" /></g>
+    </g>
+    <text class="empty" x="180" y="148" text-anchor="middle">dependencies: (empty)</text>
+    <g aria-hidden="true">{wires.map((d) => <path class="wire" pathLength="100" d={d} />)}</g>
+    {cells.map((cell) =>
+      cell.product ? (
+        <a class="tile" href={`/kit/${cell.product.slug}/`} style={`animation-delay:${cell.delay}`}>
+          <rect x={cell.x} y={cell.y} width={cell.w} height={cell.h} />
+          <text class="name" x={cell.x + 12} y={cell.y + 25}>{cell.product.name}</text>
+          <text class="what" x={cell.x + 12} y={cell.y + 44}>{cell.product.tile}</text>
+        </a>
+      ) : (
+        <g class="tile open" style={`animation-delay:${cell.delay}`}>
+          <rect x={cell.x} y={cell.y} width={cell.w} height={cell.h} />
+          <text class="plus" x={cell.x + 72} y={cell.y + 27} text-anchor="middle">+</text>
+          <text class="soon" x={cell.x + 72} y={cell.y + 46} text-anchor="middle">what's next</text>
+        </g>
+      ),
+    )}
+  </svg>
+  <button type="button" hidden>Pause animation</button>
+</div>
+
+<script>
+  const opening = document.querySelector<HTMLElement>('.opening');
+  const button = opening?.querySelector('button');
+  if (opening && button && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    let stopped = false;
+    let seen = true;
+    const apply = () => opening.classList.toggle('paused', stopped || !seen);
+    opening.classList.add('play');
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      stopped = !stopped;
+      button.textContent = stopped ? 'Play animation' : 'Pause animation';
+      apply();
+    });
+    new IntersectionObserver(([entry]) => {
+      seen = !!entry?.isIntersecting;
+      apply();
+    }).observe(opening);
+  }
+</script>
+
+<style>
+  .opening { max-width: 520px; width: 100%; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  svg { display: block; width: 100%; height: auto; background: #17408B; overflow: hidden; }
+  :global(:root[data-theme='dark']) svg { background: #12306B; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) svg { background: #12306B; } }
+  text { font-family: var(--rk-font-mono); fill: #fff; }
+  .grid { stroke: #fff; stroke-opacity: 0.08; fill: none; }
+  .branch { stroke: #fff; stroke-opacity: 0.16; }
+  .leaf { fill: #BFD0EA; }
+  .dep { opacity: 0; }
+  .gold { fill: #E0A850; }
+  .white { fill: #fff; }
+  .empty { font-size: 13px; fill: #E0A850; }
+  .wire { fill: none; stroke: #E0A850; stroke-width: 1.5; stroke-dasharray: 100; }
+  .piece { transform-box: fill-box; transform-origin: center; }
+  .tile rect { fill: #fff; }
+  .name { font-size: 16px; font-weight: 600; fill: #17408B; }
+  .what { font-size: 10px; fill: #52607D; }
+  a:hover rect, a:focus-visible rect { stroke: #E0A850; stroke-width: 3; }
+  a:focus-visible { outline: none; }
+  .open rect { fill: none; stroke: #fff; stroke-dasharray: 5 4; }
+  .plus { font-size: 20px; }
+  .soon { font-size: 10px; fill: #BFD0EA; }
+  button {
+    cursor: pointer; background: var(--rk-surface); color: var(--rk-fg); border: 1px solid var(--rk-line);
+    padding: 4px 10px; font: 600 0.8rem var(--rk-font-display);
+  }
+
+  /* One 12 second timeline. */
+  @media (prefers-reduced-motion: no-preference) {
+    .play .dep { animation: kit-fall 12s ease-in infinite both; }
+    .play .piece { animation-duration: 12s; animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); animation-iteration-count: infinite; animation-fill-mode: both; }
+    .play .stem { animation-name: kit-stem; }
+    .play .bowl { animation-name: kit-bowl; }
+    .play .leg { animation-name: kit-leg; }
+    .play .empty { animation: kit-empty 12s infinite both; }
+    .play .wire { animation: kit-wire 12s infinite both; }
+    .play .tile { animation: kit-tile 12s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both; }
+    .opening.play.paused * { animation-play-state: paused !important; }
+  }
+  @keyframes kit-fall { 0%, 2% { opacity: 0; transform: none; } 8%, 18% { opacity: 0.85; transform: none; } 34%, 100% { opacity: 0; transform: translateY(120px); } }
+  /* Each piece waits outside the frame, then flies in once the tree has gone. */
+  @keyframes kit-stem { 0%, 30% { opacity: 1; transform: translate(-90px, 0); } 46%, 93% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+  @keyframes kit-bowl { 0%, 34% { opacity: 1; transform: translate(0, -70px) rotate(-60deg); } 50%, 93% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+  @keyframes kit-leg { 0%, 38% { opacity: 1; transform: translate(100px, 60px) rotate(40deg); } 54%, 93% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+  @keyframes kit-empty { 0%, 56% { opacity: 0; } 62%, 93% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes kit-wire { 0%, 62% { stroke-dashoffset: 100; opacity: 1; } 72%, 93% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes kit-tile { 0%, 68% { opacity: 0; transform: translateY(-30px); } 77%, 93% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+</style>
