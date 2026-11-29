@@ -12,6 +12,8 @@ export interface Product {
   /** The key in releases.json. */
   release: 'rte' | 'pack' | 'nx';
   install: string;
+  /** Where the install commands apply and what they were run with. */
+  installNote?: string;
   docs?: string;
   verify?: string;
   repo: string;
@@ -71,7 +73,9 @@ export const products: readonly Product[] = [
     tile: 'Pack in Nx',
     summary: 'Rathkit Pack in Nx workspaces.',
     release: 'nx',
-    install: 'nx add @rathkit/nx-plugin',
+    install: 'pnpm add -D @rathkit/nx-plugin@next @rathkit/pack@next\npnpm nx g @rathkit/nx-plugin:init',
+    installNote:
+      'In an existing Nx workspace. Run on Linux with pnpm 12.14.0, Nx 23.3.3 and 24.1.0, and plugin 0.1.0-beta.1.',
     repo: 'https://github.com/rathkit/nx-plugin',
     worksWith: ['pack'],
     parts: ['build', 'serve', 'watch', 'init'],

@@ -80,3 +80,8 @@ If a repository does not show that button, email
 applies to every Rathkit repository, including Pack.
 
 Please do not post suspected vulnerabilities in public issues.
+
+## Published advisories
+
+- RTE: [GHSA-9mwr-pxj2-w3h9](https://github.com/rathkit/rte/security/advisories/GHSA-9mwr-pxj2-w3h9).
+  Upgrade to `0.3.0-beta.1` or later.

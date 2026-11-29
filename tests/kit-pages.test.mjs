@@ -39,3 +39,9 @@ test('the overview cards link to each product page and its docs', () => {
 });
 test('the Nx card on Pack says which projects are served', () =>
   assert.match(page('kit/pack').replace(/\s+/g, ' '), /adds build and watch tasks to projects with a rathkit\.config file, and serve to apps/));
+test('both pages that show the Nx install say what it was run with', () => {
+  const { installNote } = products.find((p) => p.slug === 'nx-plugin');
+  for (const path of ['kit/nx-plugin', 'kit/pack']) assert.ok(installNote && page(path).includes(installNote), path);
+});
+test('the security page links the published RTE advisory', () =>
+  assert.ok(page('docs/security').includes('href="https://github.com/rathkit/rte/security/advisories/GHSA-9mwr-pxj2-w3h9"')));

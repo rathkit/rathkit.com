@@ -16,3 +16,12 @@ test('related works both ways', () => {
   assert.deepEqual(related('nx-plugin').map((p) => p.slug), ['pack']);
   assert.deepEqual(related('rte'), []);
 });
+// `nx add` fails on pnpm while the plugin's Pack peer resolves to a placeholder, so the page shows the route that was run.
+test('the Nx plugin install is the tested pnpm route', () => {
+  const nx = products.find((p) => p.slug === 'nx-plugin');
+  assert.deepEqual(nx.install.split('\n'), [
+    'pnpm add -D @rathkit/nx-plugin@next @rathkit/pack@next',
+    'pnpm nx g @rathkit/nx-plugin:init',
+  ]);
+  assert.match(nx.installNote, /existing Nx workspace/);
+});
