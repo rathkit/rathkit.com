@@ -13,6 +13,7 @@ const { product, level: Heading = 'h2' } = Astro.props;
   <p class="tag">Beta · {version(product, releases)}</p>
   <Heading><a href={`/kit/${product.slug}/`}>{product.name}</a></Heading>
   <p class="summary">{product.summary}</p>
+  {product.docs && <p class="docs"><a href={product.docs}>{product.name} docs</a></p>}
 </article>
 
 <style>
@@ -26,4 +27,8 @@ const { product, level: Heading = 'h2' } = Astro.props;
   .card a::after { content: ''; position: absolute; inset: 0; }
   .tag { font: 500 0.75rem var(--rk-font-mono); color: var(--rk-brass-ink); }
   .summary { color: var(--rk-muted); text-wrap: pretty; }
+  /* Above the card-wide link, so the docs link is its own target. */
+  .docs { margin-top: auto; }
+  .card .docs a { position: relative; z-index: 1; color: var(--rk-mark); text-decoration: underline; }
+  .card .docs a::after { content: none; }
 </style>

@@ -32,3 +32,10 @@ test('each kit page has its own social card', () => {
     assert.ok(existsSync(`dist/og/${card}`), `${card} missing`);
   }
 });
+test('the overview cards link to each product page and its docs', () => {
+  const html = page('kit');
+  for (const p of products.filter((p) => p.docs)) assert.match(html, new RegExp(`<a[^>]*href="${p.docs}"`), p.slug);
+  assert.ok(!html.includes('install command'));
+});
+test('the Nx card on Pack says which projects are served', () =>
+  assert.match(page('kit/pack').replace(/\s+/g, ' '), /adds build and watch tasks to projects with a rathkit\.config file, and serve to apps/));
