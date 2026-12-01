@@ -45,3 +45,6 @@ test('both pages that show the Nx install say what it was run with', () => {
 });
 test('the security page links the published RTE advisory', () =>
   assert.ok(page('docs/security').includes('href="https://github.com/rathkit/rte/security/advisories/GHSA-9mwr-pxj2-w3h9"')));
+test('both pages say what to do when pnpm blocks the Nx install script', () => {
+  for (const path of ['kit/nx-plugin', 'kit/pack']) assert.ok(page(path).includes('ERR_PNPM_IGNORED_BUILDS'), path);
+});
