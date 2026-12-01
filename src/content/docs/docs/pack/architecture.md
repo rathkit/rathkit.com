@@ -93,8 +93,9 @@ pieces share are chosen once for the whole bundle ([`src/minify/fragments.rs`](h
 ### Build time
 
 - Threads are used where the work repays starting them ([`src/par.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/par.rs#L15)).
-- Scope analysis happens during the parse, and later stages reuse the linker's table instead of reading import syntax again.
-- Editing the source text avoids printing every module from its tree.
+- Scope analysis happens during the parse ([`src/semantic.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/semantic.rs#L611)), and later stages reuse the linker's table instead of
+  reading import syntax again ([`src/link.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/link.rs#L71)).
+- Editing the source text avoids printing every module from its tree ([`src/bundle.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/bundle.rs)).
 - A one-time build with nothing left to do ends without freeing its trees and text piece by piece; the operating system takes the
   memory back ([`src/main.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/main.rs#L2486)).
 - `RATHKIT_CACHE=on` keeps what the minifier made of a chunk between runs. An entry is used only when everything it depends on
@@ -112,8 +113,8 @@ pieces share are chosen once for the whole bundle ([`src/minify/fragments.rs`](h
 
 ### Output size
 
-- One scope for each output file removes the wrapper code between ES modules.
-- Tree shaking works on top-level statements and follows imports to the declaration.
+- One scope for each output file removes the wrapper code between ES modules ([`src/bundle.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/bundle.rs)).
+- Tree shaking works on top-level statements and follows imports to the declaration ([`src/shake.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/shake.rs)).
 - The minifier shortens local names and rewrites syntax into shorter forms that mean the same ([`src/compress.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/compress.rs)).
 
 ### Watching and the development server
@@ -122,9 +123,10 @@ Watch mode runs the same pipeline again and keeps what it can from the last buil
 
 - In a build without plugins, a module whose file has not changed is not read or parsed again ([`src/graph.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/graph.rs#L104)).
 - On Linux, file changes come from the kernel's file events, so unchanged files do not need to be looked at, and imports already
-  resolved stay resolved until a file is added, removed or renamed ([`src/watch.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/watch.rs)). macOS and Windows poll.
+  resolved stay resolved until a file is added, removed or renamed ([`src/watch.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/watch.rs), [`src/graph.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/graph.rs#L136),
+  [`src/graph.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/graph.rs#L161)). macOS and Windows poll.
 - What bundle writing worked out for an unchanged module, and each minified piece that would come out the same, are used again
-  ([`src/minify/fragments.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/minify/fragments.rs#L265)).
+  ([`src/bundle.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/bundle.rs#L457), [`src/minify/fragments.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/minify/fragments.rs#L265)).
 
 A test compares the output of such a rebuild with a fresh build ([`tools/run-rebuild.mjs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/tools/run-rebuild.mjs)).
 
@@ -147,10 +149,10 @@ Open issues, as of 2026-12-01. Each says how it will be judged done.
 | Some output still holds code nothing needs | Drop more inside function bodies and behind values that never change, measured on every benchmark project | [#190](https://github.com/rathkit/pack/issues/190) | 0.6.0-beta.0 |
 | Small functions are not inlined across modules | Shrink the list of projects where the output is larger than it could be, one case at a time | [#126](https://github.com/rathkit/pack/issues/126) | 0.6.0-beta.0 |
 | Some minifier rewrites are not done, such as removing dead parameters and turning `if` chains into `switch` | Measure each and keep only those that shrink output | [#127](https://github.com/rathkit/pack/issues/127) | 0.6.0-beta.0 |
-| Some rebuilds in watch mode take longer than they should | Find the cause on the affected projects first | [#177](https://github.com/rathkit/pack/issues/177) | 0.7.0-beta.0 |
-| Hot updates are slow, most of all on a project with many modules | Look first at what the development server does after the rebuild | [#178](https://github.com/rathkit/pack/issues/178) | 0.7.0-beta.0 |
-| The development server starts slowly on some projects | Find the cause; a persistent cache is one candidate | [#179](https://github.com/rathkit/pack/issues/179) | 0.7.0-beta.0 |
-| The development server uses much memory on a large project | Profile it and record the cause | [#204](https://github.com/rathkit/pack/issues/204) | Not scheduled |
+| Rebuild time in watch mode on some projects | Find the cause on the affected projects first | [#177](https://github.com/rathkit/pack/issues/177) | 0.7.0-beta.0 |
+| Hot update latency, most of all on a project with many modules | Look first at what the development server does after the rebuild | [#178](https://github.com/rathkit/pack/issues/178) | 0.7.0-beta.0 |
+| Development server start on some projects | Find the cause; a persistent cache is one candidate | [#179](https://github.com/rathkit/pack/issues/179) | 0.7.0-beta.0 |
+| Development server memory on a large project | Profile it and record the cause | [#204](https://github.com/rathkit/pack/issues/204) | Not scheduled |
 
 Two known limits are choices for now: one very large module is parsed on one thread
 ([why](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/docs/single-module-parse.md)), and file change events are used on Linux only.
