@@ -1,0 +1,26 @@
+// Reads the built site: run `pnpm build` first.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { llmsText } from '../src/lib/llms.ts';
+
+const releases = JSON.parse(readFileSync('src/data/releases.json', 'utf8'));
+const parts = { intro: 'Intro {{version}}', packages: 'Table', sections: { 'rte-core': '## Using with a coding agent\n\ncore text' }, checked: '1.0.0' };
+
+test('the file names the published editor version and what not to start from', () => {
+  const text = readFileSync('dist/llms.txt', 'utf8');
+  assert.ok(text.startsWith('# Rathkit'));
+  assert.ok(text.includes(releases.rte.version));
+  assert.ok(text.includes('@rathkit/rte-core@next'));
+  assert.ok(text.includes('beta'));
+  assert.ok(!/rte-server|ai[- ]first|\{\{/i.test(text));
+});
+test('the copied sections are shown for the version they were checked against', () => {
+  const text = llmsText('1.0.0', parts);
+  assert.ok(text.includes('core text') && text.includes('Intro 1.0.0'));
+});
+test('for any other version it links that release instead of showing old text', () => {
+  const text = llmsText('2.0.0', parts);
+  assert.ok(!text.includes('core text'));
+  assert.ok(text.includes('https://github.com/rathkit/rte/blob/v2.0.0/packages/rte-core/README.md'));
+});
