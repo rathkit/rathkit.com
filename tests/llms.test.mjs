@@ -24,3 +24,6 @@ test('for any other version it links that release instead of showing old text', 
   assert.ok(!text.includes('core text'));
   assert.ok(text.includes('https://github.com/rathkit/rte/blob/v2.0.0/packages/rte-core/README.md'));
 });
+test('no section claims an agent can skip the compiled code', () => {
+  assert.ok(!readFileSync('dist/llms.txt', 'utf8').includes('without reading its compiled code'));
+});
