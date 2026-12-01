@@ -20,6 +20,7 @@ const Demo = demos[product.slug];
 const links = [
   product.verify && { href: product.verify, label: 'Verify a release' },
   product.docs && { href: product.docs, label: 'Docs' },
+  product.architecture && { href: product.architecture, label: 'How it is built' },
   { href: product.repo, label: 'GitHub' },
   { href: 'https://discord.gg/A5VBxgPaex', label: 'Discord' },
 ].filter((link) => !!link);

@@ -39,7 +39,7 @@ export default defineConfig({
             { label: 'Framework wrappers', items: ['docs/rte/react', 'docs/rte/vue', 'docs/rte/svelte', 'docs/rte/angular', 'docs/rte/jquery'] },
           ],
         },
-        { label: 'Pack', items: ['docs/pack', 'docs/pack/quick-start', 'docs/pack/options', 'docs/pack/plugins'] },
+        { label: 'Pack', items: ['docs/pack', 'docs/pack/quick-start', 'docs/pack/options', 'docs/pack/plugins', 'docs/pack/architecture'] },
         { label: 'Nx plugin', items: ['docs/nx-plugin', 'docs/nx-plugin/tasks'] },
       ],
       head: [

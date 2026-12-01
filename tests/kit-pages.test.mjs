@@ -48,3 +48,19 @@ test('the security page links the published RTE advisory', () =>
 test('both pages say what to do when pnpm blocks the Nx install script', () => {
   for (const path of ['kit/nx-plugin', 'kit/pack']) assert.ok(page(path).includes('ERR_PNPM_IGNORED_BUILDS'), path);
 });
+test('only Pack links to an architecture page, and the sidebar and the docs page link it too', () => {
+  const main = (p) => page(p).match(/<main\b[\s\S]*?<\/main>/)[0];
+  assert.ok(main('kit/pack').includes('href="/docs/pack/architecture/"'));
+  for (const path of ['kit/rte', 'kit/nx-plugin']) assert.ok(!page(path).includes('/architecture/'), path);
+  assert.ok(page('docs/pack').includes('href="/docs/pack/architecture/"'), 'sidebar');
+  assert.ok(existsSync('dist/docs/pack/architecture/index.html'));
+});
+test('the Pack architecture page has its own social card and the other Pack pages keep theirs', () => {
+  const card = (c) => `property="og:image" content="https://rathkit.com/og/${c}.png"`;
+  assert.ok(page('docs/pack/architecture').includes(card('pack-architecture')));
+  assert.ok(existsSync('dist/og/pack-architecture.png'));
+  for (const path of ['docs/pack', 'docs/pack/options', 'docs/pack/quick-start']) assert.ok(page(path).includes(card('pack')), path);
+  assert.ok(page('docs/nx-plugin').includes(card('nx-plugin')));
+});
+test('the Pack architecture page carries the beta notice like the other Pack pages', () =>
+  assert.match(page('docs/pack/architecture'), /class="starlight-aside starlight-aside--caution"/));

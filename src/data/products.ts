@@ -15,6 +15,8 @@ export interface Product {
   /** Where the install commands apply and what they were run with. */
   installNote?: string;
   docs?: string;
+  /** The page that explains how it is built, once the product has one. */
+  architecture?: string;
   verify?: string;
   repo: string;
   worksWith: ProductSlug[];
@@ -54,6 +56,7 @@ export const products: readonly Product[] = [
     release: 'pack',
     install: 'npm install --save-dev @rathkit/pack@next',
     docs: '/docs/pack/',
+    architecture: '/docs/pack/architecture/',
     verify: '/docs/verify/',
     repo: 'https://github.com/rathkit/pack',
     worksWith: [],
