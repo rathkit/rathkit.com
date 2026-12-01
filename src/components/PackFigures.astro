@@ -1,0 +1,124 @@
+---
+// Comparisons with other build tools. Allowed on the Pack page only, for the published Pack version,
+// with every tool's version, the method, and where Pack trails.
+import releases from '../data/releases.json';
+import meta from '../data/pack-bench/meta.json';
+import { chartTools, measured, showFigures, tool } from '../lib/bench';
+
+const files = import.meta.glob('../data/pack-bench/2*.json', { eager: true, import: 'default' });
+const results = files[`../data/pack-bench/${meta.file}`] as any;
+const svgs = import.meta.glob('../data/pack-bench/*.svg', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
+
+const published = releases.pack.version;
+const current = showFigures(results, published);
+
+const chart = (id: string, label: string) => {
+  const svg = svgs[`../data/pack-bench/${id}.svg`];
+  if (!svg) throw new Error(`no chart "${id}"`);
+  return { label, svg, tools: chartTools(svg, results) };
+};
+const [first, ...rest] = current
+  ? [
+      chart('build-time', 'Build time'),
+      chart('build-memory', 'Build memory'),
+      chart('rebuild-minified', 'Rebuild, minified'),
+      chart('rebuild-plain', 'Rebuild, plain'),
+      chart('dev-start', 'Development server start'),
+      chart('hot-update', 'Hot update'),
+      chart('size-minified', 'Output size'),
+      chart('size-gzip', 'Compressed size'),
+      chart('scoreboard', 'Where Pack comes first, by category'),
+    ]
+  : [];
+const milestones = meta.milestones as Record<string, string | null>;
+const memory = (Number(results.machine.memoryLimit) / 1024 ** 3).toFixed(0);
+const bench = 'https://github.com/rathkit/pack-bench';
+const method = `${bench}/blob/${results.bench.commit}/README.md`;
+---
+
+<section class="figures">
+  <h2>Compared with other build tools</h2>
+  {!current && (
+    <p>Comparison figures for Pack {published} are being measured. <a href={bench}>How they are measured</a>.</p>
+  )}
+  {current && (
+    <>
+      <p class="muted">Pack {measured(results)}, measured on one machine. Lower is better. Each tool's version is listed under its chart.</p>
+      <figure>
+        <Fragment set:html={first.svg} />
+        <figcaption>{first.tools.map((t) => `${t.name} ${t.version}`).join(' · ')}</figcaption>
+      </figure>
+      {rest.map((c) => (
+        <details>
+          <summary>{c.label}</summary>
+          <figure>
+            <Fragment set:html={c.svg} />
+            {c.tools.length > 0 && <figcaption>{c.tools.map((t) => `${t.name} ${t.version}`).join(' · ')}</figcaption>}
+          </figure>
+        </details>
+      ))}
+
+      <h2>Where Pack trails today</h2>
+      <p>
+        Measured on Pack {measured(results)}. The goal is to lead in every category, and the work continues release by release.
+      </p>
+      <ul class="trails">
+        {meta.trails.map((row) => (
+          <li>
+            <h3>{row.what}</h3>
+            <p>Ahead: {row.tools.map((key) => tool(key, results)).map((t) => `${t.name} ${t.version}`).join(', ')}.</p>
+            <p class="muted">{row.why}</p>
+            <p class="issues">
+              {row.issues.map((n) => (
+                <a href={`https://github.com/rathkit/pack/issues/${n}`}>
+                  #{n}: {milestones[n] ? `planned for ${milestones[n]}` : 'no milestone yet'}
+                </a>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="muted">
+        Issues and milestones as of {meta.checked}.{' '}
+        <a href={`https://github.com/rathkit/pack/blob/${meta.tableCommit}/docs/benchmarks.md#where-another-tool-wins`}>
+          Every case where another tool wins, with its figures
+        </a>, including style sheet size against a tool outside these charts.
+      </p>
+
+      <h2>How this was measured</h2>
+      <ul class="method">
+        <li>One machine: {results.machine.cpu}, {results.machine.logicalCpus} logical CPUs, {memory} GB memory limit. {results.machine.note}.</li>
+        <li>The machine was not idle: the load average before the run was {results.load.before.join(', ')}. Small gaps are noisy.</li>
+        <li>Node {results.node}, {results.runs} timed runs, run ended {results.date.slice(0, 10)} UTC.</li>
+        <li>A bar is the geometric mean, over the workloads both tools completed, of the tool's figure divided by Pack's.</li>
+        <li>A result that failed, or whose output does not behave like the others', is not compared.</li>
+        <li>Parcel 3 is an alpha. Parcel's plain build is not the same kind of build as the others'.</li>
+        <li>No browser was used. Hot update notices differ in kind between tools.</li>
+        <li>Other machines, versions and inputs give other numbers.</li>
+        <li>Tools and plugins: {Object.entries(results.tools).map(([name, v]) => `${name} ${v}`).join('; ')}.</li>
+      </ul>
+      <p>
+        <a href={method}>Method</a> · <a href={`${bench}/blob/${meta.publishedCommit}/published/${meta.file}`}>Results file</a> ·{' '}
+        <a href={`https://github.com/rathkit/pack/blob/${meta.tableCommit}/docs/benchmarks.md`}>All figures</a>
+      </p>
+      <p class="muted">Tool names belong to their owners.</p>
+    </>
+  )}
+</section>
+
+<style>
+  .figures { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .muted, figcaption { color: var(--rk-muted); text-wrap: pretty; }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 8px; max-width: 440px; }
+  figure :global(svg) { display: block; width: 100%; height: auto; border: 1px solid var(--rk-line); border-radius: 8px; }
+  figcaption { font-size: 0.8rem; }
+  details { background: var(--rk-surface); border: 1px solid var(--rk-line); }
+  summary { cursor: pointer; padding: 12px 16px; font: 600 1rem var(--rk-font-display); }
+  details figure { padding: 0 12px 14px; }
+  .trails, .method { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .trails { list-style: none; padding: 0; }
+  .trails li { background: var(--rk-surface); border: 1px solid var(--rk-line); border-left: 3px solid var(--rk-brass); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .trails h3 { font-size: 1rem; }
+  .issues { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9rem; }
+  .method { padding-left: 20px; gap: 6px; font-size: 0.9rem; overflow-wrap: anywhere; }
+</style>

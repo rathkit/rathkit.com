@@ -1,6 +1,7 @@
 ---
 import Site from '../../layouts/Site.astro';
 import PackGraph from '../../components/PackGraph.astro';
+import PackFigures from '../../components/PackFigures.astro';
 import NxGraph from '../../components/NxGraph.astro';
 import RteDemo from '../../components/RteDemo.astro';
 import releases from '../../data/releases.json';
@@ -38,6 +39,8 @@ const links = [
     </header>
 
     {Demo && <Demo />}
+
+    {product.slug === 'pack' && <PackFigures />}
 
     <section class="does">
       <h2>What it does</h2>
