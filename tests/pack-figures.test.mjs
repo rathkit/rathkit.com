@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chartTools, measured, showFigures } from '../src/lib/bench.ts';
+import { chartSummary, chartTools, measured, showFigures, summaryNote } from '../src/lib/bench.ts';
 
 const json = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const releases = json('src/data/releases.json');
@@ -12,6 +12,8 @@ const results = json(`src/data/pack-bench/${meta.file}`);
 const charts = readdirSync('src/data/pack-bench').filter((f) => f.endsWith('.svg'));
 const html = readFileSync('dist/kit/pack/index.html', 'utf8');
 const current = showFigures(results, releases.pack.version);
+const svg = (id) => readFileSync(join('src/data/pack-bench', `${id}.svg`), 'utf8');
+const measures = ['build-time', 'build-memory', 'size-minified', 'size-gzip', 'rebuild-minified', 'rebuild-plain', 'dev-start', 'hot-update'];
 
 test('figures show only for the published Pack version', () => {
   assert.equal(measured(results), results.pack.version.replace(/^rkp /, ''));
@@ -36,9 +38,10 @@ test('every tool on every chart has an exact version', () => {
 test('the page shows all charts and where Pack trails, or says figures are coming', () => {
   if (!current) {
     assert.ok(!html.includes('rk-chart') && !html.includes('Where Pack trails today'));
+    assert.ok(!html.includes('cmp-tile'));
     return assert.ok(html.includes('are being measured'));
   }
-  assert.equal(html.match(/<svg[^>]*class="rk-chart"/g)?.length, charts.length);
+  assert.equal(html.match(/<svg[^>]*class="rk-chart"/g)?.length, measures.length);
   const flat = html.replace(/\s+/g, ' ');
   assert.ok(flat.includes('Where Pack trails today'));
   assert.ok(flat.includes('The goal is to lead in every category, and the work continues release by release.'));
@@ -48,6 +51,8 @@ test('the page shows all charts and where Pack trails, or says figures are comin
 test('every trailing line names measured tools, issues and a checked milestone', () => {
   assert.match(meta.checked, /^\d{4}-\d{2}-\d{2}$/);
   for (const row of meta.trails) {
+    assert.ok(Array.isArray(row.charts), `${row.what}: charts`);
+    for (const id of row.charts) assert.ok(measures.includes(id), id);
     for (const key of row.tools) assert.ok(results.tools[key], key);
     for (const n of row.issues) assert.ok(String(n) in meta.milestones, `#${n}`);
   }
@@ -55,4 +60,51 @@ test('every trailing line names measured tools, issues and a checked milestone',
 test('comparisons appear on the Pack page and nowhere else', () => {
   const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html') && f !== join('kit', 'pack', 'index.html'));
   for (const f of pages) assert.ok(!readFileSync(join('dist', f), 'utf8').includes('rk-chart'), f);
+});
+test('a chart label is read into its counts and bars', () => {
+  const read = chartSummary(svg(measures[0]), results);
+  assert.match(read.label, /^Build time$/);
+  assert.ok(read.first <= read.of);
+  assert.deepEqual(read.bars.map((b) => b.name), chartTools(svg(measures[0]), results).map((t) => t.name));
+  for (const b of read.bars) assert.match(b.ratio, /^\d+(\.\d+)?$/);
+});
+test('a reworded or inconsistent chart label stops the build', () => {
+  const good = svg('build-time');
+  assert.throws(() => chartSummary(good.replace('Pack first on', 'Pack leads on'), results), /cannot read/);
+  assert.throws(() => chartSummary(good.replace(/(aria-label="[^"]*)esbuild/, '$1rolldown'), results), /do not match/);
+});
+test('the note under a tile says who is next, ahead or even, with the version', () => {
+  const bars = (...list) => ({ bars: list.map(([name, ratio]) => ({ name, ratio })) });
+  const v = results.tools.esbuild;
+  assert.equal(summaryNote(bars(['Rathkit Pack', '1.00'], ['esbuild', '1.68']), results), `Next on average: esbuild ${v}, 1.68\u00d7`);
+  assert.equal(summaryNote(bars(['esbuild', '0.50'], ['Rathkit Pack', '1.00']), results), `Ahead on average: esbuild ${v}, 0.50\u00d7`);
+  assert.equal(summaryNote(bars(['esbuild', '1.00'], ['Rathkit Pack', '1.00']), results), `Even on average: esbuild ${v}, 1.00\u00d7`);
+  assert.equal(summaryNote(bars(['Rathkit Pack', '1.00'], ['esbuild', '1.00']), results), `Even on average: esbuild ${v}, 1.00\u00d7`);
+});
+test('the tile counts agree with the summary chart Pack draws', () => {
+  const board = svg('scoreboard').match(/aria-label="([^"]+)"/)[1];
+  for (const id of measures) {
+    const { label, first, of } = chartSummary(svg(id), results);
+    assert.ok(board.includes(`${label} ${first} of ${of}`), label);
+  }
+});
+test('each measure has a tile that picks its chart, versions and trailing issues', () => {
+  if (!current) return;
+  assert.equal(html.match(/<input[^>]*name="cmp"/g)?.length, measures.length);
+  assert.match(html, /<input[^>]*id="cmp-build-time"[^>]*checked/);
+  const flat = html.replace(/\s+/g, ' ');
+  for (const id of measures) {
+    const read = chartSummary(svg(id), results);
+    assert.ok(new RegExp(`<label[^>]*for="cmp-${id}"`).test(html), `${id} tile`);
+    assert.ok(flat.includes(summaryNote(read, results)), `${id} note`);
+    const panel = flat.split(`data-cmp="${id}"`)[1]?.split('</article>')[0] ?? '';
+    assert.ok(panel.includes('rk-chart'), `${id} chart`);
+    for (const t of chartTools(svg(id), results)) assert.ok(panel.includes(`>${t.version}</dd>`), `${id} ${t.name}`);
+    const issues = meta.trails.filter((r) => r.charts.includes(id)).flatMap((r) => r.issues);
+    for (const n of issues) assert.ok(panel.includes(`/issues/${n}"`), `${id} #${n}`);
+    if (!issues.length) assert.ok(!panel.includes('/issues/'), id);
+  }
+});
+test('charts are hidden only where the browser can bring the chosen one back', () => {
+  assert.match(readFileSync('src/components/PackFigures.astro', 'utf8'), /@supports selector\(:has\(\*\)\)/);
 });
