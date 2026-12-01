@@ -5,6 +5,10 @@ sidebar:
   label: Architecture
 ---
 
+:::caution[Beta]
+Pack is in beta, so how it is built can change between releases.
+:::
+
 Pack is one program written in Rust that depends on no other package or crate; [`tools/check-zero-deps.mjs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/tools/check-zero-deps.mjs) checks that. This page
 follows a build from the entry points to the files on disk, says why each stage is built the way it is, and lists what is not good
 enough yet.
