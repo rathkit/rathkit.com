@@ -1,6 +1,6 @@
 ---
 title: How Pack is built
-description: The stages of a Pack build, the design choices behind its speed, memory use and output size, and where it still falls short.
+description: The stages of a Pack build, the design choices for build time, memory use and output size, and where it still falls short.
 sidebar:
   label: Architecture
 ---
@@ -75,8 +75,8 @@ loads ([`src/define.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/
 
 ### Bundle writing
 
-All the modules of an output file share one scope, so an import becomes a direct reference to the declaration and costs nothing
-when the program runs ([`src/bundle.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/bundle.rs)).
+All the modules of an output file share one scope, so an import becomes a direct reference to the declaration and needs no wrapper
+code when the program runs ([`src/bundle.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/bundle.rs)).
 
 The output is made from the **original source text with small edits** (renaming a name, removing `export`, replacing `ns.name` by
 the name). It is not printed again from the tree. CommonJS and JSON modules cannot share a scope in this way, so each runs inside
