@@ -76,6 +76,7 @@ export const products: readonly Product[] = [
     install: 'pnpm nx add @rathkit/nx-plugin',
     installNote:
       'In an existing Nx workspace. Run on Linux with pnpm 12.14.0, Nx 23.3.3 and 24.1.0, and plugin 0.1.0-beta.2.',
+    docs: '/docs/nx-plugin/',
     repo: 'https://github.com/rathkit/nx-plugin',
     worksWith: ['pack'],
     parts: ['build', 'serve', 'watch', 'init'],

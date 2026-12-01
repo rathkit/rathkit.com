@@ -40,6 +40,7 @@ export default defineConfig({
           ],
         },
         { label: 'Pack', items: ['docs/pack', 'docs/pack/quick-start', 'docs/pack/options', 'docs/pack/plugins'] },
+        { label: 'Nx plugin', items: ['docs/nx-plugin', 'docs/nx-plugin/tasks'] },
       ],
       head: [
         { tag: 'link', attrs: { rel: 'preload', href: '/fonts/archivo-latin-wdth-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
