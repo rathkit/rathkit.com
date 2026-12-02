@@ -122,7 +122,9 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
         </a>, including style sheet size against a tool outside these charts.
       </p>
 
-      <h2>How this was measured</h2>
+      <p class="muted method-tools">Tools and plugins: {Object.entries(results.tools).map(([name, v]) => `${name} ${v}`).join('; ')}.</p>
+      <details class="method-fold">
+      <summary><h2>How this was measured</h2></summary>
       <ul class="method">
         <li>One machine: {results.machine.cpu}, {results.machine.logicalCpus} logical CPUs, {memory} GB memory limit. {results.machine.note}.</li>
         <li>The machine was not idle: the load average before the run was {results.load.before.join(', ')}. Small gaps are noisy.</li>
@@ -132,8 +134,8 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
         <li>Parcel 3 is an alpha. Parcel's plain build is not the same kind of build as the others'.</li>
         <li>No browser was used. Hot update notices differ in kind between tools.</li>
         <li>Other machines, versions and inputs give other numbers.</li>
-        <li>Tools and plugins: {Object.entries(results.tools).map(([name, v]) => `${name} ${v}`).join('; ')}.</li>
       </ul>
+      </details>
       <p>
         <a href={method}>Method</a> · <a href={`${bench}/blob/${meta.publishedCommit}/published/${meta.file}`}>Results file</a> ·{' '}
         <a href={`https://github.com/rathkit/pack/blob/${meta.tableCommit}/docs/benchmarks.md`}>All figures</a>
@@ -189,5 +191,11 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
   .trails li { background: var(--rk-surface); border: 1px solid var(--rk-line); border-left: 3px solid var(--rk-brass); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
   .trails h3 { font-size: 1rem; }
   .issues { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9rem; }
-  .method { padding-left: 20px; gap: 6px; font-size: 0.9rem; overflow-wrap: anywhere; }
+  .method { padding-left: 20px; gap: 6px; font-size: 0.9rem; overflow-wrap: anywhere; margin-top: 12px; }
+  .method-tools { font-size: 0.9rem; overflow-wrap: anywhere; }
+  .method-fold summary { cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .method-fold summary h2 { display: inline; margin: 0; }
+  .method-fold summary::before { content: ''; flex: none; width: 0.5em; height: 0.5em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+  .method-fold[open] summary::before { transform: rotate(45deg); }
+  .method-fold summary:focus-visible { outline: 3px solid var(--rk-brass); outline-offset: 2px; }
 </style>

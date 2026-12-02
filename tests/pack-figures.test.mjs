@@ -108,3 +108,19 @@ test('each measure has a tile that picks its chart, versions and trailing issues
 test('charts are hidden only where the browser can bring the chosen one back', () => {
   assert.match(readFileSync('src/components/PackFigures.astro', 'utf8'), /@supports selector\(:has\(\*\)\)/);
 });
+test('the method is folded and closed, every tool version stays outside the fold, and the links stay visible', () => {
+  const fold = html.match(/<details[^>]*method-fold[^>]*>([\s\S]*?)<\/details>/);
+  assert.ok(fold, 'fold');
+  assert.ok(!/<details[^>]*\sopen[\s>]/.test(fold[0].slice(0, fold[0].indexOf('>') + 1)), 'closed by default');
+  assert.match(fold[1], /<summary[^>]*>\s*<h2[^>]*>How this was measured<\/h2>/);
+  assert.match(fold[1], /geometric mean/);
+  assert.match(fold[1], /Other machines, versions and inputs give other numbers/);
+  const outside = html.replace(fold[0], '');
+  for (const [name, v] of Object.entries(results.tools)) assert.ok(outside.includes(`${name} ${v}`), `${name} ${v} outside the fold`);
+  assert.ok(outside.includes('>Method</a>') && outside.includes('>Results file</a>'));
+});
+test('the trailing rows call the development server by the name its chart uses', () => {
+  const text = meta.trails.map((r) => r.what).join('\n');
+  assert.ok(!/Development server/.test(text));
+  assert.ok(/Dev server start/.test(text) && /Dev server memory/.test(text));
+});

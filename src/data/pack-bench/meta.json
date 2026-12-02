@@ -18,7 +18,7 @@
     { "what": "Rebuild time in watch mode: most plain rebuilds, and one minified workload", "charts": ["rebuild-plain", "rebuild-minified"], "tools": ["parcel3"], "why": "The plain builds do partly different work, because Parcel does not optimize them. The rest is not established.", "issues": [177] },
     { "what": "Memory in watch mode on the 1,500-module app, plain", "charts": [], "tools": ["parcel3"], "why": "Reason not established.", "issues": [177] },
     { "what": "Hot update latency", "charts": ["hot-update"], "tools": ["vite", "parcel3", "parcel2", "rspack"], "why": "Vite leads on every served workload, Parcel 3 and Parcel 2 on most, rspack on the 1,500-module app only. Reason not established. The update notices differ in kind between tools.", "issues": [178] },
-    { "what": "Development server start on some workloads", "charts": ["dev-start"], "tools": ["parcel3"], "why": "Reason not established. Parcel 3 has a persistent cache.", "issues": [179] },
-    { "what": "Development server memory on the 1,500-module app", "charts": [], "tools": ["parcel3"], "why": "Reason not established.", "issues": [204] }
+    { "what": "Dev server start on some workloads", "charts": ["dev-start"], "tools": ["parcel3"], "why": "Reason not established. Parcel 3 has a persistent cache.", "issues": [179] },
+    { "what": "Dev server memory on the 1,500-module app", "charts": [], "tools": ["parcel3"], "why": "Reason not established.", "issues": [204] }
   ]
 }
