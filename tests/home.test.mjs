@@ -24,3 +24,11 @@ test('nothing animates without the play class', () => {
 });
 test('the pause button starts hidden', () => assert.match(home, /<button[^>]*\shidden[^>]*>\s*Pause animation/));
 test('no blur', () => assert.ok(css.length > 0 && !/blur\(/.test(css)));
+test('the opening line and the description name all three products', () => {
+  assert.match(home, /Rathkit · RTE, Pack and Nx plugin betas on npm/);
+  assert.match(home, /<meta name="description" content="[^"]*Nx plugin/);
+});
+test('the picture is described as it stands, not as motion', () => {
+  const label = home.match(/<svg\b[^>]*role="group"[^>]*aria-label="([^"]*)"/)?.[1] ?? '';
+  assert.ok(label && !/falls|appear|form\b/.test(label), label);
+});
