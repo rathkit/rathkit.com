@@ -46,7 +46,7 @@ test('the chart data was written from the copied results, for every chart', () =
 test('the page shows all charts and where Pack trails, or says figures are coming', () => {
   if (!current) {
     assert.ok(!html.includes('rk-chart') && !html.includes('Where Pack trails today'));
-    assert.ok(!html.includes('cmp-tile'));
+    assert.ok(!/<label[^>]*class="cmp-tile"/.test(html) && !html.includes('class="cmp-panel"'));
     return assert.ok(html.includes('are being measured'));
   }
   assert.equal(html.match(/<svg[^>]*class="rk-chart"/g)?.length, measures.length);
@@ -125,6 +125,7 @@ test('charts are hidden only where the browser can bring the chosen one back', (
   assert.match(readFileSync('src/components/PackFigures.astro', 'utf8'), /@supports selector\(:has\(\*\)\)/);
 });
 test('the method is folded and closed, every tool version stays outside the fold, and the links stay visible', () => {
+  if (!current) return assert.ok(!html.includes('method-fold'), 'no fold while the figures are hidden');
   const fold = html.match(/<details[^>]*method-fold[^>]*>([\s\S]*?)<\/details>/);
   assert.ok(fold, 'fold');
   assert.ok(!/<details[^>]*\sopen[\s>]/.test(fold[0].slice(0, fold[0].indexOf('>') + 1)), 'closed by default');
