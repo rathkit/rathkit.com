@@ -3,7 +3,8 @@
 // with every tool's version, the method, and where Pack trails.
 import releases from '../data/releases.json';
 import meta from '../data/pack-bench/meta.json';
-import { chartSummary, chartTools, measured, showFigures, summaryNote, tool } from '../lib/bench';
+import charts from '../data/pack-bench/charts.json';
+import { chartFigures, measured, showFigures, summaryNote, tool } from '../lib/bench';
 
 const files = import.meta.glob('../data/pack-bench/2*.json', { eager: true, import: 'default' });
 const results = files[`../data/pack-bench/${meta.file}`] as any;
@@ -15,9 +16,9 @@ const current = showFigures(results, published);
 const chart = (id: string) => {
   const svg = svgs[`../data/pack-bench/${id}.svg`];
   if (!svg) throw new Error(`no chart "${id}"`);
-  const read = chartSummary(svg, results);
+  const read = chartFigures(charts, id, results);
   const trails = meta.trails.filter((row) => row.charts.includes(id));
-  return { id, svg, ...read, note: summaryNote(read, results), tools: chartTools(svg, results), trails };
+  return { id, svg, ...read, note: summaryNote(read, results), trails };
 };
 // The order of Pack's own summary chart.
 const measures = current

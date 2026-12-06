@@ -34,16 +34,6 @@ export function tool(key: string, results: Results): { name: string; version: st
   return { name, version: exact(full) };
 }
 
-/** Every tool a chart draws a bar for, in the chart's order, each with its version. */
-export function chartTools(svg: string, results: Results): { name: string; version: string }[] {
-  return [...svg.matchAll(/<title>([^:<]+):/g)].map(([, name]) => {
-    if (name === 'Rathkit Pack') return { name, version: measured(results) };
-    const key = Object.keys(toolNames).find((k) => toolNames[k] === name);
-    if (!key) throw new Error(`no version is known for "${name}" on a chart`);
-    return tool(key, results);
-  });
-}
-
 export interface Summary {
   label: string;
   first: number;
@@ -52,20 +42,41 @@ export interface Summary {
   bars: { name: string; ratio: string }[];
 }
 
-/** The figures a chart states about itself. Any change of wording is an error, so nothing wrong is shown. */
-export function chartSummary(svg: string, results: Results): Summary {
-  const text = svg.match(/aria-label="([^"]+)"/)?.[1] ?? '';
-  const parts = text.match(/^([^:]+): Pack first on (\d+) of (\d+) workloads\. (.+)\.$/);
-  if (!parts) throw new Error(`cannot read the chart label "${text}"`);
-  const [, label, first, of, list] = parts;
-  const bars = list.split(/(?<=×), /).map((item) => {
-    const bar = item.match(/^(.+) (\d+(?:\.\d+)?)×$/);
-    if (!bar) throw new Error(`cannot read the chart label "${text}"`);
-    return { name: bar[1], ratio: bar[2] };
+/** The figures pack-bench's tools/charts.mjs writes beside the charts, from the same numbers it draws. */
+export interface ChartData {
+  source: string;
+  pack: string;
+  charts: {
+    id: string;
+    title: string;
+    first: number;
+    of: number;
+    bars: { tool: string; label: string; version: string; shown: string }[];
+  }[];
+}
+
+/** A chart's counts, bars and tool versions, read from the data file and checked against the results. */
+export function chartFigures(
+  data: ChartData,
+  id: string,
+  results: Results,
+): Summary & { tools: { name: string; version: string }[] } {
+  if (data.pack !== measured(results)) throw new Error(`the chart data is for Pack ${data.pack}, the results for ${measured(results)}`);
+  const chart = data.charts.find((c) => c.id === id);
+  if (!chart) throw new Error(`no chart data for "${id}"`);
+  const tools = chart.bars.map((b) => {
+    const expected = b.tool === 'rathkit' ? { name: 'Rathkit Pack', version: measured(results) } : tool(b.tool, results);
+    if (b.label !== expected.name || b.version !== expected.version) {
+      throw new Error(`"${id}" names ${b.label} ${b.version}, the results file ${expected.name} ${expected.version} (version or name differs)`);
+    }
+    return expected;
   });
-  const drawn = chartTools(svg, results).map((t) => t.name);
-  if (bars.map((b) => b.name).join() !== drawn.join()) throw new Error(`the bars of "${label}" do not match its label`);
-  return { label, first: Number(first), of: Number(of), bars };
+  const bars = chart.bars.map((b) => {
+    const ratio = b.shown.match(/^(\d+(?:\.\d+)?)×$/)?.[1];
+    if (!ratio) throw new Error(`cannot read the figure "${b.shown}" on "${id}"`);
+    return { name: b.label, ratio };
+  });
+  return { label: chart.title, first: chart.first, of: chart.of, bars, tools };
 }
 
 /** One line under a tile: the tool next to Pack on average, or the one ahead of it. */

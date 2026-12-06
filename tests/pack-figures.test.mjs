@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chartSummary, chartTools, measured, showFigures, summaryNote } from '../src/lib/bench.ts';
+import { chartFigures, measured, showFigures, summaryNote } from '../src/lib/bench.ts';
 
 const json = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const releases = json('src/data/releases.json');
@@ -13,6 +13,8 @@ const charts = readdirSync('src/data/pack-bench').filter((f) => f.endsWith('.svg
 const html = readFileSync('dist/kit/pack/index.html', 'utf8');
 const current = showFigures(results, releases.pack.version);
 const svg = (id) => readFileSync(join('src/data/pack-bench', `${id}.svg`), 'utf8');
+const data = json('src/data/pack-bench/charts.json');
+const figures = (id) => chartFigures(data, id, results);
 const measures = ['build-time', 'build-memory', 'size-minified', 'size-gzip', 'rebuild-minified', 'rebuild-plain', 'dev-start', 'hot-update'];
 
 test('figures show only for the published Pack version', () => {
@@ -29,11 +31,17 @@ test('every chart was drawn from the copied results', () => {
   }
 });
 test('every tool on every chart has an exact version', () => {
-  for (const f of charts.filter((f) => f !== 'scoreboard.svg')) {
-    const tools = chartTools(readFileSync(join('src/data/pack-bench', f), 'utf8'), results);
-    assert.ok(tools.length > 1, f);
-    for (const t of tools) assert.match(t.version, /^\d+\.\d+\.\d+/, `${f} ${t.name}`);
+  for (const id of measures) {
+    const { tools } = figures(id);
+    assert.ok(tools.length > 1, id);
+    for (const t of tools) assert.match(t.version, /^\d+\.\d+\.\d+/, `${id} ${t.name}`);
   }
+});
+test('the chart data was written from the copied results, for every chart', () => {
+  assert.equal(data.source, meta.file);
+  assert.equal(data.pack, measured(results));
+  assert.deepEqual(data.charts.map((c) => c.id).sort(), [...measures].sort());
+  for (const id of measures) assert.ok(svg(id).includes(`${figures(id).label}: Pack first on ${figures(id).first} of ${figures(id).of} workloads.`), `${id} label`);
 });
 test('the page shows all charts and where Pack trails, or says figures are coming', () => {
   if (!current) {
@@ -61,17 +69,25 @@ test('comparisons appear on the Pack page and nowhere else', () => {
   const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html') && f !== join('kit', 'pack', 'index.html'));
   for (const f of pages) assert.ok(!readFileSync(join('dist', f), 'utf8').includes('rk-chart'), f);
 });
-test('a chart label is read into its counts and bars', () => {
-  const read = chartSummary(svg(measures[0]), results);
-  assert.match(read.label, /^Build time$/);
+test('a chart is read from the data file into its counts and bars', () => {
+  const read = figures('build-time');
+  assert.equal(read.label, 'Build time');
   assert.ok(read.first <= read.of);
-  assert.deepEqual(read.bars.map((b) => b.name), chartTools(svg(measures[0]), results).map((t) => t.name));
+  assert.deepEqual(read.bars.map((b) => b.name), read.tools.map((t) => t.name));
   for (const b of read.bars) assert.match(b.ratio, /^\d+(\.\d+)?$/);
 });
-test('a reworded or inconsistent chart label stops the build', () => {
-  const good = svg('build-time');
-  assert.throws(() => chartSummary(good.replace('Pack first on', 'Pack leads on'), results), /cannot read/);
-  assert.throws(() => chartSummary(good.replace(/(aria-label="[^"]*)esbuild/, '$1rolldown'), results), /do not match/);
+test('missing or inconsistent chart data stops the build', () => {
+  const copy = () => structuredClone(data);
+  assert.throws(() => chartFigures(data, 'no-such-chart', results), /no chart data/);
+  const wrongVersion = copy();
+  wrongVersion.charts[0].bars[1].version = '0.0.1';
+  assert.throws(() => chartFigures(wrongVersion, wrongVersion.charts[0].id, results), /version/);
+  const wrongShown = copy();
+  wrongShown.charts[0].bars[1].shown = 'about 2';
+  assert.throws(() => chartFigures(wrongShown, wrongShown.charts[0].id, results), /cannot read/);
+  const wrongPack = copy();
+  wrongPack.pack = '9.9.9';
+  assert.throws(() => chartFigures(wrongPack, wrongPack.charts[0].id, results), /Pack/);
 });
 test('the note under a tile says who is next, ahead or even, with the version', () => {
   const bars = (...list) => ({ bars: list.map(([name, ratio]) => ({ name, ratio })) });
@@ -84,7 +100,7 @@ test('the note under a tile says who is next, ahead or even, with the version', 
 test('the tile counts agree with the summary chart Pack draws', () => {
   const board = svg('scoreboard').match(/aria-label="([^"]+)"/)[1];
   for (const id of measures) {
-    const { label, first, of } = chartSummary(svg(id), results);
+    const { label, first, of } = figures(id);
     assert.ok(board.includes(`${label} ${first} of ${of}`), label);
   }
 });
@@ -94,12 +110,12 @@ test('each measure has a tile that picks its chart, versions and trailing issues
   assert.match(html, /<input[^>]*id="cmp-build-time"[^>]*checked/);
   const flat = html.replace(/\s+/g, ' ');
   for (const id of measures) {
-    const read = chartSummary(svg(id), results);
+    const read = figures(id);
     assert.ok(new RegExp(`<label[^>]*for="cmp-${id}"`).test(html), `${id} tile`);
     assert.ok(flat.includes(summaryNote(read, results)), `${id} note`);
     const panel = flat.split(`data-cmp="${id}"`)[1]?.split('</article>')[0] ?? '';
     assert.ok(panel.includes('rk-chart'), `${id} chart`);
-    for (const t of chartTools(svg(id), results)) assert.ok(panel.includes(`>${t.version}</dd>`), `${id} ${t.name}`);
+    for (const t of read.tools) assert.ok(panel.includes(`>${t.version}</dd>`), `${id} ${t.name}`);
     const issues = meta.trails.filter((r) => r.charts.includes(id)).flatMap((r) => r.issues);
     for (const n of issues) assert.ok(panel.includes(`/issues/${n}"`), `${id} #${n}`);
     if (!issues.length) assert.ok(!panel.includes('/issues/'), id);
