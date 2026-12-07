@@ -1,7 +1,7 @@
 {
- "source": "2026-11-30-8d71f3c-0e16149.json",
- "pack": "0.5.0-beta.0",
- "date": "2026-12-01",
+ "source": "2026-12-07-d628460-924530d.json",
+ "pack": "0.5.0-beta.1",
+ "date": "2026-12-07",
  "charts": [
   {
    "id": "build-time",
@@ -12,7 +12,7 @@
     {
      "tool": "rathkit",
      "label": "Rathkit Pack",
-     "version": "0.5.0-beta.0",
+     "version": "0.5.0-beta.1",
      "ratio": 1,
      "shown": "1.00×",
      "workloads": 15
@@ -21,47 +21,47 @@
      "tool": "esbuild",
      "label": "esbuild",
      "version": "0.28.2",
-     "ratio": 1.6840007908407184,
-     "shown": "1.68×",
+     "ratio": 1.672391493511885,
+     "shown": "1.67×",
      "workloads": 15
     },
     {
      "tool": "parcel3",
      "label": "Parcel 3",
      "version": "3.0.0-alpha.4",
-     "ratio": 2.610299931572551,
-     "shown": "2.61×",
+     "ratio": 2.5726724388903195,
+     "shown": "2.57×",
      "workloads": 14
     },
     {
      "tool": "rolldown",
      "label": "rolldown",
      "version": "1.3.4",
-     "ratio": 6.357751232500792,
-     "shown": "6.36×",
+     "ratio": 6.382435356307746,
+     "shown": "6.38×",
      "workloads": 15
     },
     {
      "tool": "vite",
      "label": "Vite",
      "version": "8.4.0",
-     "ratio": 9.939858241192537,
-     "shown": "9.94×",
+     "ratio": 9.922942469845088,
+     "shown": "9.92×",
      "workloads": 13
     },
     {
      "tool": "rspack",
      "label": "rspack",
      "version": "2.3.4",
-     "ratio": 10.491841121540908,
-     "shown": "10×",
+     "ratio": 10.528348324405414,
+     "shown": "11×",
      "workloads": 15
     },
     {
      "tool": "parcel2",
      "label": "Parcel 2",
      "version": "2.16.4",
-     "ratio": 48.32131773151134,
+     "ratio": 47.827855308016936,
      "shown": "48×",
      "workloads": 12
     },
@@ -69,7 +69,7 @@
      "tool": "webpack",
      "label": "webpack",
      "version": "5.113.0",
-     "ratio": 87.40567556101485,
+     "ratio": 86.93908213663842,
      "shown": "87×",
      "workloads": 15
     },
@@ -77,8 +77,8 @@
      "tool": "rollup",
      "label": "Rollup",
      "version": "4.68.9",
-     "ratio": 163.73215717530294,
-     "shown": "164×",
+     "ratio": 162.16549616440355,
+     "shown": "162×",
      "workloads": 13
     }
    ]
@@ -92,7 +92,7 @@
     {
      "tool": "rathkit",
      "label": "Rathkit Pack",
-     "version": "0.5.0-beta.0",
+     "version": "0.5.0-beta.1",
      "ratio": 1,
      "shown": "1.00×",
      "workloads": 15
@@ -101,39 +101,39 @@
      "tool": "esbuild",
      "label": "esbuild",
      "version": "0.28.2",
-     "ratio": 2.3620459187593985,
-     "shown": "2.36×",
+     "ratio": 2.3003007058329112,
+     "shown": "2.30×",
      "workloads": 15
     },
     {
      "tool": "parcel3",
      "label": "Parcel 3",
      "version": "3.0.0-alpha.4",
-     "ratio": 4.983196362796512,
-     "shown": "4.98×",
+     "ratio": 4.8593542041620745,
+     "shown": "4.86×",
      "workloads": 14
     },
     {
      "tool": "rspack",
      "label": "rspack",
      "version": "2.3.4",
-     "ratio": 7.868407475672828,
-     "shown": "7.87×",
+     "ratio": 7.699081890160556,
+     "shown": "7.70×",
      "workloads": 15
     },
     {
      "tool": "rolldown",
      "label": "rolldown",
      "version": "1.3.4",
-     "ratio": 9.566085670578591,
-     "shown": "9.57×",
+     "ratio": 9.33565903099349,
+     "shown": "9.34×",
      "workloads": 15
     },
     {
      "tool": "vite",
      "label": "Vite",
      "version": "8.4.0",
-     "ratio": 11.9147377227228,
+     "ratio": 11.629568302246096,
      "shown": "12×",
      "workloads": 13
     },
@@ -141,7 +141,7 @@
      "tool": "webpack",
      "label": "webpack",
      "version": "5.113.0",
-     "ratio": 20.45998945573625,
+     "ratio": 19.944437945142468,
      "shown": "20×",
      "workloads": 15
     },
@@ -149,16 +149,16 @@
      "tool": "parcel2",
      "label": "Parcel 2",
      "version": "2.16.4",
-     "ratio": 29.849511666348544,
-     "shown": "30×",
+     "ratio": 29.131198054808593,
+     "shown": "29×",
      "workloads": 12
     },
     {
      "tool": "rollup",
      "label": "Rollup",
      "version": "4.68.9",
-     "ratio": 33.50883115462404,
-     "shown": "34×",
+     "ratio": 32.718816752897176,
+     "shown": "33×",
      "workloads": 13
     }
    ]
@@ -180,7 +180,7 @@
     {
      "tool": "rathkit",
      "label": "Rathkit Pack",
-     "version": "0.5.0-beta.0",
+     "version": "0.5.0-beta.1",
      "ratio": 1,
      "shown": "1.00×",
      "workloads": 15
@@ -260,7 +260,7 @@
     {
      "tool": "rathkit",
      "label": "Rathkit Pack",
-     "version": "0.5.0-beta.0",
+     "version": "0.5.0-beta.1",
      "ratio": 1,
      "shown": "1.00×",
      "workloads": 15
@@ -326,13 +326,13 @@
   {
    "id": "rebuild-minified",
    "title": "Rebuild, minified",
-   "first": 14,
+   "first": 13,
    "of": 15,
    "bars": [
     {
      "tool": "rathkit",
      "label": "Rathkit Pack",
-     "version": "0.5.0-beta.0",
+     "version": "0.5.0-beta.1",
      "ratio": 1,
      "shown": "1.00×",
      "workloads": 15
@@ -341,39 +341,39 @@
      "tool": "parcel3",
      "label": "Parcel 3",
      "version": "3.0.0-alpha.4",
-     "ratio": 2.1428075763898105,
-     "shown": "2.14×",
+     "ratio": 2.158974294116148,
+     "shown": "2.16×",
      "workloads": 14
     },
     {
      "tool": "vite",
      "label": "Vite",
      "version": "8.4.0",
-     "ratio": 4.070521083246522,
-     "shown": "4.07×",
+     "ratio": 4.113539032868552,
+     "shown": "4.11×",
      "workloads": 13
     },
     {
      "tool": "rolldown",
      "label": "rolldown",
      "version": "1.3.4",
-     "ratio": 4.238348549331896,
-     "shown": "4.24×",
+     "ratio": 4.334664274643467,
+     "shown": "4.33×",
      "workloads": 15
     },
     {
      "tool": "esbuild",
      "label": "esbuild",
      "version": "0.28.2",
-     "ratio": 7.2843562794419086,
-     "shown": "7.28×",
+     "ratio": 7.405314068098374,
+     "shown": "7.41×",
      "workloads": 15
     },
     {
      "tool": "rspack",
      "label": "rspack",
      "version": "2.3.4",
-     "ratio": 11.07570028203059,
+     "ratio": 11.113124027591809,
      "shown": "11×",
      "workloads": 15
     },
@@ -381,15 +381,15 @@
      "tool": "rollup",
      "label": "Rollup",
      "version": "4.68.9",
-     "ratio": 55.52511839697631,
-     "shown": "56×",
+     "ratio": 55.03121056814658,
+     "shown": "55×",
      "workloads": 13
     },
     {
      "tool": "webpack",
      "label": "webpack",
      "version": "5.113.0",
-     "ratio": 101.49906258729254,
+     "ratio": 101.4925841234604,
      "shown": "101×",
      "workloads": 15
     }
@@ -398,21 +398,21 @@
   {
    "id": "rebuild-plain",
    "title": "Rebuild, plain",
-   "first": 2,
+   "first": 1,
    "of": 15,
    "bars": [
     {
      "tool": "parcel3",
      "label": "Parcel 3",
      "version": "3.0.0-alpha.4",
-     "ratio": 0.5658211660058096,
-     "shown": "0.57×",
+     "ratio": 0.5479244108256717,
+     "shown": "0.55×",
      "workloads": 14
     },
     {
      "tool": "rathkit",
      "label": "Rathkit Pack",
-     "version": "0.5.0-beta.0",
+     "version": "0.5.0-beta.1",
      "ratio": 1,
      "shown": "1.00×",
      "workloads": 15
@@ -421,56 +421,56 @@
      "tool": "parcel2",
      "label": "Parcel 2",
      "version": "2.16.4",
-     "ratio": 2.437354113312405,
-     "shown": "2.44×",
-     "workloads": 13
-    },
-    {
-     "tool": "vite",
-     "label": "Vite",
-     "version": "8.4.0",
-     "ratio": 4.842365070678172,
-     "shown": "4.84×",
+     "ratio": 2.3084501573434046,
+     "shown": "2.31×",
      "workloads": 13
     },
     {
      "tool": "rolldown",
      "label": "rolldown",
      "version": "1.3.4",
-     "ratio": 4.949817389954768,
-     "shown": "4.95×",
+     "ratio": 4.6055844345680335,
+     "shown": "4.61×",
      "workloads": 15
+    },
+    {
+     "tool": "vite",
+     "label": "Vite",
+     "version": "8.4.0",
+     "ratio": 4.679973114164334,
+     "shown": "4.68×",
+     "workloads": 13
     },
     {
      "tool": "rspack",
      "label": "rspack",
      "version": "2.3.4",
-     "ratio": 6.449501744776967,
-     "shown": "6.45×",
+     "ratio": 6.037514032742935,
+     "shown": "6.04×",
      "workloads": 15
     },
     {
      "tool": "esbuild",
      "label": "esbuild",
      "version": "0.28.2",
-     "ratio": 9.428435171964047,
-     "shown": "9.43×",
+     "ratio": 8.847697474038183,
+     "shown": "8.85×",
      "workloads": 15
     },
     {
      "tool": "webpack",
      "label": "webpack",
      "version": "5.113.0",
-     "ratio": 17.84065323971581,
-     "shown": "18×",
+     "ratio": 16.727787915974936,
+     "shown": "17×",
      "workloads": 15
     },
     {
      "tool": "rollup",
      "label": "Rollup",
      "version": "4.68.9",
-     "ratio": 25.40526310631762,
-     "shown": "25×",
+     "ratio": 23.91870133799949,
+     "shown": "24×",
      "workloads": 13
     }
    ]
@@ -478,21 +478,21 @@
   {
    "id": "dev-start",
    "title": "Dev server start",
-   "first": 8,
+   "first": 7,
    "of": 14,
    "bars": [
     {
      "tool": "parcel3",
      "label": "Parcel 3",
      "version": "3.0.0-alpha.4",
-     "ratio": 0.9874686492444688,
+     "ratio": 0.9913400055908788,
      "shown": "0.99×",
      "workloads": 12
     },
     {
      "tool": "rathkit",
      "label": "Rathkit Pack",
-     "version": "0.5.0-beta.0",
+     "version": "0.5.0-beta.1",
      "ratio": 1,
      "shown": "1.00×",
      "workloads": 14
@@ -501,31 +501,31 @@
      "tool": "esbuild",
      "label": "esbuild",
      "version": "0.28.2",
-     "ratio": 2.559761741217326,
-     "shown": "2.56×",
+     "ratio": 2.5391633973566288,
+     "shown": "2.54×",
      "workloads": 14
     },
     {
      "tool": "rspack",
      "label": "rspack",
      "version": "2.3.4",
-     "ratio": 5.0298029130531345,
-     "shown": "5.03×",
+     "ratio": 4.962849475268159,
+     "shown": "4.96×",
      "workloads": 14
     },
     {
      "tool": "vite",
      "label": "Vite",
      "version": "8.4.0",
-     "ratio": 7.809889379122037,
-     "shown": "7.81×",
+     "ratio": 7.715052688521643,
+     "shown": "7.72×",
      "workloads": 14
     },
     {
      "tool": "webpack",
      "label": "webpack",
      "version": "5.113.0",
-     "ratio": 18.200102424179214,
+     "ratio": 17.952130543304193,
      "shown": "18×",
      "workloads": 14
     },
@@ -533,7 +533,7 @@
      "tool": "parcel2",
      "label": "Parcel 2",
      "version": "2.16.4",
-     "ratio": 24.306201774035518,
+     "ratio": 24.07431196934417,
      "shown": "24×",
      "workloads": 11
     }
@@ -549,7 +549,7 @@
      "tool": "vite",
      "label": "Vite",
      "version": "8.4.0",
-     "ratio": 0.21629647154042853,
+     "ratio": 0.22135240686061544,
      "shown": "0.22×",
      "workloads": 14
     },
@@ -557,22 +557,22 @@
      "tool": "parcel3",
      "label": "Parcel 3",
      "version": "3.0.0-alpha.4",
-     "ratio": 0.32644758433947274,
-     "shown": "0.33×",
+     "ratio": 0.4013158764850341,
+     "shown": "0.40×",
      "workloads": 12
     },
     {
      "tool": "parcel2",
      "label": "Parcel 2",
      "version": "2.16.4",
-     "ratio": 0.8530131836104895,
-     "shown": "0.85×",
+     "ratio": 0.9303469031877412,
+     "shown": "0.93×",
      "workloads": 11
     },
     {
      "tool": "rathkit",
      "label": "Rathkit Pack",
-     "version": "0.5.0-beta.0",
+     "version": "0.5.0-beta.1",
      "ratio": 1,
      "shown": "1.00×",
      "workloads": 14
@@ -581,24 +581,24 @@
      "tool": "rspack",
      "label": "rspack",
      "version": "2.3.4",
-     "ratio": 2.1566215368338546,
-     "shown": "2.16×",
+     "ratio": 2.283752815756452,
+     "shown": "2.28×",
      "workloads": 14
     },
     {
      "tool": "esbuild",
      "label": "esbuild",
      "version": "0.28.2",
-     "ratio": 2.3758848725569144,
-     "shown": "2.38×",
+     "ratio": 2.42723354077517,
+     "shown": "2.43×",
      "workloads": 14
     },
     {
      "tool": "webpack",
      "label": "webpack",
      "version": "5.113.0",
-     "ratio": 4.284079878763199,
-     "shown": "4.28×",
+     "ratio": 4.508574422618218,
+     "shown": "4.51×",
      "workloads": 14
     }
    ]

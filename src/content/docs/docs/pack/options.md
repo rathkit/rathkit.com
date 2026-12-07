@@ -17,7 +17,7 @@ starts with a dash and is not an option is an error (exit code 2), never a file 
 ```sh
 rkp bundle ENTRY... [options]     # build, then stop
 rkp serve  ENTRY... [options]     # build and serve for development
-rkp --version                     # prints "rkp {{pack.tested}}"
+rkp --version                     # prints "rkp {{pack}}"
 ```
 
 An entry is a JavaScript, TypeScript, JSX or TSX file, or an HTML page. A page is built along

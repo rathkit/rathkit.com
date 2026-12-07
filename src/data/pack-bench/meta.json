@@ -1,8 +1,8 @@
 {
-  "file": "2026-11-30-8d71f3c-0e16149.json",
-  "publishedCommit": "7031f5d",
+  "file": "2026-12-07-d628460-924530d.json",
+  "publishedCommit": "45a075b",
   "tableCommit": "d5914e1",
-  "checked": "2026-12-01",
+  "checked": "2026-12-07",
   "milestones": {
     "126": "0.6.0-beta.0",
     "127": "0.6.0-beta.0",
@@ -15,7 +15,7 @@
   "trails": [
     { "what": "Output size on the 1,500-module app", "charts": ["size-minified", "size-gzip"], "tools": ["rspack", "rollup", "rolldown"], "why": "Pack keeps dead code: values and calls that nothing reads. rolldown is ahead in the minified build.", "issues": [190] },
     { "what": "Output size on a number of other workloads", "charts": ["size-minified", "size-gzip"], "tools": ["rollup", "rolldown", "rspack", "webpack", "vite", "parcel2", "parcel3", "esbuild"], "why": "Which tool leads depends on the workload. Not confirmed case by case; likely dead code kept, functions inlined across modules and unused parameters removed.", "issues": [190, 126, 127] },
-    { "what": "Rebuild time in watch mode: most plain rebuilds, and one minified workload", "charts": ["rebuild-plain", "rebuild-minified"], "tools": ["parcel3"], "why": "The plain builds do partly different work, because Parcel does not optimize them. The rest is not established.", "issues": [177] },
+    { "what": "Rebuild time in watch mode: most plain rebuilds, and some minified workloads", "charts": ["rebuild-plain", "rebuild-minified"], "tools": ["parcel3"], "why": "The plain builds do partly different work, because Parcel does not optimize them. The rest is not established.", "issues": [177] },
     { "what": "Memory in watch mode on the 1,500-module app, plain", "charts": [], "tools": ["parcel3"], "why": "Reason not established.", "issues": [177] },
     { "what": "Hot update latency", "charts": ["hot-update"], "tools": ["vite", "parcel3", "parcel2", "rspack"], "why": "Vite leads on every served workload, Parcel 3 and Parcel 2 on most, rspack on the 1,500-module app only. Reason not established. The update notices differ in kind between tools.", "issues": [178] },
     { "what": "Dev server start on some workloads", "charts": ["dev-start"], "tools": ["parcel3"], "why": "Reason not established. Parcel 3 has a persistent cache.", "issues": [179] },
