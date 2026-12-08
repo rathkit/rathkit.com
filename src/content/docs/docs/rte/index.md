@@ -23,7 +23,7 @@ on every change.
 
 ## Packages
 
-All eleven are published as betas, and their APIs can still change.
+All twelve are published as betas, and their APIs can still change.
 
 | Package | Purpose |
 | --- | --- |
@@ -38,8 +38,7 @@ All eleven are published as betas, and their APIs can still change.
 | `@rathkit/rte-svelte` | Svelte stores and an action |
 | `@rathkit/rte-angular` | Angular directive, signals and a forms value accessor |
 | `@rathkit/rte-jquery` | `$(el).rteEditor(options)` over the custom element |
-
-Still to come: the reference server package, `rte-server`.
+| `@rathkit/rte-server` | A reference server for Node to build on: image uploads, link checks and cleaning HTML before it is stored. Not a hosted service |
 
 Open-source packages live under the `@rathkit` scope on npm. Premium RTE packages
 use a separate scope and are delivered from a private registry.

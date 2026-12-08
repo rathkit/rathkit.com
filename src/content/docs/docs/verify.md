@@ -70,8 +70,9 @@ the package and zero runtime components.
 
 ## Which versions
 
-Use `0.1.0-alpha.3` or later, which includes the beta, `0.3.0-beta.1`. `0.1.0-alpha.0` was published by hand
-and has no provenance.
+Use `0.1.0-alpha.3` or later, which includes the beta, `{{rte}}`. `0.1.0-alpha.0` was published by hand
+and has no provenance. Neither does `@rathkit/rte-server@0.4.0-beta.1`, the first version of that package, which was
+also published by hand.
 `0.1.0-alpha.1` and `0.1.0-alpha.2` exist only as GitHub pre-releases and were never on npm.
 
 ## Pack

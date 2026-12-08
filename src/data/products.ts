@@ -40,9 +40,9 @@ export const products: readonly Product[] = [
     worksWith: [],
     parts: ['core', 'headless', 'element', 'themes'],
     features: [
-      { title: 'Text and blocks', text: 'Formatting, headings, quotes, code, find and replace, and an HTML source view.' },
+      { title: 'Text and blocks', text: 'Formatting and highlights, headings, quotes, code, find and replace, and an HTML source view.' },
       { title: 'Lists and tables', text: 'Nested and task lists. Tables with merged cells, column widths and header rows.' },
-      { title: 'Images and footnotes', text: 'Images checked by their content, captions, and footnotes that renumber themselves.' },
+      { title: 'Images and footnotes', text: 'Images checked by their content, uploads with progress and retry, captions, and footnotes that renumber themselves.' },
       { title: 'Paste cleanup', text: 'Word processor markup is removed and nested lists are rebuilt.' },
       { title: 'Markdown', text: 'Opt-in reading and writing of Markdown.' },
       { title: 'Plugins', text: 'Features are plugins on the same public API that yours can use.' },

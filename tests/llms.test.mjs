@@ -13,7 +13,8 @@ test('the file names the published editor version and what not to start from', (
   assert.ok(text.includes(releases.rte.version));
   assert.ok(text.includes('@rathkit/rte-core@next'));
   assert.ok(text.includes('beta'));
-  assert.ok(!/rte-server|ai[- ]first|\{\{/i.test(text));
+  assert.ok(text.includes('@rathkit/rte-server'));
+  assert.ok(!/ai[- ]first|\{\{|is planned/i.test(text));
 });
 test('the copied sections are shown for the version they were checked against', () => {
   const text = llmsText('1.0.0', parts);

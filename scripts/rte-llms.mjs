@@ -16,14 +16,14 @@ const blob = 'https://github.com/rathkit/rte/blob/v{{version}}/';
 const absolute = (md) => md.replace(/\]\((?!https?:)([^)]+)\)/g, `](${blob}$1)`);
 
 let status = root.match(/^\*\*Status: beta\.\*\*.*$/m)[0];
-status = one(status, `\`${version}\` of the first eleven packages is on npm`, '`{{version}}` is on npm');
+status = one(status, `\`${version}\` of the twelve packages is on npm`, '`{{version}}` is on npm');
 const what = one(section(root, 'What this is'), / The framework wrappers and plugins are[^\n]*?planned\./.exec(section(root, 'What this is'))[0], ' The framework wrappers and plugins are separate packages under the `@rathkit` npm scope.');
 const intro = absolute([
   root.match(/^A rich text editor built from scratch.*$/m)[0], status,
   'Install with `@next`: the `latest` tag is npm\'s placeholder (`0.0.0-stage`), not a release.', '```sh\nnpm install @rathkit/rte-core@next\n```',
   what, section(root, 'What it does today'),
 ].join('\n\n'));
-const packages = absolute(section(root, 'Using with a coding agent').split('\n').filter((l) => l.startsWith('|') && !l.includes('rte-server')).join('\n'));
-const names = ['core', 'element', 'ui', 'headless', 'react', 'vue', 'svelte', 'angular', 'jquery', 'themes', 'icons'];
+const packages = absolute(section(root, 'Using with a coding agent').split('\n').filter((l) => l.startsWith('|')).join('\n'));
+const names = ['core', 'element', 'ui', 'headless', 'react', 'vue', 'svelte', 'angular', 'jquery', 'themes', 'icons', 'server'];
 const sections = Object.fromEntries(names.map((n) => [`rte-${n}`, section(read(`${n}.md`), 'Using with a coding agent')]));
 writeFileSync('src/data/rte-llms.json', JSON.stringify({ checked: version, source, intro, packages, sections }, null, 2) + '\n');

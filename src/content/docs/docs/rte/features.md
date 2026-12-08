@@ -18,11 +18,12 @@ APIs can still change between releases. Footnotes and Markdown arrived in `0.1.0
 ## Text and blocks
 
 - Bold, italic, underline, strikethrough, code, superscript and subscript, text and highlight
-  colors, and links.
+  colors, a highlight mark (`<mark>`), and links. Text in `<q>` is read as its words in typographic quotes.
 - Headings, paragraphs, block quotes, code blocks and rules.
 - Alignment, reading direction (left to right and right to left) and indentation.
 - Typed shortcuts such as `# ` for a heading, `> ` for a quote and `**bold**` (standard).
-- Find and replace, with case and whole-word options. A replace-all is one undo step (standard).
+- Find and replace, with case and whole-word options, search within the selection, accent folding, and a
+  notice when the search wraps around. A replace-all is one undo step (standard).
 - An HTML source view, and word and character counts.
 
 Every action is a named command, so a toolbar, a key and a script all go through the same path.
@@ -45,9 +46,19 @@ when the tables plugin is not installed (standard).
 
 PNG, JPEG, GIF and WebP images are checked by their first bytes, never by the type they claim.
 SVG is cleaned to an allow-list and refused when it cannot be read as well-formed XML. You pass
-an upload function to store images on your own server, or small images are embedded up to a
-limit you set. Remote images are kept as addresses and are not fetched while pasting. Images
-can have a caption and can float to one side of the text (standard).
+an upload function, `uploadImage`, to store images on your own server, or small images are embedded
+up to a limit you set. An upload can report progress, be cancelled and be retried, and the styled
+interface then shows an Upload image button and a list of what is being sent. Remote images are kept
+as addresses and are not fetched while pasting. Images can have a caption and can float to one side
+of the text. An image can be marked as decorative, and `requireAlt` asks for a description or that
+mark. `lazyImages` and `fluidImages` write images that load as they are scrolled to and shrink to fit
+a narrow screen (standard).
+
+## Fonts
+
+Opt-in: add `fonts({ families, sizes })` from `@rathkit/rte-core/fonts`. Font family and size are
+chosen from the lists you give and nothing else is kept, so a pasted font cannot change how your page
+looks. Without the plugin no font is kept at all.
 
 ## Footnotes
 
