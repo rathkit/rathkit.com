@@ -1,6 +1,0 @@
-minimumReleaseAgeExclude:
-  - '@rathkit/rte-core@0.3.0-beta.1'
-  - '@rathkit/rte-headless@0.3.0-beta.1'
-  - '@rathkit/rte-icons@0.3.0-beta.1'
-  - '@rathkit/rte-themes@0.3.0-beta.1'
-  - '@rathkit/rte-ui@0.3.0-beta.1'
