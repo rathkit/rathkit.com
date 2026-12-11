@@ -48,10 +48,11 @@ test('the security page links the published RTE advisory', () =>
 test('both pages say what to do when pnpm blocks the Nx install script', () => {
   for (const path of ['kit/nx-plugin', 'kit/pack']) assert.ok(page(path).includes('ERR_PNPM_IGNORED_BUILDS'), path);
 });
-test('only Pack links to an architecture page, and the sidebar and the docs page link it too', () => {
+test('only products with an architecture page link one, and the sidebar and the docs page link it too', () => {
   const main = (p) => page(p).match(/<main\b[\s\S]*?<\/main>/)[0];
   assert.ok(main('kit/pack').includes('href="/docs/pack/architecture/"'));
-  for (const path of ['kit/rte', 'kit/nx-plugin']) assert.ok(!page(path).includes('/architecture/'), path);
+  assert.ok(main('kit/rte').includes('href="/docs/rte/architecture/"'));
+  assert.ok(!page('kit/nx-plugin').includes('/architecture/'), 'kit/nx-plugin');
   assert.ok(page('docs/pack').includes('href="/docs/pack/architecture/"'), 'sidebar');
   assert.ok(existsSync('dist/docs/pack/architecture/index.html'));
 });
