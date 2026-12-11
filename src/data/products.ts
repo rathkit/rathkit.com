@@ -35,6 +35,7 @@ export const products: readonly Product[] = [
     release: 'rte',
     install: 'npm install @rathkit/rte-core@next @rathkit/rte-headless@next @rathkit/rte-element@next',
     docs: '/docs/rte/',
+    architecture: '/docs/rte/architecture/',
     verify: '/docs/verify/',
     repo: 'https://github.com/rathkit/rte',
     worksWith: [],

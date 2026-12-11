@@ -5,7 +5,10 @@ import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 const cards = new Set(['principles', 'security', 'free-and-paid']);
 // Pages with a card of their own, by full id. These are checked before the product prefixes, and not by the
 // last part of the id, because every product will have an architecture page.
-const own: Record<string, string> = { 'docs/pack/architecture': 'pack-architecture' };
+const own: Record<string, string> = {
+  'docs/pack/architecture': 'pack-architecture',
+  'docs/rte/architecture': 'rte-architecture',
+};
 
 export const onRequest = defineRouteMiddleware((context) => {
   const { id, head } = context.locals.starlightRoute;

@@ -64,3 +64,10 @@ test('the Pack architecture page has its own social card and the other Pack page
 });
 test('the Pack architecture page carries the beta notice like the other Pack pages', () =>
   assert.match(page('docs/pack/architecture'), /class="starlight-aside starlight-aside--caution"/));
+test('the RTE architecture page is in the sidebar, on the kit page and has its own social card', () => {
+  const card = (c) => `property="og:image" content="https://rathkit.com/og/${c}.png"`;
+  assert.ok(page('docs/rte').includes('href="/docs/rte/architecture/"'), 'sidebar');
+  assert.ok(page('kit/rte').includes('href="/docs/rte/architecture/"'), 'kit page');
+  assert.ok(page('docs/rte/architecture').includes(card('rte-architecture')));
+  assert.ok(existsSync('dist/og/rte-architecture.png'));
+});

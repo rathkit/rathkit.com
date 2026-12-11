@@ -36,6 +36,7 @@ export default defineConfig({
             'docs/rte/features',
             { label: 'Compatibility', link: '/docs/rte/compatibility/' },
             'docs/rte/quick-start',
+            'docs/rte/architecture',
             { label: 'Framework wrappers', items: ['docs/rte/react', 'docs/rte/vue', 'docs/rte/svelte', 'docs/rte/angular', 'docs/rte/jquery'] },
           ],
         },
