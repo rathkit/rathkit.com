@@ -1,0 +1,4 @@
+# Our own packages skip the 24 hour release-age wait, so the site can move to a release the day it is made (owner, 2026-12-11).
+# Everything else still waits. Do not add other names without the owner's approval.
+minimumReleaseAgeExclude:
+  - '@rathkit/*'
