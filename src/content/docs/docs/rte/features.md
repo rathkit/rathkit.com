@@ -12,7 +12,8 @@ This is what the editor does today, in the beta. Everything here is free and ope
 `@rathkit/rte-core`, so a page that builds the editor from parts takes only what it lists.
 
 :::note[Beta]
-APIs can still change between releases. Footnotes and Markdown arrived in `0.1.0-alpha.4`.
+APIs can still change between releases. Footnotes and Markdown arrived in `0.1.0-alpha.4`. Editing modes, the textarea upgrade, suggestions,
+highlights, embeds and the toolbar settings arrived in `0.4.0-beta.3`.
 :::
 
 ## Text and blocks
@@ -83,6 +84,42 @@ one-item lists are rebuilt into real nested lists, table spans and emphasis are 
 and images go through the same checks as typed content. Anything that has to be inferred from
 appearance, such as headings guessed from bold text, is not part of the free editor. See
 [Free and paid](/docs/free-and-paid/).
+
+## Collapsible sections and embeds
+
+Both are opt-in. A document that already has them loads, shows and saves them without the plugin.
+
+- **Collapsible sections** (`details` and `summary`): add `details()` from `@rathkit/rte-core/details`
+  to make, open, close and edit them.
+- **Embeds**: add `embeds({ providers })` from `@rathkit/rte-core/embeds`. Only addresses from the
+  providers you list become embeds, and with no providers nothing does. While editing, an embed is a
+  card, and nothing is asked of the provider until a person presses Load
+  ([embeds](https://github.com/rathkit/rte/blob/main/docs/EMBEDS.md)).
+
+## Fields and existing pages
+
+- **Editing modes**: `mode: "inline"`, `"single-line"` or `"plain"` keeps a field to less than a
+  whole document (standard).
+- **Upgrade a textarea**: `upgrade` turns a `textarea`, or an element that already holds HTML, into
+  the editor and back again, without changing the form
+  ([upgrading](https://github.com/rathkit/rte/blob/main/docs/UPGRADE.md)).
+- **Plain text out**: `exportText` gives the document as plain text.
+
+## Suggestions and highlights
+
+Both are opt-in and experimental.
+
+- **Suggestions**: a list at the caret for mentions, tags and short commands, from
+  `@rathkit/rte-core/suggest`. You find the items and say what a choice inserts.
+- **Highlights**: marks on stretches of text for comments and review notes, from
+  `@rathkit/rte-core/decorations`. They stay on their words while people edit and are not part of the
+  document.
+
+## The toolbar
+
+In the styled interface you choose which items the toolbar has and in what order, can keep it to one
+row or make it stick to the top of the window, and can add a full screen button. Printing shows the
+writing alone ([interface](https://github.com/rathkit/rte/blob/main/docs/UI.md)).
 
 ## Plugins
 
