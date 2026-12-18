@@ -72,7 +72,7 @@ anyone can send it a request without the editor.
 3. **Repairs run.** The engine and plugins can put the result right, for example keeping each footnote with its reference, and
    the repair is part of the same history step ([`engine.ts`](https://github.com/rathkit/rte/blob/v0.6.0-beta.0/packages/rte-core/src/engine.ts#L271)).
 4. **The view draws the model.** Blocks that did not change are left as they are, and so are the blocks before and after the ones an edit
-   touched, so the cost of a redraw follows the edit and not the size of the document
+   touched, so for typing the cost of a redraw follows the edit and not the size of the document. Enter and paste still cost more as the document grows in Firefox and WebKit
    ([`dom/render.ts`](https://github.com/rathkit/rte/blob/v0.6.0-beta.0/packages/rte-core/src/dom/render.ts#L350)). The selection is then written back to the page.
 
 Above 200 blocks the view draws them in groups of about 100, each in an element marked `data-rte-group`, which the browser can skip laying out
