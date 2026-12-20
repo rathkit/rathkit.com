@@ -23,7 +23,8 @@ on every change.
 
 ## Packages
 
-All twelve are published as betas, and their APIs can still change.
+There are 28 packages, all published as betas, and their APIs can still change. Twelve are the editor, its interface and
+the wrappers:
 
 | Package | Purpose |
 | --- | --- |
@@ -39,6 +40,11 @@ All twelve are published as betas, and their APIs can still change.
 | `@rathkit/rte-angular` | Angular directive, signals and a forms value accessor |
 | `@rathkit/rte-jquery` | `$(el).rteEditor(options)` over the custom element |
 | `@rathkit/rte-server` | A reference server for Node to build on: image uploads, link checks and cleaning HTML before it is stored. Not a hosted service |
+
+Sixteen more, `@rathkit/rte-compat-core` and one `@rathkit/rte-compat-<name>` for each of fifteen other editors, let a page
+move to RTE in steps: see the [compat packages](/docs/rte/compat-packages/). To replace a form field, see
+[Move a form to RTE](/docs/rte/migrate/). To try the editor, use the [playground](/playground/) or copy a
+[starter](/docs/rte/starters/).
 
 Open-source packages live under the `@rathkit` scope on npm. Premium RTE packages
 use a separate scope and are delivered from a private registry.
