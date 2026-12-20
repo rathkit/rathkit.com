@@ -32,7 +32,8 @@ These are release gates for every Rathkit package. The RTE and Pack betas are he
 - **Verifiable releases.** Packages are published from CI with provenance, with
   checksums, a signature and an SBOM attached to each release. The SBOM lists zero
   runtime components. For RTE this holds from `0.1.0-alpha.3` through the beta, `{{rte}}`: `0.1.0-alpha.0` was published by
-  hand and has no provenance, and so was `@rathkit/rte-server@0.4.0-beta.1`, the first version of that package.
+  hand and has no provenance, and so was `@rathkit/rte-server@0.4.0-beta.1`, the first version of that package. The same is true of `0.7.0-beta.1` of each
+  `@rathkit/rte-compat-*` package, their first version; from `0.7.0-beta.2` they have provenance.
   `0.1.0-alpha.1` and `0.1.0-alpha.2` were never published to npm. For Pack it holds from `0.1.0-alpha.1` through the beta, `{{pack}}`: `0.1.0-alpha.0` was published by hand and has
   no provenance.
 

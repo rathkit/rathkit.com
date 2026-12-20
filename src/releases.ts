@@ -11,10 +11,12 @@ type Values = Record<string, Record<string, string>>;
 // Read from disk on every load, not imported: Astro keeps a compiled copy of this file's imports between
 // builds, and a bumped version must show up in the next one. Builds run from the site's folder.
 const readValues = (): Values => JSON.parse(readFileSync(join(process.cwd(), 'src/data/releases.json'), 'utf8'));
-const token = /\{\{\s*([\w.]+)\s*\}\}/g;
+// A token in a link address is written out URL-encoded in the rendered page, so that form is filled too.
+const token = /\{\{\s*([\w.]+)\s*\}\}|%7B%7B\s*([\w.]+)\s*%7D%7D/gi;
 
 export function fillReleases(text: string, where: string, values: Values): string {
-  return text.replace(token, (found, name: string) => {
+  return text.replace(token, (found, plain: string | undefined, encoded: string | undefined) => {
+    const name = plain ?? encoded ?? '';
     const [product, field = 'version'] = name.split('.');
     const value = values[product]?.[field];
     if (typeof value !== 'string') throw new Error(`releases.json has no value for ${found} (${where})`);

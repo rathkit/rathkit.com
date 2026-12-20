@@ -21,6 +21,9 @@ for (const [key, entry] of Object.entries(releases)) {
     } catch (error) {
       return t.skip(`registry not reachable: ${error.message}`);
     }
-    for (const found of Object.values(entry)) assert.ok(published.includes(found), `${packages[key]} ${found} is not published`);
+    for (const [field, found] of Object.entries(entry)) {
+      if (field === 'sri') continue; // a hash, checked against the installed package in rte-extras.test.mjs
+      assert.ok(published.includes(found), `${packages[key]} ${found} is not published`);
+    }
   });
 }

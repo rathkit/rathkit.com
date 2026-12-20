@@ -16,8 +16,10 @@ const blob = 'https://github.com/rathkit/rte/blob/v{{version}}/';
 const absolute = (md) => md.replace(/\]\((?!https?:)([^)]+)\)/g, `](${blob}$1)`);
 
 let status = root.match(/^\*\*Status: beta\.\*\*.*$/m)[0];
-status = one(status, `\`${version}\` of the twelve packages is on npm`, '`{{version}}` is on npm');
-const what = one(section(root, 'What this is'), / The framework wrappers and plugins are[^\n]*?planned\./.exec(section(root, 'What this is'))[0], ' The framework wrappers and plugins are separate packages under the `@rathkit` npm scope.');
+status = one(status, `\`${version}\` of the 28 packages is on npm`, '`{{version}}` is on npm');
+const whatText = section(root, 'What this is');
+const planned = / The framework wrappers and plugins are[^\n]*?planned\./.exec(whatText);
+const what = planned ? one(whatText, planned[0], ' The framework wrappers and plugins are separate packages under the `@rathkit` npm scope.') : whatText;
 const intro = absolute([
   root.match(/^A rich text editor built from scratch.*$/m)[0], status,
   'Install with `@next`: the `latest` tag is npm\'s placeholder (`0.0.0-stage`), not a release.', '```sh\nnpm install @rathkit/rte-core@next\n```',

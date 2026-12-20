@@ -36,7 +36,8 @@ hand.
 
 Each [GitHub release](https://github.com/rathkit/rte/releases) carries the tarballs, a
 `SHA256SUMS` file, a software bill of materials for each package, and a Sigstore signature
-for `SHA256SUMS` made by the release workflow, with no key to manage.
+for `SHA256SUMS` made by the release workflow, with no key to manage. The release of `{{rte}}` has 58 files:
+28 tarballs, 28 software bills of materials, `SHA256SUMS` and its signature bundle, so `sha256sum` checks 28 tarballs.
 
 ```sh
 tag=v{{rte}}
@@ -72,7 +73,8 @@ the package and zero runtime components.
 
 Use `0.1.0-alpha.3` or later, which includes the beta, `{{rte}}`. `0.1.0-alpha.0` was published by hand
 and has no provenance. Neither does `@rathkit/rte-server@0.4.0-beta.1`, the first version of that package, which was
-also published by hand.
+also published by hand. The sixteen `@rathkit/rte-compat-*` packages have provenance from `0.7.0-beta.2`; their first
+version, `0.7.0-beta.1`, was published by hand and has none.
 `0.1.0-alpha.1` and `0.1.0-alpha.2` exist only as GitHub pre-releases and were never on npm.
 
 ## Pack
