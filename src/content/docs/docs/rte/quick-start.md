@@ -38,6 +38,43 @@ Importing the package defines nothing by itself. Importing `@rathkit/rte-element
 registers `<rte-editor>` and `<rte-toolbar>`. The page needs a bundler or an import map that
 resolves the three packages.
 
+## Without a bundler: one script tag
+
+For a page with no bundler and no import map, `@rathkit/rte-ui` ships `dist/standalone.js`, a classic script that holds the editor,
+the toolbar element and the styled interface. It registers `<rte-editor>`, `<rte-toolbar>` and `<rte-ui>`, and needs nothing else to run.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rathkit/rte-ui@{{rte}}/css/base.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@rathkit/rte-themes@{{rte}}/css/light.css">
+
+<form method="post">
+  <rte-ui theme="light">
+    <rte-editor name="body" label="Body"><p>Start here</p></rte-editor>
+  </rte-ui>
+  <button>Save</button>
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/@rathkit/rte-ui@{{rte}}/dist/standalone.js"
+        integrity="{{rte.sri}}" crossorigin="anonymous"></script>
+```
+
+Use an exact version, as above, and not `@next`: the integrity hash is for one file, and a page that follows a tag stops loading the day
+the file changes. The browser refuses a script whose bytes do not match the hash, and the elements are then not defined. The
+hash is also in the package, in `dist/standalone.integrity.json`, and you can check it yourself:
+
+```sh
+curl -s https://cdn.jsdelivr.net/npm/@rathkit/rte-ui@{{rte}}/dist/standalone.js | openssl dgst -sha384 -binary | openssl base64 -A
+```
+
+To run with no CDN, copy the file out of the package (`npm pack @rathkit/rte-ui@{{rte}}`) and serve it yourself.
+See the [script-tag build](https://github.com/rathkit/rte/blob/v{{rte}}/docs/SCRIPT-TAG.md) for what it is made from.
+
+## Try it, or start from a project
+
+The [playground](/playground/) runs the editor with live options and a toggle for each toolbar item, and keeps your settings in the
+link. The [starters](/docs/rte/starters/) are small projects for eleven stacks, to copy. If you have a field today that you want to
+replace, see [Move a form to RTE](/docs/rte/migrate/).
+
 ## What you get
 
 - The editor takes part in a native `<form>`: it submits its value as HTML, resets to its

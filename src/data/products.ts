@@ -17,6 +17,8 @@ export interface Product {
   docs?: string;
   /** The page that explains how it is built, once the product has one. */
   architecture?: string;
+  /** A page that runs the product, once it has one. */
+  playground?: string;
   verify?: string;
   repo: string;
   worksWith: ProductSlug[];
@@ -36,6 +38,7 @@ export const products: readonly Product[] = [
     install: 'npm install @rathkit/rte-core@next @rathkit/rte-headless@next @rathkit/rte-element@next',
     docs: '/docs/rte/',
     architecture: '/docs/rte/architecture/',
+    playground: '/playground/',
     verify: '/docs/verify/',
     repo: 'https://github.com/rathkit/rte',
     worksWith: [],
