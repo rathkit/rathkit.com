@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "ckeditor",
+    "name": "CKEditor 5",
+    "partial": false
+  },
+  {
+    "slug": "draftjs",
+    "name": "Draft.js",
+    "partial": false
+  },
+  {
+    "slug": "editorjs",
+    "name": "Editor.js",
+    "partial": false
+  },
+  {
+    "slug": "froala",
+    "name": "Froala Editor",
+    "partial": false
+  },
+  {
+    "slug": "jodit",
+    "name": "Jodit",
+    "partial": false
+  },
+  {
+    "slug": "lexical",
+    "name": "Lexical",
+    "partial": false
+  },
+  {
+    "slug": "plate",
+    "name": "Plate",
+    "partial": true
+  },
+  {
+    "slug": "prosemirror",
+    "name": "ProseMirror",
+    "partial": false
+  },
+  {
+    "slug": "quill",
+    "name": "Quill",
+    "partial": false
+  },
+  {
+    "slug": "slate",
+    "name": "Slate",
+    "partial": false
+  },
+  {
+    "slug": "summernote",
+    "name": "Summernote",
+    "partial": false
+  },
+  {
+    "slug": "tinymce",
+    "name": "TinyMCE",
+    "partial": false
+  },
+  {
+    "slug": "tiptap",
+    "name": "Tiptap",
+    "partial": false
+  },
+  {
+    "slug": "toastui",
+    "name": "Toast UI Editor",
+    "partial": false
+  },
+  {
+    "slug": "trix",
+    "name": "Trix",
+    "partial": false
+  }
+]

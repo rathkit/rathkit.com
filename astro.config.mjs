@@ -37,8 +37,18 @@ export default defineConfig({
             { label: 'Compatibility', link: '/docs/rte/compatibility/' },
             'docs/rte/quick-start',
             'docs/rte/starters',
-            'docs/rte/migrate',
-            'docs/rte/compat-packages',
+            {
+              label: 'Move to RTE',
+              items: [
+                'docs/rte/migrate',
+                'docs/rte/compat-packages',
+                {
+                  label: 'From other editors',
+                  collapsed: true,
+                  items: [{ autogenerate: { directory: 'docs/rte/migrate' } }],
+                },
+              ],
+            },
             'docs/rte/architecture',
             { label: 'Framework wrappers', items: ['docs/rte/react', 'docs/rte/vue', 'docs/rte/svelte', 'docs/rte/angular', 'docs/rte/jquery'] },
           ],

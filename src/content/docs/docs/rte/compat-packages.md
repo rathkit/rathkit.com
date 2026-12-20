@@ -17,32 +17,32 @@ over RTE. When the page has moved to RTE's own API completely, the package is re
 This is for the time in between. It is not a promise to behave like the other editor: where the two differ, a table in
 the package says so, with a note for each row. To move a plain form, see [Move a form to RTE](/docs/rte/migrate/).
 
-## The packages
+## Moving from another editor
 
 `@rathkit/rte-compat-core` holds the table format and the code every package shares. There is one package for each of fifteen
-other editors, named `@rathkit/rte-compat-<name>`. Each links to its README, which says which version of that editor's
-documentation its table was written against, what carries over, and where reading the documentation left gaps.
+other editors. Pick the one you are moving from; each page has the install line, an example, and what carries over.
 
-| Package | Notes |
+<!-- compat-table:start -->
+| Moving from | Package |
 | --- | --- |
-| [`@rathkit/rte-compat-core`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-core/README.md) | The shared table format. Installed with any of the others |
-| [`@rathkit/rte-compat-ckeditor`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-ckeditor/README.md) | |
-| [`@rathkit/rte-compat-draftjs`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-draftjs/README.md) | |
-| [`@rathkit/rte-compat-editorjs`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-editorjs/README.md) | |
-| [`@rathkit/rte-compat-froala`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-froala/README.md) | |
-| [`@rathkit/rte-compat-jodit`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-jodit/README.md) | |
-| [`@rathkit/rte-compat-lexical`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-lexical/README.md) | |
-| [`@rathkit/rte-compat-plate`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-plate/README.md) | Partial: its README says which part of that editor's documentation it covers |
-| [`@rathkit/rte-compat-prosemirror`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-prosemirror/README.md) | |
-| [`@rathkit/rte-compat-quill`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-quill/README.md) | |
-| [`@rathkit/rte-compat-slate`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-slate/README.md) | |
-| [`@rathkit/rte-compat-summernote`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-summernote/README.md) | |
-| [`@rathkit/rte-compat-tinymce`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-tinymce/README.md) | |
-| [`@rathkit/rte-compat-tiptap`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-tiptap/README.md) | |
-| [`@rathkit/rte-compat-toastui`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-toastui/README.md) | |
-| [`@rathkit/rte-compat-trix`](https://github.com/rathkit/rte/blob/v{{rte}}/packages/rte-compat-trix/README.md) | |
+| [CKEditor 5](/docs/rte/migrate/from-ckeditor/) | `@rathkit/rte-compat-ckeditor` |
+| [Draft.js](/docs/rte/migrate/from-draftjs/) | `@rathkit/rte-compat-draftjs` |
+| [Editor.js](/docs/rte/migrate/from-editorjs/) | `@rathkit/rte-compat-editorjs` |
+| [Froala Editor](/docs/rte/migrate/from-froala/) | `@rathkit/rte-compat-froala` |
+| [Jodit](/docs/rte/migrate/from-jodit/) | `@rathkit/rte-compat-jodit` |
+| [Lexical](/docs/rte/migrate/from-lexical/) | `@rathkit/rte-compat-lexical` |
+| [Plate](/docs/rte/migrate/from-plate/) (partial) | `@rathkit/rte-compat-plate` |
+| [ProseMirror](/docs/rte/migrate/from-prosemirror/) | `@rathkit/rte-compat-prosemirror` |
+| [Quill](/docs/rte/migrate/from-quill/) | `@rathkit/rte-compat-quill` |
+| [Slate](/docs/rte/migrate/from-slate/) | `@rathkit/rte-compat-slate` |
+| [Summernote](/docs/rte/migrate/from-summernote/) | `@rathkit/rte-compat-summernote` |
+| [TinyMCE](/docs/rte/migrate/from-tinymce/) | `@rathkit/rte-compat-tinymce` |
+| [Tiptap](/docs/rte/migrate/from-tiptap/) | `@rathkit/rte-compat-tiptap` |
+| [Toast UI Editor](/docs/rte/migrate/from-toastui/) | `@rathkit/rte-compat-toastui` |
+| [Trix](/docs/rte/migrate/from-trix/) | `@rathkit/rte-compat-trix` |
+<!-- compat-table:end -->
 
-Product names inside package names belong to their owners. Rathkit is not affiliated with or endorsed by them.
+Names of other products belong to their owners. Rathkit is not affiliated with or endorsed by them.
 
 ## How a package works
 

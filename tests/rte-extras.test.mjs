@@ -24,15 +24,22 @@ test('the playground is built from the installed packages and runs from the site
   for (const file of ['playground.js', 'playground.css', 'base.css', 'light.css', 'dark.css']) assert.ok(existsSync(`dist/playground/${file}`), file);
   assert.doesNotMatch(html, /(?:src|href)="https?:\/\/(?!rathkit\.com)/, 'the playground loads nothing from another site');
 });
-test('the compat page lists every package, once, with the shared one', () => {
-  const html = page('docs/rte/compat-packages');
-  const names = ['rte-compat-core', 'rte-compat-ckeditor', 'rte-compat-draftjs', 'rte-compat-editorjs', 'rte-compat-froala', 'rte-compat-jodit', 'rte-compat-lexical', 'rte-compat-plate', 'rte-compat-prosemirror', 'rte-compat-quill', 'rte-compat-slate', 'rte-compat-summernote', 'rte-compat-tinymce', 'rte-compat-tiptap', 'rte-compat-toastui', 'rte-compat-trix'];
-  for (const n of names) {
-    const link = `href="https://github.com/rathkit/rte/blob/v${releases.rte.version}/packages/${n}/README.md"`;
-    assert.equal(html.split(link).length - 1, 1, n);
+const editors = JSON.parse(readFileSync('src/data/compat-packages.json', 'utf8'));
+test('every compat package has its own "Migrate from" page, linked from the overview and the sidebar', () => {
+  assert.equal(editors.length, 15);
+  const overview = page('docs/rte/compat-packages');
+  assert.ok(/not affiliated with or endorsed by/i.test(overview));
+  for (const { slug, name } of editors) {
+    const href = `/docs/rte/migrate/from-${slug}/`;
+    assert.ok(overview.includes(`href="${href}"`), `the overview does not link ${href}`);
+    const html = page(`docs/rte/migrate/from-${slug}`);
+    assert.ok(html.includes(`Migrate from ${name}`), `${slug}: title`);
+    assert.ok(html.includes(`npm install @rathkit/rte-compat-${slug}@next`), `${slug}: install line`);
+    const readme = `href="https://github.com/rathkit/rte/blob/v${releases.rte.version}/packages/rte-compat-${slug}/README.md"`;
+    assert.equal(html.split(readme).length - 1, 1, `${slug}: README link`);
+    assert.ok(/not affiliated with or endorsed by/i.test(html), `${slug}: non-affiliation line`);
+    assert.ok(html.includes(`href="${href}"`), `${slug}: not in the sidebar`);
   }
-  assert.ok(/not affiliated with or endorsed by/i.test(html));
-  assert.ok(!/<title>[^<]*compat-[^<]*<\/title>/.test(html), 'the title has a package name');
 });
 test('the new RTE pages are in the docs sidebar and the overview counts 28 packages', () => {
   const overview = page('docs/rte');
