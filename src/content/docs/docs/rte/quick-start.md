@@ -71,7 +71,7 @@ See the [script-tag build](https://github.com/rathkit/rte/blob/v{{rte}}/docs/SCR
 
 ## Try it, or start from a project
 
-The [playground](/playground/) runs the editor with live options and a toggle for each toolbar item, and keeps your settings in the
+The [playground](/kit/rte/playground/) runs the editor with live options and a toggle for each toolbar item, and keeps your settings in the
 link. The [starters](/docs/rte/starters/) are small projects for eleven stacks, to copy. If you have a field today that you want to
 replace, see [Move a form to RTE](/docs/rte/migrate/).
 

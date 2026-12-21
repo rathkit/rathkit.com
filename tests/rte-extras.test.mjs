@@ -18,10 +18,10 @@ test('the script-tag hash on the site is the hash of the installed package file'
   assert.ok(quick.includes(`rte-ui@${releases.rte.version}/dist/standalone.js`), 'the quick start does not use the exact version');
 });
 test('the playground is built from the installed packages and runs from the site alone', () => {
-  const html = readFileSync('dist/playground/index.html', 'utf8');
+  const html = readFileSync('dist/kit/rte/playground/index.html', 'utf8');
   assert.ok(html.includes(`integrity="${releases.rte.sri}"`));
-  assert.equal(sha384('dist/playground/standalone.js'), releases.rte.sri, 'the served script is not the one the hash is for');
-  for (const file of ['playground.js', 'playground.css', 'base.css', 'light.css', 'dark.css']) assert.ok(existsSync(`dist/playground/${file}`), file);
+  assert.equal(sha384('dist/kit/rte/playground/standalone.js'), releases.rte.sri, 'the served script is not the one the hash is for');
+  for (const file of ['playground.js', 'playground.css', 'base.css', 'light.css', 'dark.css']) assert.ok(existsSync(`dist/kit/rte/playground/${file}`), file);
   assert.doesNotMatch(html, /(?:src|href)="https?:\/\/(?!rathkit\.com)/, 'the playground loads nothing from another site');
 });
 const editors = JSON.parse(readFileSync('src/data/compat-packages.json', 'utf8'));
@@ -45,5 +45,11 @@ test('the new RTE pages are in the docs sidebar and the overview counts 28 packa
   const overview = page('docs/rte');
   for (const href of ['/docs/rte/starters/', '/docs/rte/migrate/', '/docs/rte/compat-packages/']) assert.ok(overview.includes(`href="${href}"`), href);
   assert.ok(overview.includes('There are 28 packages'));
-  assert.ok(page('kit/rte').includes('href="/playground/"'));
+  assert.ok(page('kit/rte').includes('href="/kit/rte/playground/"'));
+});
+
+test('the old /playground/ address redirects to the playground under the RTE page', () => {
+  const htaccess = readFileSync('dist/.htaccess', 'utf8');
+  assert.match(htaccess, /RewriteRule \^playground\/\?\$ \/kit\/rte\/playground\/ \[R=301,L\]/);
+  assert.ok(!existsSync('dist/playground'), 'the playground is still built at the old address');
 });

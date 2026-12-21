@@ -26,7 +26,7 @@ export function llmsText(version: string, parts: LlmsParts): string {
     [
       'To replace a form field, follow https://rathkit.com/docs/rte/migrate/.',
       'To keep calling the settings and methods of another editor while a page moves over, there are sixteen `@rathkit/rte-compat-*` packages: https://rathkit.com/docs/rte/compat-packages/.',
-      'To try the editor: https://rathkit.com/playground/ and https://rathkit.com/docs/rte/starters/.',
+      'To try the editor: https://rathkit.com/kit/rte/playground/ and https://rathkit.com/docs/rte/starters/.',
     ].join('\n'),
     '## Using with a coding agent',
     ...sections,

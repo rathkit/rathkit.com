@@ -43,7 +43,7 @@ the wrappers:
 
 Sixteen more, `@rathkit/rte-compat-core` and one `@rathkit/rte-compat-<name>` for each of fifteen other editors, let a page
 move to RTE in steps: see the [compat packages](/docs/rte/compat-packages/). To replace a form field, see
-[Move a form to RTE](/docs/rte/migrate/). To try the editor, use the [playground](/playground/) or copy a
+[Move a form to RTE](/docs/rte/migrate/). To try the editor, use the [playground](/kit/rte/playground/) or copy a
 [starter](/docs/rte/starters/).
 
 Open-source packages live under the `@rathkit` scope on npm. Premium RTE packages
