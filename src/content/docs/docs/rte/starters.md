@@ -34,11 +34,12 @@ git clone --depth 1 --branch v{{rte}} https://github.com/rathkit/rte.git
 cp -r rte/starters/vanilla my-editor
 cd my-editor
 pnpm install
+pnpm update "@rathkit/*"
 pnpm dev
 ```
 
-The starters use pnpm. The editor is on the `next` tag while it is in beta, and each starter's lockfile pins a version, so a copy
-starts from the version it was last refreshed to. To move it to the newest beta, run `pnpm update "@rathkit/*"` in the copy.
+The starters use pnpm. The editor is on the `next` tag while it is in beta, and a lockfile keeps `next` at the version it first resolved. A release tag
+never changes, so a copy taken from `v{{rte}}` may start on an older beta. `pnpm update "@rathkit/*"` moves it to the newest one, so run it once after the install.
 
 The RTE repository has a check, `tools/starters/run.sh <name>`, that installs a starter from its lockfile, builds it, serves the build and
 drives it in Chromium with the network off for everything after the install.
