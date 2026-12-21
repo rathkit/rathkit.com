@@ -38,3 +38,10 @@ test('the recipes index links every recipe and the stability page names the rele
   for (const name of recipes) assert.ok(index.includes(`href="/docs/rte/recipes/${name}/"`), `the recipes index does not link ${name}`);
   assert.ok(page('docs/rte/stability').includes(`This page describes RTE ${releases.rte.version}.`));
 });
+
+test('the plugin guide and the support policy are pages and are in the sidebar', () => {
+  const html = page('docs/rte/stability');
+  for (const href of ['/docs/rte/plugins/', '/docs/rte/support/']) assert.ok(html.includes(`href="${href}"`), `the sidebar has no link to ${href}`);
+  assert.match(page('docs/rte/support'), /twelve months/);
+  assert.match(page('docs/rte/support'), /six months/);
+});

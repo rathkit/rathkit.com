@@ -1,7 +1,7 @@
 // Writes the RTE API reference, the recipes and the stability page from RTE's own docs folder.
-//   node scripts/rte-docs-pages.mjs <folder that holds api/, recipes/ and STABILITY.md> <tag>
+//   node scripts/rte-docs-pages.mjs <folder that holds api/, recipes/, STABILITY.md, PLUGINS.md and RELEASING.md> <tag>
 // Run it again with a newer folder and tag after a release. It owns src/content/docs/docs/rte/api/,
-// src/content/docs/docs/rte/recipes/ and src/content/docs/docs/rte/stability.md and replaces what is in them.
+// src/content/docs/docs/rte/recipes/, stability.md, plugins.md and support.md in the same folder and replaces what is in them.
 // The text is RTE's: change it there, not here. This script only adds the page header the site needs, turns links
 // between those pages into site links, points links to the other RTE docs at the tag, and fills in the version.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -128,6 +128,32 @@ writeFileSync(
     'Which options, events, commands, element events, warning codes and style tokens are stable, and which are experimental.',
     rewrite(`This page describes RTE {{rte}}.\n${stability.slice(h1[0].length)}`, 'stability'),
     'STABILITY.md',
+  ),
+);
+count += 1;
+
+// The plugin guide, whole.
+const plugins = readFileSync(join(from, 'PLUGINS.md'), 'utf8');
+const ph1 = plugins.match(/^# (.+)\n/);
+if (!ph1) throw new Error('PLUGINS.md has no heading');
+const pluginBody = plugins.slice(ph1[0].length);
+writeFileSync(join(docs, 'plugins.md'), page(ph1[1].replace(/`/g, ''), describe(pluginBody), rewrite(pluginBody, 'plugins'), 'PLUGINS.md'));
+count += 1;
+
+// The support, deprecation and version policy: one section of RELEASING.md, as written.
+const releasing = readFileSync(join(from, 'RELEASING.md'), 'utf8');
+const start = releasing.indexOf('### Support, deprecation and version policy\n');
+if (start < 0) throw new Error('RELEASING.md has no support, deprecation and version policy section');
+const rest = releasing.slice(start).replace(/^### .+\n/, '');
+const end = rest.search(/^#{2,3} /m);
+const policy = (end < 0 ? rest : rest.slice(0, end)).trim();
+writeFileSync(
+  join(docs, 'support.md'),
+  page(
+    'Support, deprecation and versions',
+    'What the editor promises about versions, which releases get fixes, how a name is deprecated before it is removed, and how security fixes are made.',
+    rewrite(`${policy}\n\nThis is a section of [RELEASING.md](${github}RELEASING.md), the release guide in the repository.`, 'support'),
+    'RELEASING.md',
   ),
 );
 count += 1;

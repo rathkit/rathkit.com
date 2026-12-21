@@ -70,6 +70,8 @@ export default defineConfig({
             },
             { label: 'Recipes', collapsed: true, items: [{ autogenerate: { directory: 'docs/rte/recipes' } }] },
             'docs/rte/stability',
+            'docs/rte/support',
+            'docs/rte/plugins',
             'docs/rte/architecture',
             { label: 'Framework wrappers', items: ['docs/rte/react', 'docs/rte/vue', 'docs/rte/svelte', 'docs/rte/angular', 'docs/rte/jquery'] },
           ],
