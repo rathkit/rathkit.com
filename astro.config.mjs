@@ -1,5 +1,14 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { readdirSync } from 'node:fs';
+
+// The API reference pages are written by scripts/rte-docs-pages.mjs; the sidebar lists what is there.
+const apiTopics = ['options', 'events', 'commands', 'warnings', 'tokens', 'plugin-api'];
+const apiPages = readdirSync('src/content/docs/docs/rte/api')
+  .filter((f) => f.endsWith('.md') && f !== 'index.md')
+  .map((f) => f.replace(/\.md$/, ''))
+  .filter((name) => !apiTopics.includes(name))
+  .sort();
 
 // Marketing pages live in src/pages. Starlight serves the docs under /docs/
 // because its content sits in src/content/docs/docs.
@@ -49,6 +58,18 @@ export default defineConfig({
                 },
               ],
             },
+            {
+              label: 'API reference',
+              collapsed: true,
+              items: [
+                'docs/rte/api',
+                ...apiTopics.map((name) => `docs/rte/api/${name}`),
+                { label: 'Packages', collapsed: true, items: apiPages.filter((n) => !n.startsWith('rte-compat-')).map((name) => `docs/rte/api/${name}`) },
+                { label: 'Compatibility packages', collapsed: true, items: apiPages.filter((n) => n.startsWith('rte-compat-')).map((name) => `docs/rte/api/${name}`) },
+              ],
+            },
+            { label: 'Recipes', collapsed: true, items: [{ autogenerate: { directory: 'docs/rte/recipes' } }] },
+            'docs/rte/stability',
             'docs/rte/architecture',
             { label: 'Framework wrappers', items: ['docs/rte/react', 'docs/rte/vue', 'docs/rte/svelte', 'docs/rte/angular', 'docs/rte/jquery'] },
           ],

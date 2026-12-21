@@ -46,7 +46,8 @@ for (const [url, html] of pages) {
   // Attribute values are dropped first: a code sample's copy button holds the sample's own markup.
   const h1 = (html.replace(/="[^"]*"/g, '=""').match(/<h1\b/g) || []).length;
   if (h1 !== 1) fail(`${url}: ${h1} h1 elements`);
-  for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+  // A code sample's copy button holds the sample's own text, which can name a tag.
+  for (const [tag] of html.replace(/\sdata-code="[^"]*"/g, '').matchAll(/<img\b[^>]*>/g)) {
     if (!/\salt[\s=>]/.test(tag)) fail(`${url}: image without alt: ${tag.slice(0, 80)}`);
   }
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
