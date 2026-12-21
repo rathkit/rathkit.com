@@ -38,6 +38,8 @@ Importing the package defines nothing by itself. Importing `@rathkit/rte-element
 registers `<rte-editor>` and `<rte-toolbar>`. The page needs a bundler or an import map that
 resolves the three packages.
 
+The editor in this example is `required`, so the form will not submit while it is empty. To show your own message in place of the browser's, see [forms and validation](/docs/rte/recipes/forms-and-validation/).
+
 ## Without a bundler: one script tag
 
 For a page with no bundler and no import map, `@rathkit/rte-ui` ships `dist/standalone.js`, a classic script that holds the editor,
