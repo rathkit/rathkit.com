@@ -22,7 +22,7 @@ const chart = (id: string) => {
 };
 // The order of Pack's own summary chart.
 const measures = current
-  ? ['build-time', 'build-memory', 'size-minified', 'size-gzip', 'rebuild-minified', 'rebuild-plain', 'dev-start', 'hot-update'].map(chart)
+  ? ['build-time', 'build-memory', 'size-minified', 'size-gzip', 'size-brotli', 'rebuild-minified', 'rebuild-plain', 'dev-start', 'hot-update'].map(chart)
   : [];
 // A chosen tile shows its chart. The other charts are hidden only where the browser can do that.
 const picks = `@supports selector(:has(*)){.cmp-panel{display:none}${measures
@@ -120,7 +120,7 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
         Issues and milestones as of {meta.checked}.{' '}
         <a href={`https://github.com/rathkit/pack/blob/${meta.tableCommit}/docs/benchmarks.md#where-another-tool-wins`}>
           Every case where another tool wins, with its figures
-        </a>, including style sheet size against a tool outside these charts.
+        </a>, including style sheet size against a tool outside these charts (<a href="https://github.com/rathkit/pack/issues/366">#366: {milestones[366] ? `planned for ${milestones[366]}` : 'no milestone yet'}</a>).
       </p>
 
       <p class="muted method-tools">Tools and plugins: {Object.entries(results.tools).map(([name, v]) => `${name} ${v}`).join('; ')}.</p>

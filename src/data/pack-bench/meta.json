@@ -1,23 +1,110 @@
 {
-  "file": "2026-12-07-d628460-924530d.json",
-  "publishedCommit": "45a075b",
-  "tableCommit": "af30874",
-  "checked": "2026-12-07",
+  "file": "2026-12-25-bba5eb3-bac3431.json",
+  "publishedCommit": "572f58c",
+  "tableCommit": "fdb6e22",
+  "checked": "2026-12-26",
   "milestones": {
-    "126": "0.6.0-beta.0",
-    "127": "0.6.0-beta.0",
-    "177": "0.7.0-beta.0",
-    "178": "0.7.0-beta.0",
-    "179": "0.7.0-beta.0",
-    "190": "0.6.0-beta.0",
-    "204": null
+    "361": "0.7.0-beta.0",
+    "362": "0.7.0-beta.0",
+    "363": "0.7.0-beta.0",
+    "364": "0.7.0-beta.0",
+    "365": "0.7.0-beta.0",
+    "366": "0.7.0-beta.0",
+    "372": "0.7.0-beta.0"
   },
   "trails": [
-    { "what": "Output size on the 1,500-module app", "charts": ["size-minified", "size-gzip"], "tools": ["rspack", "rollup", "rolldown"], "why": "Pack keeps dead code: values and calls that nothing reads. rolldown is ahead in the minified build.", "issues": [190] },
-    { "what": "Output size on a number of other workloads", "charts": ["size-minified", "size-gzip"], "tools": ["rollup", "rolldown", "rspack", "webpack", "vite", "parcel2", "parcel3", "esbuild"], "why": "Which tool leads depends on the workload. Not confirmed case by case; likely dead code kept, functions inlined across modules and unused parameters removed.", "issues": [190, 126, 127] },
-    { "what": "Rebuild time in watch mode: most plain rebuilds, and two minified workloads", "charts": ["rebuild-plain", "rebuild-minified"], "tools": ["parcel3", "parcel2"], "why": "The plain builds do partly different work, because Parcel does not optimize them. The rest is not established.", "issues": [177] },
-    { "what": "Hot update latency", "charts": ["hot-update"], "tools": ["vite", "parcel3", "parcel2", "rspack"], "why": "Vite leads on every served workload, Parcel 3 and Parcel 2 on most, rspack on the 1,500-module app only. Reason not established. The update notices differ in kind between tools.", "issues": [178] },
-    { "what": "Dev server start on some workloads", "charts": ["dev-start"], "tools": ["parcel3"], "why": "Reason not established. Parcel 3 has a persistent cache.", "issues": [179] },
-    { "what": "Dev server memory on the 1,500-module app", "charts": [], "tools": ["parcel3"], "why": "Reason not established.", "issues": [204] }
+    {
+      "what": "Output size of React, unminified",
+      "charts": [],
+      "tools": [
+        "rolldown"
+      ],
+      "why": "rolldown writes 1,305 bytes less (0.3%); with gzip 2,184 less (2.3%), with brotli 1,023 less (2.1%). Reason not known.",
+      "issues": [
+        363
+      ]
+    },
+    {
+      "what": "Output size of the Preact app, unminified, compressed",
+      "charts": [],
+      "tools": [
+        "rollup"
+      ],
+      "why": "Rollup writes 14 bytes less with gzip and 3 with brotli. Reason not known.",
+      "issues": [
+        364
+      ]
+    },
+    {
+      "what": "Output size of the monorepo-style app, unminified, with brotli",
+      "charts": [],
+      "tools": [
+        "rollup"
+      ],
+      "why": "A tie at 2,762 bytes. Reason not known.",
+      "issues": [
+        364
+      ]
+    },
+    {
+      "what": "Output size, minified, with brotli",
+      "charts": [
+        "size-brotli"
+      ],
+      "tools": [
+        "bun",
+        "rollup",
+        "rspack",
+        "parcel2"
+      ],
+      "why": "Bun on React by 759 bytes. Rollup on lodash-es by 191, on the monorepo-style app by 148 and, with a source map, on the Svelte app by 6. rspack on Zod by 5. On the monorepo-style app Bun and Parcel 2 are ahead as well. Pack's rewrites are chosen by gzip size first.",
+      "issues": [
+        365
+      ]
+    },
+    {
+      "what": "Memory in watch mode, the TypeScript compiler",
+      "charts": [],
+      "tools": [
+        "bun"
+      ],
+      "why": "Plain 123 against 147 MB, minified 105 against 180 MB. Pack keeps modules, scans and minified pieces for the next rebuild; not measured by part.",
+      "issues": [
+        372
+      ]
+    },
+    {
+      "what": "Memory in watch mode, three.js, minified",
+      "charts": [],
+      "tools": [
+        "bun"
+      ],
+      "why": "34 against 45 MB, for the same reason.",
+      "issues": [
+        372
+      ]
+    },
+    {
+      "what": "Dev server memory on the 1,500-module app",
+      "charts": [],
+      "tools": [
+        "parcel3"
+      ],
+      "why": "119 against 230 MB. The server keeps what the next change is rebuilt from.",
+      "issues": [
+        361
+      ]
+    },
+    {
+      "what": "Dev server memory on three.js",
+      "charts": [],
+      "tools": [
+        "esbuild"
+      ],
+      "why": "47.6 against 49.7 MB. Reason not known.",
+      "issues": [
+        362
+      ]
+    }
   ]
 }

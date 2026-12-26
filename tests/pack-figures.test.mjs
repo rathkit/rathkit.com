@@ -15,7 +15,7 @@ const current = showFigures(results, releases.pack.version);
 const svg = (id) => readFileSync(join('src/data/pack-bench', `${id}.svg`), 'utf8');
 const data = json('src/data/pack-bench/charts.json');
 const figures = (id) => chartFigures(data, id, results);
-const measures = ['build-time', 'build-memory', 'size-minified', 'size-gzip', 'rebuild-minified', 'rebuild-plain', 'dev-start', 'hot-update'];
+const measures = ['build-time', 'build-memory', 'size-minified', 'size-gzip', 'size-brotli', 'rebuild-minified', 'rebuild-plain', 'dev-start', 'hot-update'];
 
 test('figures show only for the published Pack version', () => {
   assert.equal(measured(results), results.pack.version.replace(/^rkp /, ''));
@@ -23,7 +23,7 @@ test('figures show only for the published Pack version', () => {
   assert.equal(showFigures({ pack: { version: 'rkp 1.0.0' } }, '1.0.1'), false);
 });
 test('every chart was drawn from the copied results', () => {
-  assert.equal(charts.length, 9);
+  assert.equal(charts.length, 10);
   for (const f of charts) {
     const svg = readFileSync(join('src/data/pack-bench', f), 'utf8');
     assert.ok(svg.includes(`Source: ${meta.file}`), `${f} source`);
@@ -139,5 +139,5 @@ test('the method is folded and closed, every tool version stays outside the fold
 test('the trailing rows call the development server by the name its chart uses', () => {
   const text = meta.trails.map((r) => r.what).join('\n');
   assert.ok(!/Development server/.test(text));
-  assert.ok(/Dev server start/.test(text) && /Dev server memory/.test(text));
+  assert.ok(/Dev server memory/.test(text));
 });

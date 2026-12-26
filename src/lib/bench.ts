@@ -8,6 +8,7 @@ export interface Results {
 
 /** The names the charts use, and the key of each in the results file's tool list. */
 export const toolNames: Record<string, string> = {
+  bun: 'Bun',
   esbuild: 'esbuild',
   rolldown: 'rolldown',
   rspack: 'rspack',
