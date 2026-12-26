@@ -25,7 +25,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -110,7 +109,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   }
   .top nav { display: flex; align-items: center; gap: 20px; }
-  .top nav a { color: var(--rk-fg); text-decoration: none; font-weight: 500; }
+  .top nav a { color: var(--rk-fg); text-decoration: none; font-weight: 500; padding: 10px 0; }
   .top nav a:hover { color: var(--rk-mark); }
   .brand { display: inline-flex; line-height: 0; }
   .lk { height: 31px; width: auto; }
@@ -127,6 +126,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     padding: 6px 12px; font: 600 0.85rem var(--rk-font-display);
   }
   #theme i { width: 14px; height: 14px; display: block; border: 1px solid var(--rk-fg); background: linear-gradient(90deg, var(--rk-fg) 50%, transparent 50%); }
+  :root[data-theme='dark'] #theme i { transform: rotate(180deg); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) #theme i { transform: rotate(180deg); } }
+  @media (prefers-reduced-motion: no-preference) { #theme i { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); } }
+  #theme { min-height: 44px; }
   :focus-visible { outline: 2px solid var(--rk-brass); outline-offset: 2px; }
   footer { border-top: 1px solid var(--rk-line); margin-top: 96px; }
   .foot {
@@ -134,5 +137,5 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--rk-muted); font-size: 0.9rem;
   }
   .foot ul { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; margin: 0; padding: 0; }
-  .foot a { color: var(--rk-muted); }
+  .foot a { color: var(--rk-muted); display: inline-block; padding: 4px 0; }
 </style>

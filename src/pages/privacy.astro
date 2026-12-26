@@ -7,7 +7,6 @@ import Site from '../layouts/Site.astro';
   description="What rathkit.com collects (nothing through the page), what your browser stores, and what happens when you email us."
 >
   <article class="doc">
-    <p class="eyebrow">Privacy</p>
     <h1>This site collects nothing about you.</h1>
     <p class="lede">
       This page covers rathkit.com and its docs, which are run by Rathkit LLC, a New York limited liability company. It is short because there is little to say. Last updated October 28, 2026.
@@ -55,10 +54,10 @@ import Site from '../layouts/Site.astro';
 
 <style>
   .doc { max-width: 760px; margin: 0 auto; padding: 56px 16px 0; display: flex; flex-direction: column; gap: 14px; }
-  .eyebrow { font: 500 0.75rem var(--rk-font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--rk-brass-ink); }
   h1 { font-size: clamp(2rem, 5.5vw, 3.2rem); font-weight: 800; line-height: 1.05; }
   .lede { font-size: 1.1rem; color: var(--rk-muted); text-wrap: pretty; }
-  h2 { font-size: 1.3rem; font-weight: 800; margin-top: 22px; }
+  .doc h2 { font-size: 1.3rem; font-weight: 800; margin: 36px 0 -4px; }
+  .doc :is(p, li) { max-width: 62ch; }
   p, li { text-wrap: pretty; }
   ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 6px; }
   code { font-family: var(--rk-font-mono); font-size: 0.9em; background: var(--rk-sunk); padding: 1px 5px; }

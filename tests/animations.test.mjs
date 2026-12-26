@@ -35,7 +35,7 @@ for (const [slug, words] of [['pack', ['app.tsx', 'unused()', 'left out', 'hot u
   });
 }
 test('looping animation waits for the play class', () => {
-  for (const name of ['KitOpening', 'PackGraph', 'NxGraph']) {
+  for (const name of ['PackGraph', 'NxGraph']) {
     const file = `src/components/${name}.astro`;
     assert.ok(existsSync(file), file);
     const css = readFileSync(file, 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1];
@@ -43,8 +43,8 @@ test('looping animation waits for the play class', () => {
     assert.ok(!/blur\(|offset-distance/.test(css), name);
   }
 });
-test('card pieces and feature reveals never loop', () => {
-  for (const file of ['src/components/ProductCard.astro', 'src/pages/kit/[slug].astro']) {
+test('card pieces, feature reveals, the hero typing and the copy button never loop', () => {
+  for (const file of ['src/components/ProductCard.astro', 'src/pages/kit/[slug].astro', 'src/components/HeroProof.astro', 'src/components/CopyCode.astro']) {
     const source = readFileSync(file, 'utf8');
     assert.match(source, /prefers-reduced-motion: no-preference/, file);
     assert.ok(!/infinite/.test(source), file);

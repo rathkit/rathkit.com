@@ -7,7 +7,6 @@ import Site from '../layouts/Site.astro';
   description="The terms for using rathkit.com and its docs: how the software licenses relate to these terms, how the Rathkit name may be used, and the limits on what the site promises."
 >
   <article class="doc">
-    <p class="eyebrow">Terms</p>
     <h1>Terms of use</h1>
     <p class="lede">
       These terms cover rathkit.com and its docs, which are run by Rathkit LLC ("Rathkit"), a New York limited liability company. Last updated November 17, 2026.
@@ -72,10 +71,10 @@ import Site from '../layouts/Site.astro';
 
 <style>
   .doc { max-width: 760px; margin: 0 auto; padding: 56px 16px 0; display: flex; flex-direction: column; gap: 14px; }
-  .eyebrow { font: 500 0.75rem var(--rk-font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--rk-brass-ink); }
   h1 { font-size: clamp(2rem, 5.5vw, 3.2rem); font-weight: 800; line-height: 1.05; }
   .lede { font-size: 1.1rem; color: var(--rk-muted); text-wrap: pretty; }
-  h2 { font-size: 1.3rem; font-weight: 800; margin-top: 22px; }
+  .doc h2 { font-size: 1.3rem; font-weight: 800; margin: 36px 0 -4px; }
+  .doc :is(p, li) { max-width: 62ch; }
   p, li { text-wrap: pretty; }
   code { font-family: var(--rk-font-mono); font-size: 0.9em; background: var(--rk-sunk); padding: 1px 5px; }
 </style>

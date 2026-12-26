@@ -41,3 +41,12 @@ h1, h2, h3, h4 {
   font-stretch: 112%;
   letter-spacing: -0.01em;
 }
+/* Running text stays at a readable line length, and a last line is never a single word. */
+.sl-markdown-content :is(p, li, dd) { max-width: 62ch; text-wrap: pretty; }
+/* A package name is one token: keep it on one line, and let the table scroll if it must. */
+.sl-markdown-content td:first-child:has(> code:only-child) { white-space: nowrap; }
+/* The skip link keeps its size when it takes focus, so focusing it moves nothing. */
+.sl-skip-link { display: block; padding: 0.5rem 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .sl-markdown-content a { transition: color 0.15s; }
+}

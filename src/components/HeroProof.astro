@@ -1,0 +1,43 @@
+---
+// The home page's proof: the check anyone can run. Each package lists no dependencies, so the command prints nothing.
+// The markup is the finished picture. The typing plays once, and only where the visitor welcomes motion.
+const packages = ['@rathkit/rte-core', '@rathkit/pack', '@rathkit/nx-plugin'];
+const lines = packages.map((name) => ({ command: `npm view ${name}@next dependencies` }));
+---
+
+<figure class="proof">
+  <pre class="term" tabindex="0" aria-label="Three npm commands. Each prints nothing, because the package has no dependencies."><code>{lines.map((line, i) => (
+<span class="ln" style={`--i:${i};--n:${line.command.length + 2}`}><span class="cmd"><span class="dim">$</span> {line.command}</span>
+<span class="out">no output: no dependencies</span></span>
+))}</code></pre>
+  <figcaption>
+    <strong>Nothing in the box you didn't ask for.</strong>
+    <span>Each package lists no dependencies. <a href="/docs/verify/">Check it yourself</a>.</span>
+  </figcaption>
+</figure>
+
+<style>
+  .proof { margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 520px; width: 100%; }
+  .term {
+    --ink: #FFFFFF; --soft: #BFD0EA; --gold: #E0A850;
+    margin: 0; padding: 18px 16px; background: #17408B; color: var(--ink); overflow-x: auto;
+    font: clamp(11px, 2.9vw, 0.85rem)/1.7 var(--rk-font-mono);
+  }
+  :global(:root[data-theme='dark']) .term { background: #12306B; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .term { background: #12306B; } }
+  .term code { display: flex; flex-direction: column; gap: 10px; font: inherit; }
+  .ln { display: flex; flex-direction: column; }
+  .cmd { display: block; white-space: pre; overflow: hidden; width: calc(var(--n) * 1ch); }
+  .dim { color: var(--soft); }
+  .out { color: var(--gold); }
+  figcaption { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; color: var(--rk-muted); }
+  figcaption strong { font: 700 1.2rem var(--rk-font-display); font-stretch: 112%; color: var(--rk-fg); }
+
+  /* Plays once: each command types in, then the empty result appears. */
+  @media (prefers-reduced-motion: no-preference) {
+    .cmd { animation: type 0.9s steps(var(--n), end) backwards; animation-delay: calc(0.3s + var(--i) * 1.3s); }
+    .out { animation: result 0.4s ease-out backwards; animation-delay: calc(1.25s + var(--i) * 1.3s); }
+  }
+  @keyframes type { from { width: 0; } }
+  @keyframes result { from { opacity: 0; transform: translateY(4px); } }
+</style>

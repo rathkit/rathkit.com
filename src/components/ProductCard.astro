@@ -11,7 +11,7 @@ const { product, level: Heading = 'h2' } = Astro.props;
 
 <article class="card">
   <p class="tag">Beta · {version(product, releases)}</p>
-  <Heading><a href={`/kit/${product.slug}/`}>{product.name}</a></Heading>
+  <Heading><a href={`/kit/${product.slug}/`}>{product.name}<span class="arr" aria-hidden="true">→</span></a></Heading>
   <p class="summary">{product.summary}</p>
   <ul class="parts" aria-label="Pieces">
     {product.parts.map((part, i) => <li style={`animation-delay:${(0.2 + i * 0.18).toFixed(2)}s`}>{part}</li>)}
@@ -25,6 +25,13 @@ const { product, level: Heading = 'h2' } = Astro.props;
     padding: 22px; display: flex; flex-direction: column; gap: 10px;
   }
   .card:hover { border-color: var(--rk-mark); }
+  .arr { display: inline-block; margin-left: 8px; color: var(--rk-mark); }
+  @media (prefers-reduced-motion: no-preference) {
+    .card { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s, border-color 0.2s; }
+    .card:hover, .card:focus-within { transform: translateY(-3px); box-shadow: 0 10px 24px -14px rgba(12, 26, 46, 0.45); }
+    .arr { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .card:hover .arr, .card:focus-within .arr { transform: translateX(6px); }
+  }
   .card a { color: var(--rk-fg); text-decoration: none; }
   /* The whole card is the link's target. */
   .card a::after { content: ''; position: absolute; inset: 0; }

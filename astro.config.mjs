@@ -35,7 +35,7 @@ export default defineConfig({
         { icon: 'heart', label: 'Sponsor', href: 'https://github.com/sponsors/rathpc' },
       ],
       routeMiddleware: './src/routeData.ts',
-      components: { Footer: './src/components/DocsFooter.astro' },
+      components: { Footer: './src/components/DocsFooter.astro', SocialIcons: './src/components/DocsNav.astro' },
       sidebar: [
         { label: 'Rathkit', items: ['docs', 'docs/principles', 'docs/free-and-paid', 'docs/security', 'docs/verify'] },
         {
@@ -81,7 +81,6 @@ export default defineConfig({
       ],
       head: [
         { tag: 'link', attrs: { rel: 'preload', href: '/fonts/archivo-latin-wdth-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
-        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/instrument-sans-latin-wght-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
         { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '48x48' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },

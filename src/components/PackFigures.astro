@@ -165,13 +165,22 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
   :global(:root[data-theme='dark']) .cmp { --cmp-bar: #338ced; }
   @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .cmp { --cmp-bar: #338ced; } }
   .cmp-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
-  @media (min-width: 640px) { .cmp-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 560px) { .cmp-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 559px) { .cmp-tile:nth-of-type(odd):last-of-type { grid-column: 1 / -1; } }
   legend, input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; overflow: hidden; pointer-events: none; }
   .cmp-tile { display: flex; flex-direction: column; gap: 4px; padding: 12px; min-width: 0; cursor: pointer; background: var(--rk-surface); border: 1px solid var(--rk-line); }
   input:checked + .cmp-tile { border-color: var(--rk-mark); box-shadow: inset 0 0 0 1px var(--rk-mark); }
   input:focus-visible + .cmp-tile { outline: 3px solid var(--rk-brass); outline-offset: 2px; }
   .cmp-name { font: 600 0.9rem var(--rk-font-display); }
   .cmp-score b { font: 800 1.7rem var(--rk-font-display); font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: no-preference) {
+    input:checked + .cmp-tile .cmp-meter span { animation: fill 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; transform-origin: left; }
+    input:checked + .cmp-tile .cmp-score b { display: inline-block; animation: pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+    .cmp-tile { transition: border-color 0.15s, transform 0.15s; }
+    .cmp-tile:hover { transform: translateY(-2px); }
+  }
+  @keyframes fill { from { transform: scaleX(0); } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.7); } }
   .cmp-small { font-size: 0.78rem; line-height: 1.4; color: var(--rk-muted); text-wrap: pretty; }
   .cmp-meter { height: 8px; border-radius: 4px; overflow: hidden; background: var(--rk-sunk); }
   .cmp-meter span { display: block; height: 100%; background: var(--cmp-bar); }
@@ -186,6 +195,7 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
   dd { color: var(--rk-muted); font-variant-numeric: tabular-nums; }
   .cmp-side ul { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
   .cmp-side .issues { font-size: inherit; margin-top: 2px; }
+  .figures > :is(p, ul), .trails li > p { max-width: 62ch; }
   .muted { color: var(--rk-muted); text-wrap: pretty; }
   .trails, .method { margin: 0; display: flex; flex-direction: column; gap: 12px; }
   .trails { list-style: none; padding: 0; }

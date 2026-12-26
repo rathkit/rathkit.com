@@ -12,9 +12,11 @@
   --rk-brass: #B9812A;
   --rk-brass-ink: #86590F;
   --rk-font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
-  --rk-font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rk-font-body: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --rk-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 }
+body { word-spacing: 0.06em; }
+code, pre, kbd, samp { word-spacing: normal; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --rk-bg: #090F1B; --rk-surface: #0F1829; --rk-fg: #E7EDF6; --rk-muted: #93A0B5;

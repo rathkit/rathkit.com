@@ -160,7 +160,7 @@ The full list is [known issues](https://github.com/rathkit/rte/blob/main/docs/KN
   A session of hours has not been run ([#73](https://github.com/rathkit/rte/issues/73)).
 - **The first use of a lazy part is not instant.** The find bar, dialogs and the other parts listed under the interface layers are fetched on
   first use, so a slow network shows up there and not at load.
-- **The plugin API is not frozen** ([#62](https://github.com/rathkit/rte/issues/62)), and there is no API reference yet
-  ([#64](https://github.com/rathkit/rte/issues/64)).
+- **The plugin API is not frozen** ([#62](https://github.com/rathkit/rte/issues/62)), and the [API reference](/docs/rte/api/) and
+  [stability](/docs/rte/stability/) pages say what is covered.
 - **Review.** There has been no independent security review ([#68](https://github.com/rathkit/rte/issues/68)), and no long
   record of fuzzing ([#69](https://github.com/rathkit/rte/issues/69)).

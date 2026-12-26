@@ -3,6 +3,7 @@ import Site from '../../layouts/Site.astro';
 import PackGraph from '../../components/PackGraph.astro';
 import PackFigures from '../../components/PackFigures.astro';
 import NxGraph from '../../components/NxGraph.astro';
+import CopyCode from '../../components/CopyCode.astro';
 import RteDemo from '../../components/RteDemo.astro';
 import releases from '../../data/releases.json';
 import { products, related, version, type Product } from '../../data/products';
@@ -25,6 +26,12 @@ const links = [
   { href: product.repo, label: 'GitHub' },
   { href: 'https://discord.gg/A5VBxgPaex', label: 'Discord' },
 ].filter((link) => !!link);
+// Each page opens with the thing that proves it best: the editor you can type in, the figures, the docs.
+const start = {
+  rte: { primary: { href: product.playground, label: 'Open the playground' }, second: { href: '/docs/rte/quick-start/', label: 'Quick start' } },
+  pack: { primary: { href: '#compare', label: 'See the figures' }, second: { href: '/docs/pack/quick-start/', label: 'Quick start' } },
+  'nx-plugin': { primary: { href: product.docs, label: 'Read the docs' }, second: { href: '/kit/pack/', label: 'About Pack' } },
+}[product.slug];
 ---
 
 <Site
@@ -38,22 +45,28 @@ const links = [
       <p class="tag">Beta · {version(product, releases)}</p>
       <h1>{product.name}</h1>
       <p class="lede">{product.summary}</p>
+      {start && (
+        <div class="cta">
+          <a class="btn" href={start.primary.href}>{start.primary.label}</a>
+          <a class="btn o" href={start.second.href}>{start.second.label}</a>
+        </div>
+      )}
     </header>
 
     {Demo && <Demo />}
 
-    {product.slug === 'pack' && <PackFigures />}
+    {product.slug === 'pack' && <div id="compare"><PackFigures /></div>}
 
     <section class="does">
       <h2>What it does</h2>
-      <ul class="features">
+      <dl class="features">
         {product.features.map((feature) => (
-          <li>
-            <h3>{feature.title}</h3>
-            <p>{feature.text}</p>
-          </li>
+          <div>
+            <dt>{feature.title}</dt>
+            <dd>{feature.text}</dd>
+          </div>
         ))}
-      </ul>
+      </dl>
     </section>
 
     {others.map((other) => (
@@ -62,7 +75,7 @@ const links = [
           <>
             <h2>Using Nx?</h2>
             <p>The Rathkit Nx plugin adds build and watch tasks to projects with a rathkit.config file, and serve to apps.</p>
-            <pre tabindex="0"><code>{other.install}</code></pre>
+            <CopyCode code={other.install} />
             {other.installNote && <p class="note">{other.installNote}</p>}
           </>
         ) : (
@@ -77,7 +90,7 @@ const links = [
 
     <section class="install">
       <h2>Install</h2>
-      <pre tabindex="0"><code>{product.install}</code></pre>
+      <CopyCode code={product.install} />
       {product.installNote && <p class="note">{product.installNote}</p>}
       <ul>{links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul>
     </section>
@@ -89,24 +102,32 @@ const links = [
   .intro, .related, .install { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   h1 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 800; line-height: 1.02; }
   .tag { font: 500 0.75rem var(--rk-font-mono); color: var(--rk-brass-ink); }
-  .lede { font-size: 1.15rem; color: var(--rk-muted); text-wrap: pretty; }
-  .related { background: var(--rk-surface); border: 1px solid var(--rk-line); padding: 22px; }
-  pre {
-    margin: 0; background: var(--rk-sunk); border: 1px solid var(--rk-line); padding: 14px 16px;
-    font: 0.85rem/1.6 var(--rk-font-mono); white-space: pre-wrap; overflow-wrap: anywhere;
+  .lede { font-size: 1.15rem; color: var(--rk-muted); max-width: 62ch; text-wrap: pretty; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 6px; }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; text-decoration: none;
+    font: 700 0.95rem var(--rk-font-display); background: var(--rk-mark); color: var(--rk-on-mark); border: 1px solid var(--rk-mark);
   }
+  .btn.o { background: transparent; color: var(--rk-fg); border-color: var(--rk-line); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { transform: translateY(1px); }
+  @media (prefers-reduced-motion: no-preference) { .btn { transition: filter 0.15s, transform 0.1s; } }
+  .related p, .install .note { max-width: 62ch; }
+  .install ul a { display: inline-block; padding: 8px 0; }
+  .related { background: var(--rk-surface); border: 1px solid var(--rk-line); padding: 22px; }
   .does { display: flex; flex-direction: column; gap: 14px; overflow-x: clip; }
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
-  .features li { background: var(--rk-surface); border: 1px solid var(--rk-line); border-top: 3px solid var(--rk-brass); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-  .features h3 { font-size: 1rem; }
-  .features p { color: var(--rk-muted); text-wrap: pretty; }
-  /* Each feature slides into place as it scrolls into view. It is never hidden, and browsers without scroll timelines show it still. */
+  .features { margin: 0; border-top: 1px solid var(--rk-line); }
+  .features div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--rk-line); }
+  @media (max-width: 560px) { .features div { grid-template-columns: minmax(0, 1fr); } }
+  .features dt { font: 700 1rem var(--rk-font-display); font-stretch: 108%; line-height: 1.3; }
+  .features dd { margin: 0; color: var(--rk-muted); max-width: 62ch; text-wrap: pretty; }
+  /* Each row eases into place as it scrolls into view. It is never hidden, and browsers without scroll timelines show it still. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .features li { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+      .features div { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
     }
   }
-  @keyframes reveal { from { opacity: 0.25; transform: translateX(-32px); } }
+  @keyframes reveal { from { opacity: 0.2; transform: translateY(14px); } }
   .note { font-size: 0.9rem; color: var(--rk-muted); text-wrap: pretty; }
   ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
 </style>

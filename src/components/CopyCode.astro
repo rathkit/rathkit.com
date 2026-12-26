@@ -1,0 +1,67 @@
+---
+// A command in a box, with a button that copies it. Without the script the text is still there to select.
+interface Props { code: string; label?: string }
+const { code, label = 'Copy command' } = Astro.props;
+---
+
+<div class="copy">
+  <pre tabindex="0"><code>{code}</code></pre>
+  <button type="button" class="copy-btn" aria-label={label} hidden>
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <g class="i-copy"><rect x="7" y="7" width="10" height="10" /><path d="M13 7V4H3v10h4" /></g>
+      <path class="i-done" pathLength="1" d="M4 10.5l4 4 8-9" />
+    </svg>
+    <span class="copy-say" role="status"></span>
+  </button>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.copy-btn')) {
+    if (!navigator.clipboard) continue;
+    button.hidden = false;
+    const say = button.querySelector('.copy-say')!;
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      const code = button.parentElement!.querySelector('code')!;
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+      } catch {
+        // Refused: select the text instead so the visitor can copy it.
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        getSelection()?.removeAllRanges();
+        getSelection()?.addRange(range);
+        return;
+      }
+      button.classList.add('done');
+      say.textContent = 'Copied';
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.classList.remove('done');
+        say.textContent = '';
+      }, 1800);
+    });
+  }
+</script>
+
+<style>
+  .copy { position: relative; min-width: 0; }
+  pre {
+    margin: 0; background: var(--rk-sunk); border: 1px solid var(--rk-line); padding: 14px 52px 14px 16px;
+    font: 0.85rem/1.6 var(--rk-font-mono); white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .copy-btn {
+    position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; display: grid; place-items: center;
+    background: transparent; color: var(--rk-muted); border: 0; cursor: pointer;
+  }
+  .copy-btn:hover { color: var(--rk-mark); }
+  .copy-btn .i-done { stroke-dasharray: 1; stroke-dashoffset: 1; stroke: var(--rk-brass-ink); }
+  .copy-btn.done .i-copy { opacity: 0; transform: scale(0.8); }
+  .copy-btn.done .i-done { stroke-dashoffset: 0; }
+  .i-copy { transform-origin: center; transform-box: fill-box; }
+  @media (prefers-reduced-motion: no-preference) {
+    .i-copy { transition: opacity 0.15s, transform 0.15s; }
+    .i-done { transition: stroke-dashoffset 0.3s ease-out 0.05s; }
+  }
+  .copy-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>

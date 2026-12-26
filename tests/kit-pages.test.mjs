@@ -12,7 +12,10 @@ test('the overview lists every product', () => {
   const html = page('kit');
   for (const p of products) assert.ok(html.includes(`href="/kit/${p.slug}/"`), p.slug);
 });
-test('no page for anything unbuilt', () => assert.ok(!existsSync('dist/kit/next')));
+test('no page for anything unbuilt', () => {
+  assert.ok(!existsSync('dist/kit/next'));
+  assert.ok(!/what(&#39;|')s next/i.test(page('kit')), 'no placeholder card');
+});
 test('a product page shows its version and install command', () => {
   for (const p of products) {
     const html = page(`kit/${p.slug}`);
