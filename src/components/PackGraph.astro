@@ -42,22 +42,20 @@ const files = [
 
 <style>
   .graph { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
-  svg { display: block; width: 100%; height: auto; background: #17408B; overflow: hidden; }
-  :global(:root[data-theme='dark']) svg { background: #12306B; }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) svg { background: #12306B; } }
-  text { font: 11px var(--rk-font-mono); text-anchor: middle; fill: #17408B; }
-  rect { fill: #fff; }
-  .wires { fill: none; stroke: #E0A850; stroke-opacity: 0.5; }
-  .dead rect { fill: none; stroke: #BFD0EA; stroke-dasharray: 4 3; }
-  .dead text, .note { fill: #BFD0EA; }
-  .core rect { fill: #E0A850; }
-  .core text { fill: #10203F; font-weight: 600; }
+  svg { display: block; width: 100%; height: auto; background: var(--rk-panel); border: 1px solid var(--rk-line); border-radius: var(--rk-radius); overflow: hidden; }
+  text { font: 11px var(--rk-font-mono); text-anchor: middle; fill: var(--rk-fg); }
+  rect { fill: var(--rk-bg); stroke: var(--rk-tick); }
+  .wires { fill: none; stroke: var(--rk-cyan); stroke-opacity: 0.5; }
+  .dead rect { fill: none; stroke: var(--rk-tick); stroke-dasharray: 4 3; }
+  .dead text, .note { fill: var(--rk-muted); }
+  .core rect { fill: var(--rk-cyan); }
+  .core text { fill: var(--rk-bg); font-weight: 600; }
   .core, .file { transform-box: fill-box; transform-origin: center; }
-  .pulse { fill: #fff; opacity: 0; }
-  .hot { fill: #E0A850; }
+  .pulse { fill: var(--rk-fg); opacity: 0; }
+  .hot { fill: var(--rk-cyan); }
   button {
     cursor: pointer; background: var(--rk-surface); color: var(--rk-fg); border: 1px solid var(--rk-line);
-    padding: 4px 10px; font: 600 0.8rem var(--rk-font-display);
+    padding: 4px 10px; border-radius: var(--rk-radius); font: 500 0.8rem var(--rk-font-display);
   }
   @media (prefers-reduced-motion: no-preference) {
     .play .file { animation: pack-file 8s cubic-bezier(0.6, 0, 0.3, 1) infinite both; }

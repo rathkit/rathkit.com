@@ -74,12 +74,12 @@ const themes = {
   light: css.match(/:root \{([\s\S]*?)\}/)[1],
   dark: css.match(/:root\[data-theme='dark'\] \{([\s\S]*?)\}/)[1],
 };
+const tokens = (block) => Object.fromEntries([...block.matchAll(/--rk-([\w-]+):\s*(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]]));
 for (const [name, block] of Object.entries(themes)) {
-  const v = Object.fromEntries([...block.matchAll(/--rk-([\w-]+):\s*(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]]));
-  const pairs = [
-    ['fg', 'bg'], ['fg', 'surface'], ['muted', 'bg'], ['muted', 'surface'], ['muted', 'sunk'],
-    ['mark', 'bg'], ['mark', 'surface'], ['brass-ink', 'bg'], ['brass-ink', 'surface'], ['on-mark', 'mark'],
-  ];
+  // Dark changes only some of the tokens.
+  const v = { ...tokens(themes.light), ...tokens(block) };
+  const pairs = ['fg', 'muted', 'cyan'].flatMap((ink) => ['bg', 'surface', 'panel', 'sunk'].map((ground) => [ink, ground]));
+  pairs.push(['volt-ink', 'volt'], ['bg', 'cyan']);
   for (const [fg, bg] of pairs) {
     const r = ratio(v[fg], v[bg]);
     if (r < 4.5) fail(`contrast ${name}: ${fg} on ${bg} is ${r.toFixed(2)}:1 (needs 4.5)`);

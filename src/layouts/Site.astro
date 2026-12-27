@@ -24,7 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -46,8 +46,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <a class="brand" href="/" aria-label="Rathkit home">
-        <img class="lk lk-light" src="/brand/lockup.svg" alt="rathkit" width="164" height="31" />
-        <img class="lk lk-dark" src="/brand/lockup-dark.svg" alt="rathkit" width="164" height="31" />
+        <img class="lk lk-light" src="/brand/lockup.svg" alt="rathkit" width="125" height="36" />
+        <img class="lk lk-dark" src="/brand/lockup-dark.svg" alt="rathkit" width="125" height="36" />
       </a>
       <nav aria-label="Main">
         <a href="/kit/">The kit</a>
@@ -99,20 +99,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     font-size: 1rem;
     line-height: 1.55;
   }
-  h1, h2, h3 { font-family: var(--rk-font-display); font-stretch: 112%; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--rk-font-display); font-weight: 600; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
   p { margin: 0; }
-  a { color: var(--rk-mark); text-underline-offset: 3px; }
+  a { color: var(--rk-cyan); text-underline-offset: 3px; }
   .skip { position: absolute; left: -999px; top: 8px; background: var(--rk-surface); color: var(--rk-fg); padding: 8px 12px; border: 1px solid var(--rk-line); z-index: 10; }
   .skip:focus { left: 8px; }
+  /* Between pages the header stays put and the page slides in beside it. */
+  .top { view-transition-name: rk-top; }
+  @media (prefers-reduced-motion: no-preference) { ::view-transition-new(root) { animation-name: rk-slide; } }
+  @keyframes rk-slide { from { opacity: 0; transform: translateX(24px); } }
   .top {
     max-width: 1080px; margin: 0 auto; padding: 20px 16px;
     display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   }
   .top nav { display: flex; align-items: center; gap: 20px; }
   .top nav a { color: var(--rk-fg); text-decoration: none; font-weight: 500; padding: 10px 0; }
-  .top nav a:hover { color: var(--rk-mark); }
+  .top nav a:hover { color: var(--rk-cyan); }
   .brand { display: inline-flex; line-height: 0; }
-  .lk { height: 31px; width: auto; }
+  .lk { height: 36px; width: auto; }
   .lk-dark { display: none; }
   :root[data-theme='dark'] .lk-light { display: none; }
   :root[data-theme='dark'] .lk-dark { display: block; }
@@ -123,14 +127,47 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   #theme {
     display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
     background: var(--rk-surface); color: var(--rk-fg); border: 1px solid var(--rk-line);
-    padding: 6px 12px; font: 600 0.85rem var(--rk-font-display);
+    padding: 6px 12px; font: 500 0.85rem var(--rk-font-display); border-radius: var(--rk-radius);
   }
-  #theme i { width: 14px; height: 14px; display: block; border: 1px solid var(--rk-fg); background: linear-gradient(90deg, var(--rk-fg) 50%, transparent 50%); }
+  #theme i { width: 14px; height: 14px; display: block; border: 1px solid var(--rk-fg); }
+  #theme i::before { content: ''; display: block; width: 50%; height: 100%; background: var(--rk-fg); }
   :root[data-theme='dark'] #theme i { transform: rotate(180deg); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) #theme i { transform: rotate(180deg); } }
   @media (prefers-reduced-motion: no-preference) { #theme i { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); } }
   #theme { min-height: 44px; }
-  :focus-visible { outline: 2px solid var(--rk-brass); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--rk-cyan); outline-offset: 2px; }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; text-decoration: none;
+    font: 600 0.95rem var(--rk-font-display); border-radius: var(--rk-radius);
+    background: var(--rk-volt); color: var(--rk-volt-ink); border: 1px solid var(--rk-cta-border);
+  }
+  .btn.o { background: transparent; color: var(--rk-fg); border-color: var(--rk-tick); }
+  .btn:not(.o):hover { background: #D2FF4D; }
+  .btn.o:hover { border-color: var(--rk-cyan); color: var(--rk-cyan); }
+  .btn:active { transform: translate(1px, 1px); }
+  @media (prefers-reduced-motion: no-preference) { .btn { transition: background-color 0.12s var(--rk-ease), border-color 0.14s var(--rk-ease), color 0.14s var(--rk-ease), transform 0.12s var(--rk-ease); } }
+  /* Cells that share their hairlines, with a cross where the lines meet. */
+  .cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); padding: 0 1px 1px 0; }
+  .cell { position: relative; min-width: 0; margin: 0 -1px -1px 0; border: 1px solid var(--rk-line); padding: 24px; }
+  .cell > .x { position: absolute; width: 9px; height: 9px; pointer-events: none; color: var(--rk-tick); }
+  .cell > .x::before, .cell > .x::after { content: ''; position: absolute; background: currentColor; }
+  .cell > .x::before { left: 4px; top: 0; width: 1px; height: 9px; }
+  .cell > .x::after { top: 4px; left: 0; height: 1px; width: 9px; }
+  .cell > .x:nth-of-type(1) { left: -5px; top: -5px; }
+  .cell > .x:nth-of-type(2) { right: -5px; top: -5px; }
+  .cell > .x:nth-of-type(3) { left: -5px; bottom: -5px; }
+  .cell > .x:nth-of-type(4) { right: -5px; bottom: -5px; }
+  /* The cell under the pointer takes the accent edge and a corner square. */
+  .cell.go::after { content: ''; position: absolute; top: -1px; right: -1px; width: 6px; height: 6px; background: var(--rk-cta-border); opacity: 0; }
+  .cell.go:is(:hover, :focus-within) { border-color: var(--rk-cta-border); background: var(--rk-surface); z-index: 1; }
+  .cell.go:is(:hover, :focus-within)::after { opacity: 1; }
+  .arr { display: inline-block; margin-left: 8px; color: var(--rk-cyan); }
+  @media (prefers-reduced-motion: no-preference) {
+    .cell.go { transition: border-color 0.15s var(--rk-ease), background-color 0.15s var(--rk-ease); }
+    .cell.go::after { transition: opacity 0.15s var(--rk-ease); }
+    .arr { transition: transform 0.15s var(--rk-ease); }
+    .cell.go:is(:hover, :focus-within) .arr { transform: translateX(4px); }
+  }
   footer { border-top: 1px solid var(--rk-line); margin-top: 96px; }
   .foot {
     max-width: 1080px; margin: 0 auto; padding: 28px 16px;

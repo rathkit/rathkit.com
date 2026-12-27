@@ -20,7 +20,8 @@ test('a product page shows its version and install command', () => {
   for (const p of products) {
     const html = page(`kit/${p.slug}`);
     assert.ok(html.includes(version(p, releases)), `${p.slug} version`);
-    assert.ok(html.includes(p.install), `${p.slug} install`);
+    const commands = [...html.matchAll(/<code[^>]*>([\s\S]*?)<\/code>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
+    assert.ok(commands.includes(p.install), `${p.slug} install`);
   }
 });
 test('Pack and the Nx plugin link to each other', () => {

@@ -13,7 +13,7 @@ import { products } from '../../data/products';
   <section class="kit">
     <h1>The kit</h1>
     <p class="lede">Libraries and tools from Rathkit.</p>
-    <div class="cards">
+    <div class="cells">
       {products.map((p) => <ProductCard product={p} />)}
     </div>
   </section>
@@ -21,7 +21,6 @@ import { products } from '../../data/products';
 
 <style>
   .kit { max-width: 1080px; margin: 0 auto; padding: 56px 16px 0; display: flex; flex-direction: column; gap: 24px; }
-  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; line-height: 1.05; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; }
   .lede { font-size: 1.15rem; color: var(--rk-muted); }
-  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 </style>

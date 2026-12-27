@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Rathkit">
-  <rect width="32" height="32" rx="6" fill="#17408B"/>
-<g transform="translate(-2.027 -0.640) scale(0.6933)">
-  <polygon points="22,24 30,24 44,42 35,42" fill="#E0A850"/>
-  <path fill="#FFFFFF" fill-rule="evenodd" d="M8 6H26A12 12 0 0 1 26 30H16V42H8Z M16 14H26A4 4 0 0 1 26 22H16Z"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="Rathkit"><rect width="36" height="36" rx="2" fill="#C4F82A"/><path transform="translate(18 18) scale(1.4000) translate(-18.5 -18)" d="M11 26V10H20.5C23.5 10 25.5 11.8 25.5 14.6C25.5 16.9 24.1 18.5 21.9 19L26 26H21.7L18.1 19.4H14.8V26H11ZM14.8 16.4H19.9C21.2 16.4 22 15.7 22 14.6C22 13.5 21.2 12.8 19.9 12.8H14.8V16.4Z" fill="#141517"/></svg>

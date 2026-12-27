@@ -1,0 +1,66 @@
+---
+// RTE's own packages, top to bottom. Each depends on nothing outside Rathkit; `needs` is its npm peerDependencies.
+const layers = [
+  { name: 'rte-themes', role: 'Preset themes, as plain CSS', needs: [] },
+  { name: 'rte-element', role: 'The editor as a custom element', needs: ['rte-core', 'rte-headless'] },
+  { name: 'rte-headless', role: 'Toolbar, menu and dialog behavior, with no markup of its own', needs: ['rte-core'] },
+  { name: 'rte-core', role: 'Document model, commands, view and plugin API', needs: [] },
+];
+---
+
+<section class="layers" aria-labelledby="layers-h">
+  <div class="bar">
+    <h2 id="layers-h">Take only the layers you need</h2>
+    <button type="button" aria-pressed="false" hidden>Inspect layers</button>
+  </div>
+  <ol>
+    {layers.map((layer) => (
+      <li>
+        <code>@rathkit/{layer.name}</code>
+        <span class="role">{layer.role}</span>
+        <span class="needs">{layer.needs.length ? `needs ${layer.needs.join(', ')}` : 'needs nothing'}</span>
+      </li>
+    ))}
+  </ol>
+  <p class="note">No layer has a dependency from outside Rathkit.</p>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.layers');
+  const button = root?.querySelector('button');
+  if (root && button) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const open = root.classList.toggle('open');
+      button.setAttribute('aria-pressed', String(open));
+    });
+  }
+</script>
+
+<style>
+  .layers { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; min-height: 44px; }
+  button {
+    min-height: 44px; padding: 0 14px; cursor: pointer; background: transparent; color: var(--rk-fg);
+    border: 1px solid var(--rk-tick); border-radius: var(--rk-radius); font: 500 0.8rem var(--rk-font-mono);
+  }
+  button[hidden] { display: none; }
+  button:hover { border-color: var(--rk-cyan); color: var(--rk-cyan); }
+  button[aria-pressed='true'] { border-color: var(--rk-cta-border); }
+  /* The padding is the room the plates move into, so opening them moves nothing else. */
+  ol { list-style: none; margin: 0; padding: 26px 16px; background: var(--rk-panel); border: 1px solid var(--rk-line); border-radius: var(--rk-radius); }
+  li {
+    display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr) auto; align-items: center; gap: 4px 16px;
+    padding: 12px 14px; margin-top: -1px; background: var(--rk-bg); border: 1px solid var(--rk-tick); border-radius: var(--rk-radius);
+  }
+  code { font: 500 0.82rem var(--rk-font-mono); }
+  .role, .note { color: var(--rk-muted); font-size: 0.9rem; }
+  .needs { font: 0.75rem var(--rk-font-mono); color: var(--rk-cyan); }
+  @media (max-width: 699px) { li { grid-template-columns: minmax(0, 1fr); } }
+  .layers.open li { border-color: var(--rk-cta-border); }
+  .open li:nth-child(1) { transform: translateY(-18px); }
+  .open li:nth-child(2) { transform: translateY(-6px); }
+  .open li:nth-child(3) { transform: translateY(6px); }
+  .open li:nth-child(4) { transform: translateY(18px); }
+  @media (prefers-reduced-motion: no-preference) { li { transition: transform 0.28s var(--rk-ease), border-color 0.2s var(--rk-ease); } }
+</style>

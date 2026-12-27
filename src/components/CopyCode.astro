@@ -1,16 +1,17 @@
 ---
 // A command in a box, with a button that copies it. Without the script the text is still there to select.
-interface Props { code: string; label?: string }
-const { code, label = 'Copy command' } = Astro.props;
+interface Props { code: string; label?: string; /** Inside a panel that has its own frame. */ bare?: boolean }
+const { code, label = 'Copy command', bare = false } = Astro.props;
 ---
 
-<div class="copy">
-  <pre tabindex="0"><code>{code}</code></pre>
+<div class:list={['copy', { bare }]}>
+  <pre tabindex="0"><code>{code.split(' ').map((word, i) => <>{i > 0 && ' '}<span>{word}</span></>)}</code></pre>
   <button type="button" class="copy-btn" aria-label={label} hidden>
-    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <g class="i-copy"><rect x="7" y="7" width="10" height="10" /><path d="M13 7V4H3v10h4" /></g>
       <path class="i-done" pathLength="1" d="M4 10.5l4 4 8-9" />
     </svg>
+    <span class="copy-label" aria-hidden="true"><span>Copy</span><span>Copied</span></span>
     <span class="copy-say" role="status"></span>
   </button>
 </div>
@@ -45,23 +46,35 @@ const { code, label = 'Copy command' } = Astro.props;
 </script>
 
 <style>
-  .copy { position: relative; min-width: 0; }
-  pre {
-    margin: 0; background: var(--rk-sunk); border: 1px solid var(--rk-line); padding: 14px 52px 14px 16px;
-    font: 0.85rem/1.6 var(--rk-font-mono); white-space: pre-wrap; overflow-wrap: anywhere;
-  }
+  .copy { position: relative; min-width: 0; display: flex; align-items: flex-start; background: var(--rk-panel); border: 1px solid var(--rk-line); border-radius: var(--rk-radius); }
+  pre { flex: 1; min-width: 0; margin: 0; padding: 14px 8px 14px 16px; font: 0.85rem/1.6 var(--rk-font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  code { font: inherit; }
+  /* A package name stays whole, and breaks only where it cannot fit. */
+  code span { display: inline-block; max-width: 100%; }
   .copy-btn {
-    position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; display: grid; place-items: center;
-    background: transparent; color: var(--rk-muted); border: 0; cursor: pointer;
+    flex: none; min-height: 44px; margin: 4px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px;
+    background: transparent; color: var(--rk-muted); border: 1px solid transparent; border-radius: var(--rk-radius); cursor: pointer; font: 500 0.75rem var(--rk-font-mono);
   }
-  .copy-btn:hover { color: var(--rk-mark); }
-  .copy-btn .i-done { stroke-dasharray: 1; stroke-dashoffset: 1; stroke: var(--rk-brass-ink); }
+  .copy-btn[hidden] { display: none; }
+  .copy-btn:hover { color: var(--rk-cyan); border-color: var(--rk-line); }
+  .copy-btn.done { color: var(--rk-fg); border-color: var(--rk-cta-border); }
+  .bare { background: none; border: 0; }
+  .bare pre { padding: 11px 8px 11px 0; font-size: inherit; }
+  .bare .copy-btn { margin: 0; }
+  /* The label slides from Copy to Copied, and the check draws itself over the icon. */
+  .copy-label { display: grid; overflow: hidden; line-height: 1.5; text-align: left; }
+  .copy-label span { grid-area: 1 / 1; }
+  .copy-label span:last-child, .copy-btn.done .copy-label span:first-child { opacity: 0; transform: translateY(100%); }
+  .copy-btn.done .copy-label span:first-child { transform: translateY(-100%); }
+  .copy-btn.done .copy-label span:last-child { opacity: 1; transform: none; }
+  .copy-btn .i-done { stroke-dasharray: 1; stroke-dashoffset: 1; stroke: var(--rk-cta-border); }
   .copy-btn.done .i-copy { opacity: 0; transform: scale(0.8); }
   .copy-btn.done .i-done { stroke-dashoffset: 0; }
   .i-copy { transform-origin: center; transform-box: fill-box; }
   @media (prefers-reduced-motion: no-preference) {
+    .copy-label span { transition: transform 0.18s var(--rk-ease), opacity 0.18s var(--rk-ease); }
     .i-copy { transition: opacity 0.15s, transform 0.15s; }
-    .i-done { transition: stroke-dashoffset 0.3s ease-out 0.05s; }
+    .i-done { transition: stroke-dashoffset 0.25s ease-out 0.05s; }
   }
   .copy-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 </style>

@@ -1,13 +1,15 @@
 ---
 import Site from '../layouts/Site.astro';
+import CopyCode from '../components/CopyCode.astro';
 import HeroProof from '../components/HeroProof.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { products } from '../data/products';
 
+const install = (slug: string) => products.find((p) => p.slug === slug)!.install;
 const start = [
-  { name: 'RTE', text: 'Put the editor on a page.', href: '/docs/rte/quick-start/' },
-  { name: 'Pack', text: 'Bundle a project.', href: '/docs/pack/quick-start/' },
-  { name: 'Nx plugin', text: 'Use Pack in an Nx workspace.', href: '/docs/nx-plugin/' },
+  { name: 'RTE', text: 'Put the editor on a page', guide: 'RTE quick start', install: install('rte'), href: '/docs/rte/quick-start/' },
+  { name: 'Pack', text: 'Bundle a project', guide: 'Pack quick start', install: install('pack'), href: '/docs/pack/quick-start/' },
+  { name: 'Nx plugin', text: 'Use Pack in an Nx workspace', guide: 'Nx plugin docs', install: install('nx-plugin'), href: '/docs/nx-plugin/' },
 ];
 ---
 
@@ -16,6 +18,7 @@ const start = [
   description="Rathkit builds libraries and tools with no runtime dependencies: RTE, a rich text editor, Pack, a bundler written in Rust, and an Nx plugin for Pack. Open source, with paid premium options for RTE."
 >
   <section class="hero">
+    <div class="say">
     <h1>Built from scratch.<br />Ships with nothing else.</h1>
     <p class="lede">
       Rathkit builds libraries and tools with no runtime dependencies. So far there is
@@ -27,77 +30,45 @@ const start = [
       <a class="btn" href="/docs/">Read the docs</a>
       <a class="btn o" href="https://github.com/rathkit">View on GitHub</a>
     </div>
-    <div class="art"><HeroProof /></div>
+    </div>
+    <HeroProof />
   </section>
 
   <section class="kit" aria-labelledby="kit-h">
     <h2 id="kit-h">The kit</h2>
-    <div class="cards">{products.map((p) => <ProductCard product={p} level="h3" />)}</div>
+    <div class="cells">{products.map((p) => <ProductCard product={p} level="h3" />)}</div>
   </section>
 
   <section class="start" aria-labelledby="start-h">
     <h2 id="start-h">Start here</h2>
-    <ul>
+    <div class="cells">
       {start.map((row) => (
-        <li>
-          <a href={row.href}>
-            <span class="name">{row.name}</span>
-            <span class="what">{row.text}</span>
-            <span class="go" aria-hidden="true">→</span>
-          </a>
-        </li>
+        <article class="cell step">
+          <i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i>
+          <h3>{row.text}</h3>
+          <CopyCode code={row.install} label={`Copy the ${row.name} install command`} />
+          <p><a href={row.href}>{row.guide}</a></p>
+        </article>
       ))}
-    </ul>
+    </div>
   </section>
 </Site>
 
 <style>
   .hero, .kit, .start { max-width: 1080px; margin: 0 auto; padding-inline: 16px; }
-  /* Headline, text and buttons come first on a phone; the proof sits beside the text on a wide screen. */
-  .hero { padding-top: 24px; display: flex; flex-direction: column; gap: 20px; }
-  @media (min-width: 700px) { .hero { padding-top: 48px; gap: 24px; } }
-  @media (min-width: 900px) {
-    .hero {
-      display: grid; column-gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-      grid-template-areas: 'title title' 'lede art' 'cta art'; grid-template-rows: auto auto 1fr;
-    }
-    h1 { grid-area: title; }
-    .lede { grid-area: lede; }
-    .cta { grid-area: cta; align-self: start; }
-    .art { grid-area: art; }
-  }
-  h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); font-weight: 800; line-height: 1.02; }
-  .lede { font-size: 1.15rem; color: var(--rk-muted); max-width: 62ch; text-wrap: pretty; }
+  .hero { padding-block: 24px 56px; display: grid; gap: 32px; }
+  .say { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  @media (min-width: 900px) { .hero { padding-block: 64px 72px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; } }
+  /* Sized so each sentence keeps to its own line. */
+  h1 { font-size: clamp(1.6rem, 8.3vw, 3.4rem); line-height: 1.08; }
+  @media (min-width: 900px) { h1 { font-size: min(4.4vw, 3.05rem); } }
+  .lede { font-size: 1.1rem; color: var(--rk-muted); max-width: 62ch; text-wrap: pretty; }
   .cta { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; text-decoration: none;
-    font: 700 0.95rem var(--rk-font-display);
-    background: var(--rk-mark); color: var(--rk-on-mark); border: 1px solid var(--rk-mark);
-  }
-  .btn.o { background: transparent; color: var(--rk-fg); border-color: var(--rk-line); }
-  .btn:hover { filter: brightness(1.08); }
-  .btn:active { transform: translateY(1px); }
-  @media (prefers-reduced-motion: no-preference) { .btn { transition: filter 0.15s, transform 0.1s; } }
-  .kit { padding-top: 72px; display: flex; flex-direction: column; gap: 16px; }
-  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
-  .start { padding-top: 72px; display: flex; flex-direction: column; gap: 8px; }
-  .start ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rk-line); }
-  .start li { border-bottom: 1px solid var(--rk-line); }
-  .start a {
-    display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) auto; align-items: center; gap: 16px;
-    padding: 18px 4px; min-height: 44px; color: var(--rk-fg); text-decoration: none;
-  }
-  .start .name { font: 700 1.2rem var(--rk-font-display); font-stretch: 112%; }
-  .start .what { color: var(--rk-muted); }
-  .start .go { color: var(--rk-mark); font-size: 1.3rem; }
-  .start a:hover .name { color: var(--rk-mark); }
-  @media (max-width: 520px) {
-    .start a { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
-    .start .what { grid-column: 1; grid-row: 2; }
-    .start .go { grid-column: 2; grid-row: 1 / span 2; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .start .go { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .start a:hover .go, .start a:focus-visible .go { transform: translateX(6px); }
-  }
+  .kit, .start { display: flex; flex-direction: column; gap: 20px; }
+  .start { padding-top: 72px; }
+  .step { display: flex; flex-direction: column; gap: 14px; }
+  .step h3 { font-size: 1.1rem; }
+  .step :global(pre) { padding-inline: 12px 0; font-size: 0.76rem; }
+  .step p { margin-top: auto; }
+  .step p a { display: inline-block; padding: 8px 0; }
 </style>

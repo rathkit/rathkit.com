@@ -1,31 +1,45 @@
-/* Brand tokens shared by the marketing pages and the docs. Light is the default;
+/* Brand tokens shared by the marketing pages and the docs: see DESIGN.md. Light is the base;
    dark applies from the system setting, or from data-theme set by the toggle. */
 :root {
-  --rk-bg: #F3F5F8;
-  --rk-surface: #FFFFFF;
-  --rk-fg: #0C1A2E;
-  --rk-muted: #526074;
-  --rk-line: #D3DAE4;
-  --rk-sunk: #E6EBF2;
-  --rk-mark: #17408B;
-  --rk-on-mark: #FFFFFF;
-  --rk-brass: #B9812A;
-  --rk-brass-ink: #86590F;
-  --rk-font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
-  --rk-font-body: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rk-bg: #F4F4F2;
+  --rk-surface: #FAFAF8;
+  --rk-panel: #EAEAE6;
+  --rk-sunk: #E4E4DF;
+  --rk-fg: #141517;
+  --rk-muted: #52525B;
+  --rk-line: #D4D4CE;
+  --rk-tick: #71717A;
+  /* Links, types and active states. Dark enough to read as text on every light surface here. */
+  --rk-cyan: #0369A1;
+  --rk-cyan-bg: rgba(3, 105, 161, 0.08);
+  /* The one solid accent: the main button, and small marks. Never text on a light surface. */
+  --rk-volt: #C4F82A;
+  --rk-volt-ink: #141517;
+  /* The edge that makes volt visible: ink on light, volt itself on dark. */
+  --rk-cta-border: #141517;
+  --rk-radius: 2px;
+  --rk-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --rk-font-display: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rk-font-body: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --rk-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 }
-body { word-spacing: 0.06em; }
-code, pre, kbd, samp { word-spacing: normal; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --rk-bg: #090F1B; --rk-surface: #0F1829; --rk-fg: #E7EDF6; --rk-muted: #93A0B5;
-    --rk-line: #213049; --rk-sunk: #0B1322; --rk-mark: #6FA0E8; --rk-on-mark: #090F1B;
-    --rk-brass: #E0A850; --rk-brass-ink: #E0A850;
+    --rk-bg: #141517; --rk-surface: #1C1E22; --rk-panel: #101113; --rk-sunk: #101113;
+    --rk-fg: #F4F4F5; --rk-muted: #9CA3AF; --rk-line: #27292D; --rk-tick: #6B7280;
+    --rk-cyan: #38BDF8; --rk-cyan-bg: rgba(56, 189, 248, 0.1); --rk-cta-border: #C4F82A;
   }
 }
 :root[data-theme='dark'] {
-  --rk-bg: #090F1B; --rk-surface: #0F1829; --rk-fg: #E7EDF6; --rk-muted: #93A0B5;
-  --rk-line: #213049; --rk-sunk: #0B1322; --rk-mark: #6FA0E8; --rk-on-mark: #090F1B;
-  --rk-brass: #E0A850; --rk-brass-ink: #E0A850;
+  --rk-bg: #141517; --rk-surface: #1C1E22; --rk-panel: #101113; --rk-sunk: #101113;
+  --rk-fg: #F4F4F5; --rk-muted: #9CA3AF; --rk-line: #27292D; --rk-tick: #6B7280;
+  --rk-cyan: #38BDF8; --rk-cyan-bg: rgba(56, 189, 248, 0.1); --rk-cta-border: #C4F82A;
 }
+/* The browser's own page transition: no router and no script. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: rk-leave 0.12s ease-out both; }
+  ::view-transition-new(root) { animation: rk-enter 0.2s var(--rk-ease) both; }
+}
+@keyframes rk-leave { to { opacity: 0; } }
+@keyframes rk-enter { from { opacity: 0; } }

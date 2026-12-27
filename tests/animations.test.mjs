@@ -43,8 +43,8 @@ test('looping animation waits for the play class', () => {
     assert.ok(!/blur\(|offset-distance/.test(css), name);
   }
 });
-test('card pieces, feature reveals, the hero typing and the copy button never loop', () => {
-  for (const file of ['src/components/ProductCard.astro', 'src/pages/kit/[slug].astro', 'src/components/HeroProof.astro', 'src/components/CopyCode.astro']) {
+test('card pieces, feature reveals, the layers and the copy button never loop', () => {
+  for (const file of ['src/components/ProductCard.astro', 'src/pages/kit/[slug].astro', 'src/components/ExplodedStack.astro', 'src/components/CopyCode.astro']) {
     const source = readFileSync(file, 'utf8');
     assert.match(source, /prefers-reduced-motion: no-preference/, file);
     assert.ok(!/infinite/.test(source), file);

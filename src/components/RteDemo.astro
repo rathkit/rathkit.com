@@ -30,27 +30,25 @@ import { demoHtml } from '../data/demo';
 <style>
   .demo { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   /* The height the editor takes, held before it loads so the page below does not move. */
-  .frame { background: #17408B; padding: 10px; min-width: 0; min-height: 425px; display: flex; flex-direction: column; }
+  .frame { background: var(--rk-panel); border: 1px solid var(--rk-line); border-radius: var(--rk-radius); padding: 10px; min-width: 0; min-height: 425px; display: flex; flex-direction: column; }
   .frame > :global(*) { flex: 1; }
-  :global(:root[data-theme='dark']) .frame { background: #12306B; }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .frame { background: #12306B; } }
   .still { background: var(--rk-surface); color: var(--rk-fg); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
   .still :global(:is(h2, p, ul)) { margin: 0; }
   .still :global(h2) { font-size: 1.25rem; }
   .still :global(table) { border-collapse: collapse; }
   .still :global(td) { border: 1px solid var(--rk-line); padding: 5px 9px; }
-  .status { font: 600 0.8rem var(--rk-font-mono); color: var(--rk-brass-ink); min-height: 1.5em; }
+  .status { font: 600 0.8rem var(--rk-font-mono); color: var(--rk-cyan); min-height: 1.5em; }
   .note { color: var(--rk-muted); font-size: 0.85rem; }
   .controls { display: flex; gap: 8px; flex-wrap: wrap; }
   /* Hidden controls keep their room, so showing them moves nothing. */
   .controls[hidden] { visibility: hidden; }
   button {
     cursor: pointer; background: var(--rk-surface); color: var(--rk-fg); border: 1px solid var(--rk-line);
-    padding: 6px 12px; font: 600 0.82rem var(--rk-font-display);
+    padding: 6px 12px; border-radius: var(--rk-radius); font: 500 0.82rem var(--rk-font-display);
   }
   /* The editor's content area keeps one height, so the page does not jump while the demo writes. */
   .frame :global(.surface) { height: 300px; overflow: auto; }
-  .frame :global(.demo-glow) { outline: 3px solid #E0A850; outline-offset: -1px; background: #E0A850 !important; color: #10203F !important; box-shadow: 0 0 16px #E0A850; }
+  .frame :global(.demo-glow) { outline: 2px solid var(--rk-cta-border); outline-offset: 1px; background: var(--rk-volt) !important; color: var(--rk-volt-ink) !important; }
   .frame :global(.surface > * + *) { margin-top: 8px; }
   /* On a phone the toolbar is one row to swipe. It stays one row, so the text does not jump when the visitor takes over. */
   @media (max-width: 699px) {

@@ -166,18 +166,16 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
 
 <style>
   .figures { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-  .cmp { --cmp-bar: #257de0; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-  :global(:root[data-theme='dark']) .cmp { --cmp-bar: #338ced; }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .cmp { --cmp-bar: #338ced; } }
+  .cmp { --cmp-bar: var(--rk-cyan); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .cmp-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
   @media (min-width: 560px) { .cmp-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 559px) { .cmp-tile:nth-of-type(odd):last-of-type { grid-column: 1 / -1; } }
   legend, input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; overflow: hidden; pointer-events: none; }
   .cmp-tile { display: flex; flex-direction: column; gap: 4px; padding: 12px; min-width: 0; cursor: pointer; background: var(--rk-surface); border: 1px solid var(--rk-line); }
-  input:checked + .cmp-tile { border-color: var(--rk-mark); box-shadow: inset 0 0 0 1px var(--rk-mark); }
-  input:focus-visible + .cmp-tile { outline: 3px solid var(--rk-brass); outline-offset: 2px; }
+  input:checked + .cmp-tile { border-color: var(--rk-cyan); box-shadow: inset 0 0 0 1px var(--rk-cyan); }
+  input:focus-visible + .cmp-tile { outline: 3px solid var(--rk-cyan); outline-offset: 2px; }
   .cmp-name { font: 600 0.9rem var(--rk-font-display); }
-  .cmp-score b { font: 800 1.7rem var(--rk-font-display); font-variant-numeric: tabular-nums; }
+  .cmp-score b { font: 600 1.7rem var(--rk-font-display); font-variant-numeric: tabular-nums; }
   @media (prefers-reduced-motion: no-preference) {
     input:checked + .cmp-tile .cmp-meter span { animation: fill 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; transform-origin: left; }
     input:checked + .cmp-tile .cmp-score b { display: inline-block; animation: pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
@@ -187,12 +185,14 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
   @keyframes fill { from { transform: scaleX(0); } }
   @keyframes pop { from { opacity: 0; transform: scale(0.7); } }
   .cmp-small { font-size: 0.78rem; line-height: 1.4; color: var(--rk-muted); text-wrap: pretty; }
-  .cmp-meter { height: 8px; border-radius: 4px; overflow: hidden; background: var(--rk-sunk); }
+  .cmp-meter { height: 8px; border-radius: var(--rk-radius); overflow: hidden; background: var(--rk-sunk); }
   .cmp-meter span { display: block; height: 100%; background: var(--cmp-bar); }
   .cmp-panel { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; padding: 12px; scroll-margin-block: 12px; background: var(--rk-surface); border: 1px solid var(--rk-line); }
   @media (min-width: 640px) { .cmp-panel { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
   .cmp-chart { max-width: 440px; width: 100%; justify-self: center; align-self: start; }
-  .cmp-chart :global(svg) { display: block; width: 100%; height: auto; border: 1px solid var(--rk-line); border-radius: 8px; }
+  .cmp-chart :global(svg) { display: block; width: 100%; height: auto; border: 1px solid var(--rk-line); border-radius: var(--rk-radius); }
+  /* The charts are drawn with their own colors; here they take the site's. */
+  .figures .cmp .cmp-chart :global(.rk-chart) { --rk-surface: var(--rk-bg); --rk-text: var(--rk-fg); --rk-pack: var(--cmp-bar); --rk-other: var(--rk-tick); font-family: var(--rk-font-body); }
   .cmp-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: 0.86rem; }
   .cmp-side h3 { font-size: 0.95rem; }
   dl, dd, .cmp-side ul { margin: 0; }
@@ -204,7 +204,7 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
   .muted { color: var(--rk-muted); text-wrap: pretty; }
   .trails, .method { margin: 0; display: flex; flex-direction: column; gap: 12px; }
   .trails { list-style: none; padding: 0; }
-  .trails li { background: var(--rk-surface); border: 1px solid var(--rk-line); border-left: 3px solid var(--rk-brass); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .trails li { background: var(--rk-surface); border: 1px solid var(--rk-line); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
   .trails h3 { font-size: 1rem; }
   .issues { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9rem; }
   .method { padding-left: 20px; gap: 6px; font-size: 0.9rem; overflow-wrap: anywhere; margin-top: 12px; }
@@ -213,5 +213,5 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
   .method-fold summary h2 { display: inline; margin: 0; }
   .method-fold summary::before { content: ''; flex: none; width: 0.5em; height: 0.5em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
   .method-fold[open] summary::before { transform: rotate(45deg); }
-  .method-fold summary:focus-visible { outline: 3px solid var(--rk-brass); outline-offset: 2px; }
+  .method-fold summary:focus-visible { outline: 3px solid var(--rk-cyan); outline-offset: 2px; }
 </style>

@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { readdirSync } from 'node:fs';
+import { codeThemes } from './src/styles/code-themes.mjs';
 
 // The API reference pages are written by scripts/rte-docs-pages.mjs; the sidebar lists what is there.
 const apiTopics = ['options', 'events', 'commands', 'warnings', 'tokens', 'plugin-api'];
@@ -27,6 +28,11 @@ export default defineConfig({
       },
       favicon: '/favicon.svg',
       customCss: ['./src/styles/fonts.css', './src/styles/brand.css', './src/styles/docs.css'],
+      expressiveCode: {
+        themes: codeThemes,
+        useStarlightUiThemeColors: true,
+        styleOverrides: { borderRadius: '2px', frames: { shadowColor: 'transparent' } },
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/rathkit' },
         { icon: 'x.com', label: 'X', href: 'https://x.com/rathkit_dev' },
@@ -80,7 +86,7 @@ export default defineConfig({
         { label: 'Nx plugin', items: ['docs/nx-plugin', 'docs/nx-plugin/tasks'] },
       ],
       head: [
-        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/archivo-latin-wdth-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
+        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/geist-latin-wght-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
         { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '48x48' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
