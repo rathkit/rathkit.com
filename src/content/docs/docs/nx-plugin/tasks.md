@@ -7,7 +7,7 @@ sidebar:
 ---
 
 :::caution[Beta]
-These steps were run against `{{nx.tested}}` with Pack `0.5.0-beta.0` and Nx 24.1.0 on Linux.
+These steps were run against `{{nx.tested}}` with Pack `{{pack.tested}}` and Nx 24.1.0 on Linux.
 :::
 
 ## Inferred tasks

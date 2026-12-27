@@ -11,7 +11,7 @@ your projects `build`, `serve` and `watch` tasks, and Nx caches the builds.
 
 :::caution[Beta]
 The beta, `{{nx}}`, is on npm under the `next` tag. Tasks and options can still change between
-releases. These steps were run against `{{nx.tested}}` with Pack `0.5.0-beta.0`, Nx 24.1.0,
+releases. These steps were run against `{{nx.tested}}` with Pack `{{pack.tested}}`, Nx 24.1.0,
 pnpm 12.14.0 and Node.js 26.12.0 on Linux.
 :::
 
