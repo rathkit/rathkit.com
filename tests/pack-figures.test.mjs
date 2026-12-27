@@ -15,7 +15,7 @@ const current = showFigures(results, releases.pack.version);
 const svg = (id) => readFileSync(join('src/data/pack-bench', `${id}.svg`), 'utf8');
 const data = json('src/data/pack-bench/charts.json');
 const figures = (id) => chartFigures(data, id, results);
-const measures = ['build-time', 'build-memory', 'size-minified', 'size-gzip', 'size-brotli', 'rebuild-minified', 'rebuild-plain', 'dev-start', 'hot-update'];
+const measures = ['build-time', 'build-memory', 'size-minified', 'size-gzip', 'size-brotli', 'size-plain', 'size-plain-gzip', 'size-plain-brotli', 'rebuild-minified', 'rebuild-plain', 'rebuild-memory-minified', 'rebuild-memory-plain', 'dev-start', 'hot-update', 'dev-memory'];
 
 test('figures show only for the published Pack version', () => {
   assert.equal(measured(results), results.pack.version.replace(/^rkp /, ''));
@@ -23,7 +23,7 @@ test('figures show only for the published Pack version', () => {
   assert.equal(showFigures({ pack: { version: 'rkp 1.0.0' } }, '1.0.1'), false);
 });
 test('every chart was drawn from the copied results', () => {
-  assert.equal(charts.length, 10);
+  assert.equal(charts.length, measures.length + 1);
   for (const f of charts) {
     const svg = readFileSync(join('src/data/pack-bench', f), 'utf8');
     assert.ok(svg.includes(`Source: ${meta.file}`), `${f} source`);
@@ -63,6 +63,12 @@ test('every trailing line names measured tools, issues and a checked milestone',
     for (const id of row.charts) assert.ok(measures.includes(id), id);
     for (const key of row.tools) assert.ok(results.tools[key], key);
     for (const n of row.issues) assert.ok(String(n) in meta.milestones, `#${n}`);
+  }
+});
+test('every workload a chart shows Pack losing or tying is in the list', () => {
+  for (const id of measures) {
+    const { first, of } = figures(id);
+    assert.equal(meta.trails.filter((r) => r.charts.includes(id)).length, of - first, id);
   }
 });
 test('comparisons appear on the Pack page and nowhere else', () => {

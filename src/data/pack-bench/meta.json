@@ -14,96 +14,152 @@
   },
   "trails": [
     {
-      "what": "Output size of React, unminified",
-      "charts": [],
+      "what": "Unminified size of React: 501,088 bytes (rolldown 499,783), 98,823 with gzip (rolldown 96,639), 49,064 with brotli (rolldown 48,041)",
+      "charts": [
+        "size-plain",
+        "size-plain-gzip",
+        "size-plain-brotli"
+      ],
       "tools": [
         "rolldown"
       ],
-      "why": "rolldown writes 1,305 bytes less (0.3%); with gzip 2,184 less (2.3%), with brotli 1,023 less (2.1%). Reason not known.",
+      "why": "Pack leaves in parentheses, line breaks and white space that change nothing.",
       "issues": [
         363
       ]
     },
     {
-      "what": "Output size of the Preact app, unminified, compressed",
-      "charts": [],
+      "what": "Unminified size of Preact, compressed: 9,784 bytes with gzip (Rollup 9,770), 8,929 with brotli (Rollup 8,926)",
+      "charts": [
+        "size-plain-gzip",
+        "size-plain-brotli"
+      ],
       "tools": [
         "rollup"
       ],
-      "why": "Rollup writes 14 bytes less with gzip and 3 with brotli. Reason not known.",
+      "why": "Pack leaves in parentheses, line breaks and white space that change nothing.",
       "issues": [
         364
       ]
     },
     {
-      "what": "Output size of the monorepo-style app, unminified, with brotli",
-      "charts": [],
+      "what": "Unminified size of the monorepo with brotli: a tie, 2,762 bytes for Pack and for Rollup",
+      "charts": [
+        "size-plain-brotli"
+      ],
       "tools": [
         "rollup"
       ],
-      "why": "A tie at 2,762 bytes. Reason not known.",
+      "why": "A tie is not first.",
       "issues": [
         364
       ]
     },
     {
-      "what": "Output size, minified, with brotli",
+      "what": "Minified size of React with brotli: 38,592 bytes (Bun 37,833)",
       "charts": [
         "size-brotli"
       ],
       "tools": [
-        "bun",
-        "rollup",
-        "rspack",
-        "parcel2"
+        "bun"
       ],
-      "why": "Bun on React by 759 bytes. Rollup on lodash-es by 191, on the monorepo-style app by 148 and, with a source map, on the Svelte app by 6. rspack on Zod by 5. On the monorepo-style app Bun and Parcel 2 are ahead as well. Pack's rewrites are chosen by gzip size first.",
+      "why": "Reason not established.",
       "issues": [
         365
       ]
     },
     {
-      "what": "Memory in watch mode, the TypeScript compiler",
-      "charts": [],
+      "what": "Minified size of lodash with brotli: 22,078 bytes (Rollup 21,887)",
+      "charts": [
+        "size-brotli"
+      ],
+      "tools": [
+        "rollup"
+      ],
+      "why": "Reason not established.",
+      "issues": [
+        365
+      ]
+    },
+    {
+      "what": "Minified size of the monorepo with brotli: 2,902 bytes (Rollup 2,754, Bun 2,774, Parcel 2 2,824)",
+      "charts": [
+        "size-brotli"
+      ],
+      "tools": [
+        "rollup",
+        "bun",
+        "parcel2"
+      ],
+      "why": "Reason not established.",
+      "issues": [
+        365
+      ]
+    },
+    {
+      "what": "Minified size of zod with brotli: 23,015 bytes (rspack 23,010)",
+      "charts": [
+        "size-brotli"
+      ],
+      "tools": [
+        "rspack"
+      ],
+      "why": "Reason not established. The gap is 5 bytes.",
+      "issues": [
+        365
+      ]
+    },
+    {
+      "what": "Watch-mode memory on the TypeScript compiler: 147 MB plain (Bun 123), 180 MB minified (Bun 105)",
+      "charts": [
+        "rebuild-memory-plain",
+        "rebuild-memory-minified"
+      ],
       "tools": [
         "bun"
       ],
-      "why": "Plain 123 against 147 MB, minified 105 against 180 MB. Pack keeps modules, scans and minified pieces for the next rebuild; not measured by part.",
+      "why": "Pack keeps the parsed modules between builds, which makes its rebuilds faster.",
       "issues": [
         372
       ]
     },
     {
-      "what": "Memory in watch mode, three.js, minified",
-      "charts": [],
+      "what": "Watch-mode memory on three.js, minified: 45 MB (Bun 34)",
+      "charts": [
+        "rebuild-memory-minified"
+      ],
       "tools": [
         "bun"
       ],
-      "why": "34 against 45 MB, for the same reason.",
+      "why": "Pack keeps the parsed modules between builds, which makes its rebuilds faster.",
       "issues": [
         372
       ]
     },
     {
-      "what": "Dev server memory on the 1,500-module app",
-      "charts": [],
-      "tools": [
-        "parcel3"
+      "what": "Dev server memory on three.js: 50 MB (esbuild 48)",
+      "charts": [
+        "dev-memory"
       ],
-      "why": "119 against 230 MB. The server keeps what the next change is rebuilt from.",
-      "issues": [
-        361
-      ]
-    },
-    {
-      "what": "Dev server memory on three.js",
-      "charts": [],
       "tools": [
         "esbuild"
       ],
-      "why": "47.6 against 49.7 MB. Reason not known.",
+      "why": "Pack makes the source map with every build, whether or not the browser asks for it.",
       "issues": [
         362
+      ]
+    },
+    {
+      "what": "Dev server memory on the 1,500-module app: 230 MB (Parcel 3 119)",
+      "charts": [
+        "dev-memory"
+      ],
+      "tools": [
+        "parcel3"
+      ],
+      "why": "Pack holds the work on every module at once while it builds.",
+      "issues": [
+        361
       ]
     }
   ]

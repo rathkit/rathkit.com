@@ -20,9 +20,9 @@ const chart = (id: string) => {
   const trails = meta.trails.filter((row) => row.charts.includes(id));
   return { id, svg, ...read, note: summaryNote(read, results), trails };
 };
-// The order of Pack's own summary chart.
+// Builds, output sizes, rebuilds, then the development server.
 const measures = current
-  ? ['build-time', 'build-memory', 'size-minified', 'size-gzip', 'size-brotli', 'rebuild-minified', 'rebuild-plain', 'dev-start', 'hot-update'].map(chart)
+  ? ['build-time', 'build-memory', 'size-minified', 'size-gzip', 'size-brotli', 'size-plain', 'size-plain-gzip', 'size-plain-brotli', 'rebuild-minified', 'rebuild-plain', 'rebuild-memory-minified', 'rebuild-memory-plain', 'dev-start', 'hot-update', 'dev-memory'].map(chart)
   : [];
 // A chosen tile shows its chart. The other charts are hidden only where the browser can do that.
 const picks = `@supports selector(:has(*)){.cmp-panel{display:none}${measures
@@ -98,7 +98,7 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
 
       <h2>Where Pack trails today</h2>
       <p>
-        Measured on Pack {measured(results)}. The charts above cover {measures.length} measures. This list also includes other cases Pack measured, outside those charts, where another tool is ahead. The goal is to lead in every category, and the work continues release by release.
+        Measured on Pack {measured(results)}. This is every case on the charts above where Pack is not first, ties included. The goal is to lead in every category, and the work continues release by release.
       </p>
       <ul class="trails">
         {meta.trails.map((row) => (
@@ -116,6 +116,11 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
           </li>
         ))}
       </ul>
+      <p>
+        Two more cases have no chart. With a source map, brotli output trails on React, lodash, Svelte, the monorepo and Zod
+        (<a href="https://github.com/rathkit/pack/issues/365">#365</a>). In watch mode, Bun finishes the first build sooner on
+        React and Zod plain, and on React, RxJS, Solid, date-fns, Zod and D3 minified.
+      </p>
       <p class="muted">
         Issues and milestones as of {meta.checked}.{' '}
         <a href={`https://github.com/rathkit/pack/blob/${meta.tableCommit}/docs/benchmarks.md#where-another-tool-wins`}>
