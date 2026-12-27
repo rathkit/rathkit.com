@@ -81,7 +81,7 @@ h1, h2, h3, h4 {
 .sl-markdown-content table:focus-visible, .sl-menu-button:focus-visible { outline: 2px solid var(--rk-cyan); outline-offset: 2px; }
 /* Square corners, as on the rest of the site. */
 .sl-markdown-content :is(code, pre), .starlight-aside, .pagination-links a, button, select, dialog { border-radius: var(--rk-radius); }
-.sidebar-content a { border-radius: var(--rk-radius); }
+.sidebar-content a, mobile-starlight-toc .toggle { border-radius: var(--rk-radius); }
 /* Running text stays at a readable line length, and a last line is never a single word. */
 .sl-markdown-content :is(p, li, dd) { max-width: 62ch; text-wrap: pretty; }
 /* A package name is one token: keep it on one line, and let the table scroll if it must. */
