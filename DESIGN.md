@@ -30,6 +30,14 @@ Tokens live in `src/styles/brand.css`. `src/styles/docs.css` maps them onto Star
 - Corners are 2px (`--rk-radius`). Nothing is over 4px.
 - Related cells share their hairlines (`.cells` and `.cell` in `src/layouts/Site.astro`), with a cross where lines meet.
 
+## Logo and social images
+
+- One tile and one R everywhere: header, favicon, app icon and profile picture. The R always fills the same share of the
+  tile, and the tile has no outline and no extra marks.
+- The wordmark always ends in the cyan dot.
+- Every social image has the same parts in the same order: lockup and address, cyan label, title, volt rule, a short
+  description. The wide profile banner leaves out the label.
+
 ## Motion
 
 All of it sits behind `prefers-reduced-motion: no-preference`, and the page is complete without it.

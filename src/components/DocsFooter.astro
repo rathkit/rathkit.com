@@ -7,6 +7,18 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 <Default {...Astro.props}><slot /></Default>
 <p class="legal">© 2026 Steven Rathbauer · Published by Rathkit LLC <span class="keep">· <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span></p>
 
+<script>
+  // A table wider than the page scrolls sideways: let the keyboard reach it, only while it does.
+  const tables = document.querySelectorAll<HTMLElement>('.sl-markdown-content table');
+  const reach = () => tables.forEach((t) => (t.scrollWidth > t.clientWidth ? (t.tabIndex = 0) : t.removeAttribute('tabindex')));
+  const sizes = new ResizeObserver(reach);
+  tables.forEach((t) => sizes.observe(t));
+  // Checklist boxes are named by the text beside them.
+  document.querySelectorAll<HTMLInputElement>('.task-list-item > input').forEach((box) => {
+    box.setAttribute('aria-label', box.parentElement?.textContent?.trim() ?? '');
+  });
+</script>
+
 <style>
   .legal {
     margin-top: 2rem;

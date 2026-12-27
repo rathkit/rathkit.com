@@ -15,6 +15,17 @@ test('no gradients, no drop shadows, no round corners', () => {
     for (const [, v] of text.matchAll(/border-radius: ([^;]+);/g)) assert.match(v, /^(var\(--rk-radius\)|[0-4]px)$/, `${f}: ${v}`);
   }
 });
+test('every logo is the same mark, and every wordmark ends in the dot', () => {
+  const read = (f) => readFileSync(f, 'utf8');
+  const mark = (svg) => svg.match(/<rect .*?\/><path [^>]*\/>/)[0];
+  const lockups = ['public/brand', 'src/assets'].flatMap((d) => [`${d}/lockup.svg`, `${d}/lockup-dark.svg`]);
+  for (const f of lockups) {
+    assert.equal(mark(read(f)), mark(read('public/favicon.svg')), f);
+    assert.match(read(f), /<circle [^>]*\/><\/svg>\s*$/, f);
+  }
+  assert.match(read('public/brand/lockup.svg'), /fill="#0369A1"/);
+  assert.match(read('public/brand/lockup-dark.svg'), /fill="#38BDF8"/);
+});
 test('components take their colors from the tokens', () => {
   for (const [f, text] of Object.entries(css)) {
     if (f.startsWith('src/styles/')) continue;

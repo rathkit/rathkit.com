@@ -70,6 +70,15 @@ h1, h2, h3, h4 {
   font-weight: 600;
   letter-spacing: -0.03em;
 }
+/* The menu button is a quiet control like the theme button; Starlight fills it with the text color. */
+:root { --sl-menu-button-size: 2.5rem; }
+.sl-menu-button, .sl-menu-button:has(~ :popover-open) {
+  background: var(--rk-surface);
+  color: var(--rk-fg);
+  border: 1px solid var(--rk-tick);
+}
+.sl-menu-button { align-items: center; justify-content: center; }
+.sl-markdown-content table:focus-visible, .sl-menu-button:focus-visible { outline: 2px solid var(--rk-cyan); outline-offset: 2px; }
 /* Square corners, as on the rest of the site. */
 .sl-markdown-content :is(code, pre), .starlight-aside, .pagination-links a, button, select, dialog { border-radius: var(--rk-radius); }
 .sidebar-content a { border-radius: var(--rk-radius); }
