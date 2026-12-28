@@ -20,13 +20,20 @@ const chart = (id: string) => {
   const trails = meta.trails.filter((row) => row.charts.includes(id));
   return { id, svg, ...read, note: summaryNote(read, results), trails };
 };
-// Builds, output sizes, rebuilds, then the development server.
-const measures = current
-  ? ['build-time', 'build-memory', 'size-minified', 'size-gzip', 'size-brotli', 'size-plain', 'size-plain-gzip', 'size-plain-brotli', 'rebuild-minified', 'rebuild-plain', 'rebuild-memory-minified', 'rebuild-memory-plain', 'dev-start', 'hot-update', 'dev-memory'].map(chart)
-  : [];
+// The picker's rows: a topic, then the measures under it.
+const topics: [string, [string, string][]][] = [
+  ['Build', [['build-time', 'Time'], ['build-memory', 'Memory']]],
+  ['Minified size', [['size-minified', 'Raw'], ['size-gzip', 'Gzip'], ['size-brotli', 'Brotli']]],
+  ['Unminified size', [['size-plain', 'Raw'], ['size-plain-gzip', 'Gzip'], ['size-plain-brotli', 'Brotli']]],
+  ['Rebuild, minified', [['rebuild-minified', 'Time'], ['rebuild-memory-minified', 'Memory']]],
+  ['Rebuild, plain', [['rebuild-plain', 'Time'], ['rebuild-memory-plain', 'Memory']]],
+  ['Dev server', [['dev-start', 'Start'], ['hot-update', 'Hot update'], ['dev-memory', 'Memory']]],
+];
+const rows = current ? topics.map(([topic, list]) => ({ topic, picks: list.map(([id, short]) => ({ ...chart(id), short })) })) : [];
+const measures = rows.flatMap((row) => row.picks);
 // A chosen tile shows its chart. The other charts are hidden only where the browser can do that.
 const picks = `@supports selector(:has(*)){.cmp-panel{display:none}${measures
-  .map((m) => `.cmp:has(#cmp-${m.id}:checked) [data-cmp="${m.id}"]{display:grid}`)
+  .map((m) => `.cmp:has(#cmp-${m.id}:checked) [data-cmp="${m.id}"]{display:var(--cmp-show)}`)
   .join('')}}`;
 const milestones = meta.milestones as Record<string, string | null>;
 const memory = (Number(results.machine.memoryLimit) / 1024 ** 3).toFixed(0);
@@ -41,30 +48,31 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
   )}
   {current && (
     <>
-      <p class="muted">Pack {measured(results)}, measured on one machine. Lower is better. Pick a measure to see its chart.</p>
+      <p class="muted">Pack {measured(results)}, measured on one machine. Lower is better. Pick a measure to see its chart. Each count is the workloads where Pack is first.</p>
       <div class="cmp">
         <fieldset class="cmp-tiles">
           <legend>Measure</legend>
-          {measures.map((m, i) => (
-            <div class="cmp-pick">
-              <input type="radio" name="cmp" id={`cmp-${m.id}`} checked={i === 0} />
-              <label class="cmp-tile" for={`cmp-${m.id}`}>
-                <span class="cmp-name">{m.label}</span>
-                <span class="cmp-score"><b>{m.first}</b> of {m.of}</span>
-                <span class="cmp-small">workloads with Pack first</span>
-                <span class="cmp-meter" aria-hidden="true"><span style={`width:${(100 * m.first) / m.of}%`} /></span>
-                <span class="cmp-small">{m.note}</span>
-              </label>
+          {rows.map((row, r) => (
+            <div class="cmp-row">
+              <span class="cmp-topic" id={`cmp-topic-${r}`}>{row.topic}</span>
+              {row.picks.map((m) => (
+                <div class="cmp-pick">
+                  <input type="radio" name="cmp" id={`cmp-${m.id}`} aria-labelledby={`cmp-topic-${r} cmp-label-${m.id}`} checked={m === measures[0]} />
+                  <label class="cmp-tile" for={`cmp-${m.id}`} id={`cmp-label-${m.id}`}>
+                    <span class="cmp-name">{m.short}</span>
+                    <span class="cmp-score"><b>{m.first}</b> of {m.of}</span>
+                    <span class="cmp-meter" aria-hidden="true"><span style={`width:${(100 * m.first) / m.of}%`} /></span>
+                  </label>
+                </div>
+              ))}
             </div>
           ))}
         </fieldset>
-        <p class="cmp-small">
-          "On average" is the geometric mean, over the workloads both tools completed, of the tool's figure divided by Pack's.
-        </p>
         {measures.map((m) => (
           <article class="cmp-panel" data-cmp={m.id} aria-label={m.label}>
             <div class="cmp-chart"><Fragment set:html={m.svg} /></div>
             <div class="cmp-side">
+              <p class="cmp-next">{m.note}</p>
               <h3>Versions on this chart</h3>
               <dl>
                 {m.tools.map((t) => (
@@ -95,6 +103,9 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
         ))}
         <style is:inline set:html={picks} />
       </div>
+      <p class="cmp-small">
+        "On average" is the geometric mean, over the workloads both tools completed, of the tool's figure divided by Pack's.
+      </p>
 
       <h2>Where Pack trails today</h2>
       <p>
@@ -159,25 +170,28 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
       if (!input) return;
       event.preventDefault();
       input.checked = true;
-      input.focus({ preventScroll: true });
+      // The keyboard outline is for the keyboard, not for a click.
+      input.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
     });
 </script>
 
 <style>
   .figures { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-  .cmp { --cmp-bar: var(--rk-cyan); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-  .cmp-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
-  @media (min-width: 560px) { .cmp-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 559px) { .cmp-pick:nth-of-type(odd):last-of-type { grid-column: 1 / -1; } }
+  .cmp { --cmp-show: grid; --cmp-bar: var(--rk-cyan); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .cmp-tiles { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .cmp-row { display: grid; grid-template-columns: 5.4rem repeat(3, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
+  .cmp-topic { align-self: center; font-size: 0.82rem; line-height: 1.25; color: var(--rk-muted); }
+  @media (max-width: 359px) { .cmp-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cmp-topic { grid-column: 1 / -1; } }
   legend { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; overflow: hidden; pointer-events: none; }
   /* The hidden radio lies over its own tile: a browser scrolls to the control it focuses. */
   .cmp-pick { position: relative; display: grid; min-width: 0; }
   .cmp-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
-  .cmp-tile { display: flex; flex-direction: column; gap: 4px; padding: 12px; min-width: 0; cursor: pointer; background: var(--rk-surface); border: 1px solid var(--rk-line); }
+  .cmp-tile { display: flex; flex-direction: column; justify-content: center; position: relative; min-height: 48px; padding: 4px 8px 7px; min-width: 0; cursor: pointer; background: var(--rk-surface); border: 1px solid var(--rk-line); }
   input:checked + .cmp-tile { border-color: var(--rk-cyan); box-shadow: inset 0 0 0 1px var(--rk-cyan); }
   input:focus-visible + .cmp-tile { outline: 3px solid var(--rk-cyan); outline-offset: 2px; }
-  .cmp-name { font: 600 0.9rem var(--rk-font-display); }
-  .cmp-score b { font: 600 1.7rem var(--rk-font-display); font-variant-numeric: tabular-nums; }
+  .cmp-name { font: 600 0.84rem/1.2 var(--rk-font-display); }
+  .cmp-score { font-size: 0.8rem; line-height: 1.2; color: var(--rk-muted); }
+  .cmp-score b { color: var(--rk-fg); font: 600 0.95rem/1.2 var(--rk-font-display); font-variant-numeric: tabular-nums; }
   @media (prefers-reduced-motion: no-preference) {
     input:checked + .cmp-tile .cmp-meter span { animation: fill 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; transform-origin: left; }
     input:checked + .cmp-tile .cmp-score b { display: inline-block; animation: pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
@@ -187,14 +201,24 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
   @keyframes fill { from { transform: scaleX(0); } }
   @keyframes pop { from { opacity: 0; transform: scale(0.7); } }
   .cmp-small { font-size: 0.78rem; line-height: 1.4; color: var(--rk-muted); text-wrap: pretty; }
-  .cmp-meter { height: 8px; border-radius: var(--rk-radius); overflow: hidden; background: var(--rk-sunk); }
+  .cmp-meter { position: absolute; inset: auto 0 0; height: 3px; overflow: hidden; background: var(--rk-sunk); }
   .cmp-meter span { display: block; height: 100%; background: var(--cmp-bar); }
   .cmp-panel { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; padding: 12px; background: var(--rk-surface); border: 1px solid var(--rk-line); }
-  @media (min-width: 640px) { .cmp-panel { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
   .cmp-chart { max-width: 440px; width: 100%; justify-self: center; align-self: start; }
   .cmp-chart :global(svg) { display: block; width: 100%; height: auto; border: 1px solid var(--rk-line); border-radius: var(--rk-radius); }
   /* The charts are drawn with their own colors; here they take the site's. */
   .figures .cmp .cmp-chart :global(.rk-chart) { --rk-surface: var(--rk-bg); --rk-text: var(--rk-fg); --rk-pack: var(--cmp-bar); --rk-other: var(--rk-tick); font-family: var(--rk-font-body); }
+  /* Wide screens: the picker with the details under it on the left, the chart on the right, so all of it is in view at once. */
+  @supports selector(:has(*)) {
+    @media (min-width: 720px) {
+      .cmp { --cmp-show: contents; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); grid-template-rows: auto 1fr; gap: 16px; align-items: start; }
+      .cmp-tiles, .cmp-side { grid-column: 1; }
+      .cmp-chart { grid-column: 2; grid-row: 1 / span 2; }
+    }
+  }
+  .cmp-next { margin: 0; font-weight: 600; }
+  /* The site's font is wider than the one the charts are drawn for; at this size the longest title fits. */
+  .figures .cmp .cmp-chart :global(.rk-chart .h) { font-size: 15px; }
   .cmp-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: 0.86rem; }
   .cmp-side h3 { font-size: 0.95rem; }
   dl, dd, .cmp-side ul { margin: 0; }

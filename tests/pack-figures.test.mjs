@@ -136,6 +136,17 @@ test('picking a measure leaves the page where it is', () => {
   assert.match(source, /\.cmp-pick input \{[^}]*inset: 0;[^}]*width: 100%; height: 100%/);
   if (current) assert.equal(html.match(/<div class="?cmp-pick"?[^>]*>\s*<input[^>]*name="?cmp"?[^>]*>\s*<label/g)?.length, measures.length);
 });
+test('the picker is six short rows, and each choice is named by its row and its own text', () => {
+  if (!current) return;
+  const rows = html.split(/<div class="?cmp-row"?/).slice(1);
+  assert.equal(rows.length, 6);
+  assert.ok(rows.every((r) => (r.split('</fieldset>')[0].match(/<label/g) ?? []).length <= 3));
+  for (const id of measures) {
+    const names = html.match(new RegExp(`<input[^>]*id="cmp-${id}"[^>]*aria-labelledby="([^"]+)"`))?.[1].split(' ') ?? [];
+    assert.equal(names.length, 2, id);
+    for (const n of names) assert.ok(html.includes(`id="${n}"`), `${id} ${n}`);
+  }
+});
 test('charts are hidden only where the browser can bring the chosen one back', () => {
   assert.match(readFileSync('src/components/PackFigures.astro', 'utf8'), /@supports selector\(:has\(\*\)\)/);
 });
