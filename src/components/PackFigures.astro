@@ -46,7 +46,7 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
         <fieldset class="cmp-tiles">
           <legend>Measure</legend>
           {measures.map((m, i) => (
-            <>
+            <div class="cmp-pick">
               <input type="radio" name="cmp" id={`cmp-${m.id}`} checked={i === 0} />
               <label class="cmp-tile" for={`cmp-${m.id}`}>
                 <span class="cmp-name">{m.label}</span>
@@ -55,7 +55,7 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
                 <span class="cmp-meter" aria-hidden="true"><span style={`width:${(100 * m.first) / m.of}%`} /></span>
                 <span class="cmp-small">{m.note}</span>
               </label>
-            </>
+            </div>
           ))}
         </fieldset>
         <p class="cmp-small">
@@ -152,16 +152,15 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
 </section>
 
 <script>
-  // After a tap or click on a tile, bring its chart into view if it is mostly off screen. Keyboard choices do not scroll.
+  // Picking a tile must not move the page. Without this, a browser nudges a tile that is partly off screen into view.
   for (const label of document.querySelectorAll<HTMLLabelElement>('.cmp-tile'))
-    label.addEventListener('click', () =>
-      requestAnimationFrame(() => {
-        const panel = document.querySelector(`[data-cmp="${label.htmlFor.slice(4)}"]`);
-        if (!panel || panel.getBoundingClientRect().top < innerHeight * 0.6) return;
-        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        panel.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
-      }),
-    );
+    label.addEventListener('click', (event) => {
+      const input = label.control as HTMLInputElement | null;
+      if (!input) return;
+      event.preventDefault();
+      input.checked = true;
+      input.focus({ preventScroll: true });
+    });
 </script>
 
 <style>
@@ -169,8 +168,11 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
   .cmp { --cmp-bar: var(--rk-cyan); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .cmp-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
   @media (min-width: 560px) { .cmp-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 559px) { .cmp-tile:nth-of-type(odd):last-of-type { grid-column: 1 / -1; } }
-  legend, input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; overflow: hidden; pointer-events: none; }
+  @media (max-width: 559px) { .cmp-pick:nth-of-type(odd):last-of-type { grid-column: 1 / -1; } }
+  legend { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; overflow: hidden; pointer-events: none; }
+  /* The hidden radio lies over its own tile: a browser scrolls to the control it focuses. */
+  .cmp-pick { position: relative; display: grid; min-width: 0; }
+  .cmp-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
   .cmp-tile { display: flex; flex-direction: column; gap: 4px; padding: 12px; min-width: 0; cursor: pointer; background: var(--rk-surface); border: 1px solid var(--rk-line); }
   input:checked + .cmp-tile { border-color: var(--rk-cyan); box-shadow: inset 0 0 0 1px var(--rk-cyan); }
   input:focus-visible + .cmp-tile { outline: 3px solid var(--rk-cyan); outline-offset: 2px; }
@@ -187,7 +189,7 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
   .cmp-small { font-size: 0.78rem; line-height: 1.4; color: var(--rk-muted); text-wrap: pretty; }
   .cmp-meter { height: 8px; border-radius: var(--rk-radius); overflow: hidden; background: var(--rk-sunk); }
   .cmp-meter span { display: block; height: 100%; background: var(--cmp-bar); }
-  .cmp-panel { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; padding: 12px; scroll-margin-block: 12px; background: var(--rk-surface); border: 1px solid var(--rk-line); }
+  .cmp-panel { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; padding: 12px; background: var(--rk-surface); border: 1px solid var(--rk-line); }
   @media (min-width: 640px) { .cmp-panel { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
   .cmp-chart { max-width: 440px; width: 100%; justify-self: center; align-self: start; }
   .cmp-chart :global(svg) { display: block; width: 100%; height: auto; border: 1px solid var(--rk-line); border-radius: var(--rk-radius); }

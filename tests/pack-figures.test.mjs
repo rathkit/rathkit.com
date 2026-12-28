@@ -127,6 +127,15 @@ test('each measure has a tile that picks its chart, versions and trailing issues
     if (!issues.length) assert.ok(!panel.includes('/issues/'), id);
   }
 });
+test('picking a measure leaves the page where it is', () => {
+  const source = readFileSync('src/components/PackFigures.astro', 'utf8');
+  assert.ok(!/scrollIntoView|scrollTo|scrollBy/.test(source), 'no script scrolls to the chart');
+  // A browser scrolls to the control it focuses, so each hidden radio has to lie over its own tile.
+  assert.match(source, /preventScroll: true/);
+  assert.match(source, /\.cmp-pick \{[^}]*position: relative/);
+  assert.match(source, /\.cmp-pick input \{[^}]*inset: 0;[^}]*width: 100%; height: 100%/);
+  if (current) assert.equal(html.match(/<div class="?cmp-pick"?[^>]*>\s*<input[^>]*name="?cmp"?[^>]*>\s*<label/g)?.length, measures.length);
+});
 test('charts are hidden only where the browser can bring the chosen one back', () => {
   assert.match(readFileSync('src/components/PackFigures.astro', 'utf8'), /@supports selector\(:has\(\*\)\)/);
 });
