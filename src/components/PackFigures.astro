@@ -109,9 +109,11 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
 
       <h2>Where Pack trails today</h2>
       <p>
-        Measured on Pack {measured(results)}. This is every case on the charts above where Pack is not first, ties included. The goal is to lead in every category, and the work continues release by release.
+        Measured on Pack {measured(results)}. {meta.trails.length > 0
+          ? 'This is every case on the charts above where Pack is not first, ties included.'
+          : 'On the charts above Pack is first on every workload, some of them by a few bytes. It is not first everywhere; the cases without a chart are below.'} The goal is to lead in every category, and the work continues release by release.
       </p>
-      <ul class="trails">
+      {meta.trails.length > 0 && <ul class="trails">
         {meta.trails.map((row) => (
           <li>
             <h3>{row.what}</h3>
@@ -126,17 +128,18 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
             </p>
           </li>
         ))}
-      </ul>
+      </ul>}
       <p>
-        Two more cases have no chart. With a source map, brotli output trails on React, lodash, Svelte, the monorepo and Zod
-        (<a href="https://github.com/rathkit/pack/issues/365">#365</a>). In watch mode, Bun finishes the first build sooner on
-        React and Zod plain, and on React, RxJS, Solid, date-fns, Zod and D3 minified.
+        Two cases have no chart. The first build in watch mode, timed once per tool and workload: with minifying, Bun finishes sooner on the TypeScript
+        compiler, Solid and Zod; without it, Bun does on React and Solid, and esbuild and Parcel 3 do on Solid
+        (<a href="https://github.com/rathkit/pack/issues/416">#416: planned for 0.8.0-beta.0</a>). And of 156 real style sheets minified alone, another tool writes 4 a few bytes smaller
+        (<a href="https://github.com/rathkit/pack/issues/366">#366</a>).
       </p>
       <p class="muted">
         Issues and milestones as of {meta.checked}.{' '}
         <a href={`https://github.com/rathkit/pack/blob/${meta.tableCommit}/docs/benchmarks.md#where-another-tool-wins`}>
           Every case where another tool wins, with its figures
-        </a>, including style sheet size against a tool outside these charts (<a href="https://github.com/rathkit/pack/issues/366">#366: {milestones[366] ? `planned for ${milestones[366]}` : 'no milestone yet'}</a>).
+        </a>.
       </p>
 
       <p class="muted method-tools">Tools and plugins: {Object.entries(results.tools).map(([name, v]) => `${name} ${v}`).join('; ')}.</p>

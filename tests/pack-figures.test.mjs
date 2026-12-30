@@ -71,6 +71,15 @@ test('every workload a chart shows Pack losing or tying is in the list', () => {
     assert.equal(meta.trails.filter((r) => r.charts.includes(id)).length, of - first, id);
   }
 });
+test('the page names every tool that finishes the first watch build before Pack', () => {
+  if (!current) return;
+  const names = { bun: 'Bun', esbuild: 'esbuild', parcel3: 'Parcel 3' };
+  const text = html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').split('The first build in watch mode')[1]?.split('#416')[0] ?? '';
+  const start = (r) => results.rebuild.find((x) => x.name === r.name && x.mode === r.mode && x.tool === 'rathkit').start;
+  const ahead = results.rebuild.filter((r) => r.tool !== 'rathkit' && r.start != null && !r.failed && !/fail|DIFF/i.test(r.runs ?? '') && r.start <= start(r));
+  const shown = { ts5: 'TypeScript compiler', solid: 'Solid', zod: 'Zod', react: 'React' };
+  for (const r of ahead) assert.ok(names[r.tool] && shown[r.name] && text.includes(names[r.tool]) && text.includes(shown[r.name]), `${r.name} ${r.mode} ${r.tool}`);
+});
 test('comparisons appear on the Pack page and nowhere else', () => {
   const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html') && f !== join('kit', 'pack', 'index.html'));
   for (const f of pages) assert.ok(!readFileSync(join('dist', f), 'utf8').includes('rk-chart'), f);
@@ -164,6 +173,7 @@ test('the method is folded and closed, every tool version stays outside the fold
 });
 test('the trailing rows call the development server by the name its chart uses', () => {
   const text = meta.trails.map((r) => r.what).join('\n');
+  if (!meta.trails.some((r) => r.charts.includes('dev-memory'))) return;
   assert.ok(!/Development server/.test(text));
   assert.ok(/Dev server memory/.test(text));
 });
