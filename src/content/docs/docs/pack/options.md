@@ -7,7 +7,8 @@ sidebar:
 ---
 
 :::caution[Beta]
-Every command on this page was run against the published `{{pack.tested}}` package on Linux.
+Every command on this page was run against the published `{{pack.tested}}` package on Linux,
+except `--app`, `--environment`, `--open` and `rkp exec`, which were not run for it.
 Options can change between releases. The list is also what `rkp` accepts: a word that
 starts with a dash and is not an option is an error (exit code 2), never a file name.
 :::
@@ -44,8 +45,10 @@ options in camel case (`--minify-whitespace` is `minifyWhitespace`); see the
 | `--sourcemap[=linked\|inline\|external]` | Writes a source map. Plain `--sourcemap` is `linked`: a `.map` file and a comment that points to it |
 | `--no-sources-content` | Leaves the source text out of the map |
 | `--metafile=FILE` | Writes JSON that lists the inputs, the outputs and what each imports and exports. The sizes in it are estimates |
-| `--entry-names=T` | The names of entry files. `[name]` and `[hash]` are filled in. Default `[name]`. No folders |
-| `--chunk-names=T` | The names of the other files. Default `[name]-[hash]`. No folders |
+| `--entry-names=T` | The names of entry files. `[name]` and `[hash]` are filled in. Default `[name]`. May hold folders: `js/[name].[hash]` |
+| `--chunk-names=T` | The names of the other files. Default `[name]-[hash]`. May hold folders |
+| `--list-files FILE` | Writes the path of every file the build wrote, one to a line |
+| `--depfile FILE` | Writes the files the build looked at, as JSON, for a build system that caches |
 | `--out-extension:.js=.mjs` | The extension of each kind of output file. `.css=` works too |
 | `--legal-comments=eof\|none\|linked\|external` | Where comments that say who wrote code and under what terms go. Default `eof`, after the code of the file |
 | `--banner:js=TEXT`, `--footer:js=TEXT` | Text put around every JavaScript file. `:css=` does the same for style sheets |
@@ -72,6 +75,7 @@ rkp bundle src/main.ts --outdir dist --splitting --entry-names=[name]-[hash] --c
 | `--drop:console`, `--drop:debugger` | Removes `console.*(...)` calls (arguments included) and `debugger` statements |
 | `--pure:NAME` | Calls of `NAME` (a name, or a chain such as `styled.div`) have no side effects, so an unused one is removed |
 | `--target=T` | The JavaScript the output may use: `es2015` to `es2025`, or `esnext` (default, rewrites nothing), or engines such as `chrome80,safari13.1,node18` |
+| `--browserslist QUERIES` | The browsers to build for when there is no `--target`, such as `'chrome >= 80'`. Without it, the project's own browserslist is read |
 
 Newer syntax than the target is rewritten. For example, with `--target=es2019` the line
 `export const f = (a) => a?.b ?? 1;` becomes
@@ -174,6 +178,17 @@ itself.
 A build with `--federation` of `{"name":"shop","exposes":{"./greet":"./src/greet.ts"},"shared":{}}`
 wrote `remoteEntry.js`, `mf-manifest.json` and a `@mf-types` folder next to the chunks.
 
+## Libraries and server builds
+
+| Option | What it does |
+| --- | --- |
+| `--preserve-modules` | Writes one output file for each module |
+| `--preserve-modules-root DIR` | The folder their paths start from. Turns `--preserve-modules` on |
+| `--exports auto\|named` | For `cjs`: `auto` (default) makes a single default export `module.exports`; `named` always gives an object |
+| `--ssr` | Builds a program for a server: `import.meta.env.SSR` is `true` and installed packages stay outside |
+| `--app` | Builds every environment of a Vite config in one command |
+| `--environment NAME` | Builds one environment of a Vite config |
+
 ## The development server
 
 ```sh
@@ -186,6 +201,8 @@ rkp serve index.html --port 5173
 | `--host H` | The address to listen on. Default `localhost` |
 | `--hmr` | Replaces changed modules in the open page and keeps its state, in place of reloading it |
 | `--react-refresh`, `--no-react-refresh` | React Fast Refresh with `--hmr`. It is on when the project has `react` and `react-refresh` installed. `--react-refresh` asks for it and stops with an error if the package is missing |
+| `--open[=/PAGE]` | Opens the page in a browser |
+| `--ready-file FILE` | Writes this file once the server listens and the first build is done |
 | `--https` | Serves over HTTPS with a certificate made for the machine, which the browser asks you to trust once |
 | `--https-cert FILE`, `--https-key FILE` | Use your own certificate and key, in PEM |
 | `--cors-origin ORIGIN` | Lets another origin load this server's files. Can be repeated |
@@ -221,6 +238,12 @@ not listed.
 
 ## Other commands
 
-`rkp` with no arguments lists the commands used to develop Pack itself (`--parse-check`,
-`--graph`, `--scopes` and others). They are not part of the options above, and they can
-change at any time.
+`rkp --help`, or `rkp` with no arguments, prints the commands and how to call them.
+
+- `rkp migrate` prints the `rkp` commands for a project that uses esbuild, Vite, webpack or Rollup.
+- `rkp analyze META.json` shows what is in a build made with `--metafile`.
+- `rkp exec COMMAND` runs a framework's own command with Pack in place of Vite's builds, such as
+  `rkp exec astro build`.
+
+`rkp` with no arguments also lists commands used to develop Pack itself, such as `--graph` and
+`--scopes`. They are not part of the options above, and they can change at any time.
