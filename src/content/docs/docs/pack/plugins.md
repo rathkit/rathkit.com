@@ -14,8 +14,8 @@ A plugin that is not on that list may work. A bug report with its name is welcom
 :::
 
 Pack runs plugins written for other bundlers. You list them in a config file, and a Node
-process runs them, so a build with no config never starts Node. Plugins need **Node.js 24 or
-later**.
+process runs them, so a build with no config never starts Node. Plugins need **Node.js 22.15
+or later**.
 
 ## Where plugins are listed
 

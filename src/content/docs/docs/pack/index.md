@@ -16,6 +16,10 @@ can still change between releases. Start with the [quick start](/docs/pack/quick
 [Verify a release](/docs/verify/) to check what you install.
 :::
 
+If you use `0.6.0-beta.0` with `--minify` or `--sourcemap`, update: the
+[release notes](https://github.com/rathkit/pack/releases/tag/v0.7.0-beta.0) list three bugs that could
+break a build, fixed in `0.7.0-beta.0`.
+
 ## What it does
 
 - Bundles JavaScript, TypeScript, JSX, JSON and CSS: module graph, tree shaking, code
@@ -57,7 +61,7 @@ there either, and release tarballs are on [GitHub](https://github.com/rathkit/pa
 
 ## Requirements
 
-Node.js 24 or later is needed only when a build uses plugins. Without plugins, Pack does not
+Node.js 22.15 or later is needed only when a build uses plugins. Without plugins, Pack does not
 start Node. The program is not signed with an operating-system key, so macOS and Windows may
 warn about it. [Verify a release](/docs/verify/) shows what to rely on instead.
 

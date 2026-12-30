@@ -121,7 +121,7 @@ once it listens. The options are the command's flags, and the package ships type
 ## Plugins
 
 Plugins written for other bundlers run too, through a config file or the `plugins` option.
-They run in a Node process, which needs Node.js 24 or later. The
+They run in a Node process, which needs Node.js 22.15 or later. The
 [README](https://github.com/rathkit/pack#readme) lists which plugins are covered by tests.
 
 ## Next

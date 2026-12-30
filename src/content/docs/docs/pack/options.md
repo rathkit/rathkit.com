@@ -24,8 +24,10 @@ An entry is a JavaScript, TypeScript, JSX or TSX file, or an HTML page. A page i
 with the scripts and style sheets it names. `rkp serve` takes the same options as `rkp bundle`,
 and the ones in [The development server](#the-development-server).
 
-Most options that take a value want it as the next word: `--outfile dist/app.mjs`. A few also
-accept `=` or `:` in the same word, and the tables say which. The JavaScript API takes the same
+`rkp bundle --help` and `rkp serve --help` print every option with what it does.
+
+An option takes its value as the next word or after `=`: `--outfile dist/app.mjs` or
+`--outfile=dist/app.mjs`. One that can be given more than once also accepts `:`, as in `--define:KEY=VALUE`. The JavaScript API takes the same
 options in camel case (`--minify-whitespace` is `minifyWhitespace`); see the
 [package README](https://github.com/rathkit/pack/blob/main/npm/pack/README.md).
 
