@@ -11,7 +11,7 @@ const results = files[`../data/pack-bench/${meta.file}`] as any;
 const svgs = import.meta.glob('../data/pack-bench/*.svg', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
 
 const published = releases.pack.version;
-const current = showFigures(results, published);
+const current = showFigures(results, published, meta.alsoFor);
 
 const chart = (id: string) => {
   const svg = svgs[`../data/pack-bench/${id}.svg`];
@@ -49,6 +49,11 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
   {current && (
     <>
       <p class="muted">Pack {measured(results)}, measured on one machine. Lower is better. Pick a measure to see its chart. Each count is the workloads where Pack is first.</p>
+      {measured(results) !== published && (
+        <p class="muted">
+          These figures were measured on Pack {measured(results)}. The current version, {published}, was not measured again. {meta.alsoFor.changes}
+        </p>
+      )}
       <div class="cmp">
         <fieldset class="cmp-tiles">
           <legend>Measure</legend>

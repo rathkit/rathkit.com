@@ -11,7 +11,7 @@ const meta = json('src/data/pack-bench/meta.json');
 const results = json(`src/data/pack-bench/${meta.file}`);
 const charts = readdirSync('src/data/pack-bench').filter((f) => f.endsWith('.svg'));
 const html = readFileSync('dist/kit/pack/index.html', 'utf8');
-const current = showFigures(results, releases.pack.version);
+const current = showFigures(results, releases.pack.version, meta.alsoFor);
 const svg = (id) => readFileSync(join('src/data/pack-bench', `${id}.svg`), 'utf8');
 const data = json('src/data/pack-bench/charts.json');
 const figures = (id) => chartFigures(data, id, results);
@@ -21,6 +21,15 @@ test('figures show only for the published Pack version', () => {
   assert.equal(measured(results), results.pack.version.replace(/^rkp /, ''));
   assert.equal(showFigures({ pack: { version: 'rkp 1.0.0' } }, '1.0.0'), true);
   assert.equal(showFigures({ pack: { version: 'rkp 1.0.0' } }, '1.0.1'), false);
+  // A fix release that was not measured again: only the one named, and never the next one.
+  assert.equal(showFigures({ pack: { version: 'rkp 1.0.0' } }, '1.0.1', { version: '1.0.1' }), true);
+  assert.equal(showFigures({ pack: { version: 'rkp 1.0.0' } }, '1.0.2', { version: '1.0.1' }), false);
+});
+test('figures from an earlier version say so, and why they still stand', () => {
+  if (!current || measured(results) === releases.pack.version) return;
+  const text = html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+  assert.ok(text.includes(`measured on Pack ${measured(results)}`));
+  assert.ok(text.includes(`${releases.pack.version}, was not measured again`));
 });
 test('every chart was drawn from the copied results', () => {
   assert.equal(charts.length, measures.length + 1);

@@ -16,9 +16,10 @@ can still change between releases. Start with the [quick start](/docs/pack/quick
 [Verify a release](/docs/verify/) to check what you install.
 :::
 
-If you use `0.6.0-beta.0` with `--minify` or `--sourcemap`, update: the
-[release notes](https://github.com/rathkit/pack/releases/tag/v0.7.0-beta.0) list three bugs that could
-break a build, fixed in `0.7.0-beta.0`.
+**If you use `--minify` with `0.6.0-beta.0` or `0.7.0-beta.0`, update.** Those versions could write a
+minified program that behaves differently, without a message. The
+[release notes](https://github.com/rathkit/pack/releases/tag/v0.7.1-beta.0) say how, and `0.7.1-beta.0`
+fixes it.
 
 ## What it does
 

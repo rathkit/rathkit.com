@@ -3,6 +3,10 @@
   "publishedCommit": "f386abc",
   "tableCommit": "0f6273c",
   "checked": "2026-12-30",
+  "alsoFor": {
+    "version": "0.7.1-beta.0",
+    "changes": "It has three fixes of minifying and no other change. In a comparison of 12 real programs, 11 came out the same and the TypeScript compiler was 4 bytes larger."
+  },
   "milestones": {},
   "trails": []
 }

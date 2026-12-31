@@ -22,8 +22,9 @@ export const toolNames: Record<string, string> = {
 /** The Pack version the results measured. */
 export const measured = (results: Results): string => results.pack.version.replace(/^rkp /, '');
 
-/** Figures are shown only for the Pack version that is published now. */
-export const showFigures = (results: Results, published: string): boolean => measured(results) === published;
+/** Figures are shown only for the Pack version that is published now, or for one fix release that was not measured again and is named with what it changes. */
+export const showFigures = (results: Results, published: string, alsoFor?: { version: string }): boolean =>
+  measured(results) === published || alsoFor?.version === published;
 
 const exact = (full: string) => full.split(' ')[0];
 
