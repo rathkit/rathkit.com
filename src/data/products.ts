@@ -83,7 +83,7 @@ export const products: readonly Product[] = [
     release: 'nx',
     install: 'pnpm nx add @rathkit/nx-plugin',
     installNote:
-      'In an existing Nx workspace. Run on Linux with pnpm 12.14.0, Nx 23.3.3 and 24.1.0, and plugin 0.1.0-beta.2, with the Nx install script allowed. If pnpm stops with ERR_PNPM_IGNORED_BUILDS, the plugin docs show the fix.',
+      'In an existing Nx workspace. Run on Linux with pnpm 12.14.0, Nx 24.2.1 and plugin 0.2.0-beta.0, with the Nx install script allowed. If pnpm stops with ERR_PNPM_IGNORED_BUILDS, the plugin docs show the fix.',
     docs: '/docs/nx-plugin/',
     repo: 'https://github.com/rathkit/nx-plugin',
     worksWith: ['pack'],
@@ -92,6 +92,7 @@ export const products: readonly Product[] = [
       { title: 'Inferred tasks', text: 'A project with a rathkit.config file gets build and watch, and apps get serve.' },
       { title: 'Cached builds', text: 'A repeated build with unchanged inputs is read from the Nx cache.' },
       { title: 'Libraries', text: 'Library projects build ES module and CommonJS files.' },
+      { title: 'Generators', text: 'Make a workspace, an application or a library, or convert a project that builds with Vite, webpack, rspack or esbuild.' },
       { title: 'Targets by hand', text: 'Build and serve executors for targets written in project.json.' },
     ],
   },

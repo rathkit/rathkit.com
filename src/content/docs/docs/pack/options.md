@@ -8,7 +8,7 @@ sidebar:
 
 :::caution[Beta]
 Every command on this page was run against the published `{{pack.tested}}` package on Linux,
-except `--app`, `--environment`, `--open` and `rkp exec`, which were not run for it.
+except `--open` and `--real-federation-plugin`. Of the `rkp exec` commands, only Vitest was run for it.
 Options can change between releases. The list is also what `rkp` accepts: a word that
 starts with a dash and is not an option is an error (exit code 2), never a file name.
 :::
@@ -224,18 +224,18 @@ that runs each command in a folder of its own, compares the whole folder before 
 not listed.
 
 - **`rkp bundle`** writes the file of `--outfile`, or the files in `--outdir`, and what the options ask for next to them: `.map` files
-  (`--sourcemap`), `.LEGAL.txt` (`--legal-comments=linked` or `external`), `.d.ts` files (`--dts`; `--dts-dir` names their folder), the file of
-  `--metafile`, the files of a module federation build, and, for a page, the page, its scripts and style sheets, the images it names and the files
+  (`--sourcemap`), `.LEGAL.txt` (`--legal-comments=linked` or `external`), `.d.ts` files (`--dts`; `--dts-dir` names their folder), the files of
+  `--metafile`, `--list-files` and `--depfile`, the files of a module federation build, and, for a page, the page, its scripts and style sheets, the images it names and the files
   of `public/`.
 - **`rkp bundle --app` empties the output folder first**, as Vite does, and so does `rkp exec` with a framework that builds through Vite. Files you put
-  there yourself are deleted, except `.git`. Set `build.emptyOutDir` to `false` in the Vite config to keep them. A folder outside the project is emptied
+  there yourself are deleted, except `.git`. What another environment of the same app wrote stays, and so does a folder that holds the project. Set `build.emptyOutDir` to `false` in the Vite config to keep them. A folder outside the project is emptied
   only if `emptyOutDir` is `true`.
 - **Every other build leaves the output folder as it is.** A file that is already there stays unless the build writes a file of the same name.
 - **A build that would write over one of its own input files stops** with an error; `--allow-overwrite` lets it.
 - **`--write-exports[=FILE]`** edits `main`, `module`, `types` and `exports` in the `package.json` (or the file named) and keeps its other fields.
 - **`rkp migrate`** prints; with `--write` it adds scripts (`build:rkp`, `dev:rkp`) to `package.json` and never changes a script that is there.
   **`rkp analyze`** prints, or writes the page named by `--outfile`.
-- **`rkp serve`** writes nothing and keeps pages in memory. With `--https` it makes a certificate and private key for `localhost` once and keeps
+- **`rkp serve`** writes nothing but the file of `--ready-file`, and keeps pages in memory. With `--https` it makes a certificate and private key for `localhost` once and keeps
   them (mode 0600) in your cache folder. That and the minifier cache are the only things Pack keeps outside the project without being told a name.
 - **The minifier cache** is on unless `RATHKIT_CACHE=off`. It writes under `$XDG_CACHE_HOME/rathkit/minify` (or `RATHKIT_CACHE_DIR`), keeps that
   folder under 512 MB by removing its oldest entries, and deletes nothing else.

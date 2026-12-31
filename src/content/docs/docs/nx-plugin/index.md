@@ -10,9 +10,9 @@ sidebar:
 your projects `build`, `serve` and `watch` tasks, and Nx caches the builds.
 
 :::caution[Beta]
-The beta, `{{nx}}`, is on npm under the `next` tag. Tasks and options can still change between
-releases. These steps were run against `{{nx.tested}}` with Pack `{{pack.tested}}`, Nx 24.1.0,
-pnpm 12.14.0 and Node.js 26.12.0 on Linux.
+The beta, `{{nx}}`, is on npm under the `next` and `latest` tags. Tasks and options can still change between
+releases. These steps were run against `{{nx.tested}}` with Pack `{{pack.tested}}`, Nx 24.2.1,
+pnpm 12.14.0 and Node.js 26.15.1 on Linux.
 :::
 
 ## What you need
@@ -21,9 +21,9 @@ pnpm 12.14.0 and Node.js 26.12.0 on Linux.
 | --- | --- |
 | Nx and `@nx/devkit` | 23 or 24 |
 | Node.js | 22 or later |
-| `@rathkit/pack` | Any version. The install below adds the current beta |
+| `@rathkit/pack` | Any version for the tasks. [Converting](/docs/nx-plugin/generators/#converting-from-another-bundler) a Vite project or module federation needs `0.8.0-beta.0` or newer |
 
-You also need an existing Nx workspace. The plugin has no dependencies of its own: it uses the Nx
+No workspace yet? [One command makes one](/docs/nx-plugin/generators/#a-new-workspace) with Pack set up. The plugin has no dependencies of its own: it uses the Nx
 of your workspace, and Pack is installed beside it.
 
 ## Install
@@ -53,7 +53,11 @@ This does four things:
 - Adds `dist` to `.gitignore`, if the workspace has one.
 
 pnpm can hold back a version that was published very recently (its `minimumReleaseAge` setting),
-so right after a release you may get the previous beta.
+so right after a release you may get the previous beta. Name the versions to get the newest:
+
+```sh
+pnpm add -Dw @rathkit/nx-plugin@{{nx}} @rathkit/pack@{{pack}}
+```
 
 ## Quick start
 
@@ -102,4 +106,5 @@ pnpm nx serve web
 
 The development server listens on `http://localhost:5173/`.
 
-Next: [Tasks, caching and libraries](/docs/nx-plugin/tasks/).
+Next: [Tasks, caching and libraries](/docs/nx-plugin/tasks/), or [generators](/docs/nx-plugin/generators/) for new
+projects and for converting from another bundler.

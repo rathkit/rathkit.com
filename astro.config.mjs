@@ -83,7 +83,7 @@ export default defineConfig({
           ],
         },
         { label: 'Pack', items: ['docs/pack', 'docs/pack/quick-start', 'docs/pack/options', 'docs/pack/plugins', 'docs/pack/architecture'] },
-        { label: 'Nx plugin', items: ['docs/nx-plugin', 'docs/nx-plugin/tasks'] },
+        { label: 'Nx plugin', items: ['docs/nx-plugin', 'docs/nx-plugin/tasks', 'docs/nx-plugin/generators'] },
       ],
       head: [
         { tag: 'link', attrs: { rel: 'preload', href: '/fonts/geist-latin-wght-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
