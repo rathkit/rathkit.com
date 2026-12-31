@@ -72,6 +72,7 @@ export const products: readonly Product[] = [
       { title: 'Development server', text: 'Live reload and module replacement in the open page.' },
       { title: 'Type declarations', text: 'Writes declaration files for your entries, using your project’s TypeScript.' },
       { title: 'Plugins', text: 'Runs plugins written for other bundlers, from a Node process.' },
+      { title: 'Runs your tools', text: 'Vitest, Storybook and Angular builds run on Pack, with rkp exec before the command.' },
     ],
   },
   {

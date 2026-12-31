@@ -33,6 +33,8 @@ fixes it.
 - Writes `.d.ts` files for your entries, using your project's `typescript`.
 - Runs plugins written for other bundlers, from a Node process. Plain builds never start
   Node.
+- Runs Vitest, Storybook builds and Angular builds, with `rkp exec` before the command. See
+  [what is and is not covered](/docs/pack/options/#other-commands).
 - Has a JavaScript API, `build` and `serve`, that takes the command's flags as options.
 
 [Options](/docs/pack/options/) lists every option of `rkp`, and [Plugins](/docs/pack/plugins/)

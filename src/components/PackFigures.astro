@@ -11,7 +11,7 @@ const results = files[`../data/pack-bench/${meta.file}`] as any;
 const svgs = import.meta.glob('../data/pack-bench/*.svg', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
 
 const published = releases.pack.version;
-const current = showFigures(results, published, meta.alsoFor);
+const current = showFigures(results, published, meta.alsoFor ?? undefined);
 
 const chart = (id: string) => {
   const svg = svgs[`../data/pack-bench/${id}.svg`];
@@ -51,7 +51,7 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
       <p class="muted">Pack {measured(results)}, measured on one machine. Lower is better. Pick a measure to see its chart. Each count is the workloads where Pack is first.</p>
       {measured(results) !== published && (
         <p class="muted">
-          These figures were measured on Pack {measured(results)}. The current version, {published}, was not measured again. {meta.alsoFor.changes}
+          These figures were measured on Pack {measured(results)}. The current version, {published}, was not measured again. {(meta.alsoFor as { changes: string } | null)?.changes}
         </p>
       )}
       <div class="cmp">
@@ -116,7 +116,7 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
       <p>
         Measured on Pack {measured(results)}. {meta.trails.length > 0
           ? 'This is every case on the charts above where Pack is not first, ties included.'
-          : 'On the charts above Pack is first on every workload, some of them by a few bytes. It is not first everywhere; the cases without a chart are below.'} The goal is to lead in every category, and the work continues release by release.
+          : 'On the charts above Pack is first on every workload, some of them by a few bytes. It is not first everywhere; the case without a chart is below.'} The goal is to lead in every category, and the work continues release by release.
       </p>
       {meta.trails.length > 0 && <ul class="trails">
         {meta.trails.map((row) => (
@@ -135,10 +135,9 @@ const method = `${bench}/blob/${results.bench.commit}/README.md`;
         ))}
       </ul>}
       <p>
-        Two cases have no chart. The first build in watch mode, timed once per tool and workload: with minifying, Bun finishes sooner on the TypeScript
-        compiler, Solid and Zod; without it, Bun does on React and Solid, and esbuild and Parcel 3 do on Solid
-        (<a href="https://github.com/rathkit/pack/issues/416">#416: planned for 0.8.0-beta.0</a>). And of 156 real style sheets minified alone, another tool writes 4 a few bytes smaller
-        (<a href="https://github.com/rathkit/pack/issues/366">#366</a>).
+        One case has no chart: of 156 real style sheets minified alone, another tool writes 4 a few bytes smaller
+        (<a href="https://github.com/rathkit/pack/issues/366">#366</a>). The first build in watch mode has no chart either. Pack is first on all 15 workloads there, but only
+        just on two with minifying: the TypeScript compiler (155 ms, Bun 158) and Zod (11.4 ms, Bun 11.8).
       </p>
       <p class="muted">
         Issues and milestones as of {meta.checked}.{' '}

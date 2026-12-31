@@ -75,6 +75,7 @@ rkp bundle src/main.ts --outdir dist --splitting --entry-names=[name]-[hash] --c
 | `--drop:console`, `--drop:debugger` | Removes `console.*(...)` calls (arguments included) and `debugger` statements |
 | `--pure:NAME` | Calls of `NAME` (a name, or a chain such as `styled.div`) have no side effects, so an unused one is removed |
 | `--target=T` | The JavaScript the output may use: `es2015` to `es2025`, or `esnext` (default, rewrites nothing), or engines such as `chrome80,safari13.1,node18` |
+| `--supported:NAME=true\|false` | One feature the output may use or not, whatever the target says: `--supported:async-await=false` rewrites `await` |
 | `--browserslist QUERIES` | The browsers to build for when there is no `--target`, such as `'chrome >= 80'`. Without it, the project's own browserslist is read |
 
 Newer syntax than the target is rewritten. For example, with `--target=es2019` the line
@@ -218,7 +219,7 @@ http://localhost:9999`.
 
 ## What Pack writes and deletes
 
-Pack writes the files you ask for, changes the files you point it at, and deletes none of yours. The Pack repository checks this list with a script
+Pack writes the files you ask for and changes the files you point it at. It deletes nothing of yours, except in the output folder of the two commands below. The Pack repository checks this list with a script
 that runs each command in a folder of its own, compares the whole folder before and after, and fails if anything appears, changes or goes that is
 not listed.
 
@@ -226,14 +227,17 @@ not listed.
   (`--sourcemap`), `.LEGAL.txt` (`--legal-comments=linked` or `external`), `.d.ts` files (`--dts`; `--dts-dir` names their folder), the file of
   `--metafile`, the files of a module federation build, and, for a page, the page, its scripts and style sheets, the images it names and the files
   of `public/`.
-- **It never empties an output folder.** A file that is already there stays unless the build writes a file of the same name.
+- **`rkp bundle --app` empties the output folder first**, as Vite does, and so does `rkp exec` with a framework that builds through Vite. Files you put
+  there yourself are deleted, except `.git`. Set `build.emptyOutDir` to `false` in the Vite config to keep them. A folder outside the project is emptied
+  only if `emptyOutDir` is `true`.
+- **Every other build leaves the output folder as it is.** A file that is already there stays unless the build writes a file of the same name.
 - **A build that would write over one of its own input files stops** with an error; `--allow-overwrite` lets it.
 - **`--write-exports[=FILE]`** edits `main`, `module`, `types` and `exports` in the `package.json` (or the file named) and keeps its other fields.
 - **`rkp migrate`** prints; with `--write` it adds scripts (`build:rkp`, `dev:rkp`) to `package.json` and never changes a script that is there.
   **`rkp analyze`** prints, or writes the page named by `--outfile`.
 - **`rkp serve`** writes nothing and keeps pages in memory. With `--https` it makes a certificate and private key for `localhost` once and keeps
-  them (mode 0600) in your cache folder: the one thing Pack writes outside the project without being told a name.
-- **The minifier cache** is off unless `RATHKIT_CACHE=on`; then it writes under `$XDG_CACHE_HOME/rathkit/minify` (or `RATHKIT_CACHE_DIR`), keeps that
+  them (mode 0600) in your cache folder. That and the minifier cache are the only things Pack keeps outside the project without being told a name.
+- **The minifier cache** is on unless `RATHKIT_CACHE=off`. It writes under `$XDG_CACHE_HOME/rathkit/minify` (or `RATHKIT_CACHE_DIR`), keeps that
   folder under 512 MB by removing its oldest entries, and deletes nothing else.
 
 ## Other commands
@@ -243,7 +247,12 @@ not listed.
 - `rkp migrate` prints the `rkp` commands for a project that uses esbuild, Vite, webpack or Rollup.
 - `rkp analyze META.json` shows what is in a build made with `--metafile`.
 - `rkp exec COMMAND` runs a framework's own command with Pack in place of Vite's builds, such as
-  `rkp exec astro build`.
+  `rkp exec astro build`. It also runs `rkp exec vitest`, `rkp exec storybook build` (the Vite builder),
+  and `rkp exec ng build` and `rkp exec ng serve` (Angular's `application` builder).
+
+For Angular, server rendering, `ng test` and the old `browser` builder are not tested, and a
+rebuild in `ng serve` takes longer than with Angular's own build
+([#441](https://github.com/rathkit/pack/issues/441)).
 
 `rkp` with no arguments also lists commands used to develop Pack itself, such as `--graph` and
 `--scopes`. They are not part of the options above, and they can change at any time.

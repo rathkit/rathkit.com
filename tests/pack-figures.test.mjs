@@ -11,7 +11,7 @@ const meta = json('src/data/pack-bench/meta.json');
 const results = json(`src/data/pack-bench/${meta.file}`);
 const charts = readdirSync('src/data/pack-bench').filter((f) => f.endsWith('.svg'));
 const html = readFileSync('dist/kit/pack/index.html', 'utf8');
-const current = showFigures(results, releases.pack.version, meta.alsoFor);
+const current = showFigures(results, releases.pack.version, meta.alsoFor ?? undefined);
 const svg = (id) => readFileSync(join('src/data/pack-bench', `${id}.svg`), 'utf8');
 const data = json('src/data/pack-bench/charts.json');
 const figures = (id) => chartFigures(data, id, results);
@@ -80,12 +80,16 @@ test('every workload a chart shows Pack losing or tying is in the list', () => {
     assert.equal(meta.trails.filter((r) => r.charts.includes(id)).length, of - first, id);
   }
 });
-test('the page names every tool that finishes the first watch build before Pack', () => {
+test('the page names every tool that finishes the first watch build before Pack, and shows the two close calls', () => {
   if (!current) return;
   const names = { bun: 'Bun', esbuild: 'esbuild', parcel3: 'Parcel 3' };
-  const text = html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').split('The first build in watch mode')[1]?.split('#416')[0] ?? '';
-  const start = (r) => results.rebuild.find((x) => x.name === r.name && x.mode === r.mode && x.tool === 'rathkit').start;
-  const ahead = results.rebuild.filter((r) => r.tool !== 'rathkit' && r.start != null && !r.failed && !/fail|DIFF/i.test(r.runs ?? '') && r.start <= start(r));
+  const text = html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').split('Where Pack trails today')[1]?.split('Issues and milestones')[0] ?? '';
+  const time = (r) => r.startMed ?? r.start;
+  const start = (r) => time(results.rebuild.find((x) => x.name === r.name && x.mode === r.mode && x.tool === 'rathkit'));
+  const ahead = results.rebuild.filter((r) => r.tool !== 'rathkit' && r.start != null && !r.failed && !/fail|DIFF/i.test(r.runs ?? '') && time(r) <= start(r));
+  const near = (name, tool) => time(results.rebuild.find((x) => x.name === name && x.mode === 'minify' && x.tool === tool));
+  assert.ok(text.includes(`(${near('ts5', 'rathkit').toFixed(0)} ms, Bun ${near('ts5', 'bun').toFixed(0)})`));
+  assert.ok(text.includes(`(${near('zod', 'rathkit').toFixed(1)} ms, Bun ${near('zod', 'bun').toFixed(1)})`));
   const shown = { ts5: 'TypeScript compiler', solid: 'Solid', zod: 'Zod', react: 'React' };
   for (const r of ahead) assert.ok(names[r.tool] && shown[r.name] && text.includes(names[r.tool]) && text.includes(shown[r.name]), `${r.name} ${r.mode} ${r.tool}`);
 });

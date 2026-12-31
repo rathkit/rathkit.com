@@ -1,12 +1,9 @@
 {
-  "file": "2026-12-30-b18a527-28a43bb.json",
-  "publishedCommit": "f386abc",
-  "tableCommit": "0f6273c",
-  "checked": "2026-12-30",
-  "alsoFor": {
-    "version": "0.7.1-beta.0",
-    "changes": "It has three fixes of minifying and no other change. In a comparison of 12 real programs, 11 came out the same and the TypeScript compiler was 4 bytes larger."
-  },
+  "file": "2026-12-31-f83b39c-b6e6f31.json",
+  "publishedCommit": "1e04623",
+  "tableCommit": "v0.8.0-beta.0",
+  "checked": "2026-12-31",
+  "alsoFor": null,
   "milestones": {},
   "trails": []
 }
