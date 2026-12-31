@@ -47,16 +47,16 @@ This does four things:
 
 - Adds the plugin to `plugins` in `nx.json`.
 - Adds `@rathkit/nx-plugin` and `@rathkit/pack` to your dev dependencies. `@rathkit/pack` is
-  written as `next`, the tag the betas are published under.
+  written as `^0.8.0-beta.0`.
 - Writes a `rathkit.config.mjs` in each project that has an `index.html`, a `src/main.*` or a
   `src/index.*` file and no `build` target yet.
 - Adds `dist` to `.gitignore`, if the workspace has one.
 
 pnpm can hold back a version that was published very recently (its `minimumReleaseAge` setting),
-so right after a release you may get the previous beta. Name the versions to get the newest:
+so right after a release you may get the previous beta. Name the version to get the newest:
 
 ```sh
-pnpm add -Dw @rathkit/nx-plugin@{{nx}} @rathkit/pack@{{pack}}
+pnpm nx add @rathkit/nx-plugin@{{nx}}
 ```
 
 ## Quick start

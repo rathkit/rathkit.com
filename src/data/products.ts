@@ -83,7 +83,7 @@ export const products: readonly Product[] = [
     release: 'nx',
     install: 'pnpm nx add @rathkit/nx-plugin',
     installNote:
-      'In an existing Nx workspace. Run on Linux with pnpm 12.14.0, Nx 24.2.1 and plugin 0.2.0-beta.0, with the Nx install script allowed. If pnpm stops with ERR_PNPM_IGNORED_BUILDS, the plugin docs show the fix.',
+      'In an existing Nx workspace. Run on Linux with pnpm 12.14.0, Nx 24.2.1 and plugin 0.2.1-beta.0, with the Nx install script allowed. If pnpm stops with ERR_PNPM_IGNORED_BUILDS, the plugin docs show the fix.',
     docs: '/docs/nx-plugin/',
     repo: 'https://github.com/rathkit/nx-plugin',
     worksWith: ['pack'],

@@ -20,12 +20,10 @@ pnpm create nx-workspace acme --preset=@rathkit/nx-plugin@next
 This makes a workspace named `acme` with one React application, `web`. Add `--appName=shop` for
 another name, or `--framework=none` for a page and a TypeScript file without React.
 
-pnpm can hold back a version that was published in the last day, so a new workspace may start
-with an older Pack. Name the version to get the current one:
+Then build it:
 
 ```sh
 cd acme
-pnpm add -Dw @rathkit/pack@{{pack}}
 pnpm nx build web
 ```
 
@@ -45,10 +43,10 @@ Both take `--name`. With `--dry-run`, any generator shows what it would write an
 
 ## A project that is already there
 
-`configuration` lets Pack build a project that has no build yet. Name the project with `--project`:
+`configuration` lets Pack build a project that has no build yet:
 
 ```sh
-pnpm nx g @rathkit/nx-plugin:configuration --project=shop
+pnpm nx g @rathkit/nx-plugin:configuration shop
 ```
 
 With `--library` it also fills in `main`, `module`, `types`, `exports` and `files` in the project's `package.json`,
