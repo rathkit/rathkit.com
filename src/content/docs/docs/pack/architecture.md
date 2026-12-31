@@ -1,6 +1,6 @@
 ---
 title: How Pack is built
-description: The stages of a Pack build, the design choices for build time, memory use and output size, and where it still falls short.
+description: The stages of a Pack build, how it saves time, memory and output size, what a rebuild keeps, and where it still falls short.
 sidebar:
   label: Architecture
 ---
@@ -9,154 +9,166 @@ sidebar:
 Pack is in beta, so how it is built can change between releases.
 :::
 
-Pack is one program written in Rust that depends on no other package or crate; [`tools/check-zero-deps.mjs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/tools/check-zero-deps.mjs) checks that. This page
-follows a build from the entry points to the files on disk, says why each stage is built the way it is, and lists what is not good
-enough yet.
+Pack is one program written in Rust. It depends on no other package or crate, and [a script](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/tools/check-zero-deps.mjs) checks
+that. This page follows a build from the entry points to the files on disk and says why each stage is built the way it is.
 
-It was written against **0.5.0-beta.0**, and every code link points to that release. The version published now is `{{pack}}`.
-Figures are not repeated here: see [the Pack page](/kit/pack/) for measurements and how they were taken.
+It was written against **0.8.0-beta.0**, and every code link points to that release. The version published now is `{{pack}}`.
+For figures and how they were measured, see [the Pack page](/kit/pack/).
 
 ## The pipeline
 
-A build runs these stages in order. The command line calls them one after another in [`src/main.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/main.rs).
+A build runs these stages in order:
 
-| Stage | What it produces | Code |
+| Stage | The question it answers | Code |
 | --- | --- | --- |
-| Module graph | Every file reachable from the entries, read, parsed and resolved | [`src/graph.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/graph.rs#L295) |
-| Linking | For each import, the declaration it really refers to | [`src/link.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/link.rs#L71) |
-| Tree shaking | The modules and statements the output needs | [`src/shake.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/shake.rs#L114) |
-| Bundle writing | The modules' code, put together in one scope for each output file | [`src/bundle.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/bundle.rs#L381) |
-| Minifying | The same program written shorter | [`src/minify/fragments.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/minify/fragments.rs#L60) |
-| Source maps and writing | The files and their maps | [`src/sourcemap.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/sourcemap.rs) |
+| [Graph](#graph) | Which files does the program reach, and what do they import? | [`src/graph.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/graph.rs#L576) |
+| [Link](#link) | Which declaration does each import really name? | [`src/link.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/link.rs#L132) |
+| [Shake](#shake) | Which modules and statements does the output need? | [`src/shake.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/shake.rs#L151) |
+| [Write](#write) | How is that code laid out in the output files? | [`src/bundle.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/bundle.rs#L718) |
+| [Minify](#minify) | What is the shortest text that does the same? | [`src/minify/fragments.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/minify/fragments.rs#L103) |
 
-### Module graph
+To see the time and memory after each stage, set `RATHKIT_TIMING=1`:
 
-A pool of threads takes files from a shared queue. Each thread reads a file, parses it, resolves what it imports and queues the
-files not seen before. The build starts with one thread and starts more only when files are waiting that no idle thread will take
-([`src/graph.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/graph.rs#L502)), so a small project does not pay for threads it cannot use.
+```sh
+RATHKIT_TIMING=1 npx rkp bundle src/index.js --outdir dist --minify
+```
 
-Threads finish in an unpredictable order. When discovery is done, the modules are numbered again by a depth-first walk from the
-entries ([`src/graph.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/graph.rs#L1119)), so the same project always gives the same graph.
+## Graph
 
-Resolution follows Node's rules, including the `exports` and `imports` maps of packages, with bundler options such as aliases on
-top ([`src/resolve.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/resolve.rs)).
+Threads take files from a shared queue. Each reads a file, parses it, finds the files it imports and queues the ones not seen
+before. More threads join only [when files are waiting that no busy thread will take soon](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/graph.rs#L1120), so a
+small project does not pay for threads it cannot use.
+
+Threads finish in an unpredictable order. When all files are read, the modules are
+[numbered again by a walk from the entries](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/graph.rs#L2040), so the same
+project gives the same graph every time.
+
+Imports are resolved by Node's rules, with the `exports` and `imports` maps of packages, plus aliases and the `paths` of
+`tsconfig.json` ([`src/resolve.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/resolve.rs)).
 
 ### Parsing
 
-The lexer and parser are Pack's own ([`src/lexer.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/lexer.rs), [`src/parser/`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/parser/mod.rs#L139)).
+The lexer and the parser are Pack's own ([`src/lexer.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/lexer.rs), [`src/parser/mod.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/parser/mod.rs#L159)).
 
-- **The tree is an arena.** Every node lives in one vector and refers to its children by a 32-bit index, and names are interned
-  ([`src/ast.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/ast.rs)). Nodes are not allocated one by one, and comparing two names compares two integers.
-- **Tokens do not copy text.** They hold positions in the source.
-- **Scopes are built while parsing.** The parser declares each binding as it reads it, and references are resolved when the file
-  ends ([`src/semantic.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/semantic.rs#L611)). No separate walk of the tree is needed to know what each name refers to.
+- **The tree is one list of nodes.** A node names its children by a 32-bit number, and each name in the source is stored once
+  ([`src/ast.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/ast.rs)). Nodes are not allocated one by one, and comparing two names compares two numbers.
+- **Scopes are built during the parse.** Pack notes each declaration and each use as it reads them, and connects them at the end of
+  the file ([`src/semantic.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/semantic.rs#L743)). No extra walk of the tree is needed.
+- **A big file is parsed by several threads.** From [64 KB](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/parser/ahead.rs#L15) on, other threads start at lines that look like
+  the start of a statement. The main parser uses their work only when it arrives at exactly that place, so a wrong guess costs time
+  and never changes the result ([`src/parser/ahead.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/parser/ahead.rs)).
 
-Each module then writes down what crosses its boundary (imports, exports, `import()` and `require()` calls) as owned data
-([`src/module.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/module.rs)), so later stages can work from that without holding on to the tree's lifetimes.
+## Link
 
-### Linking
+An import can reach its declaration through several files that only pass it on. The linker follows those chains, as the
+language specification describes, and records where each import ends ([`src/link.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/link.rs)). The later stages work from that table.
 
-An import may reach its declaration through several re-exports and `export *`. The linker follows those chains once, as the
-language specification describes, and records a table of bindings ([`src/link.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/link.rs)). Tree shaking, renaming and code splitting
-all work from that table. A name that is ambiguous or missing is an error here. Names from CommonJS, JSON and external modules
-cannot be known ahead of time, so they become property reads at run time.
+A name that is missing or ambiguous is reported here. The names of CommonJS modules are not all known before the program runs, so
+an import from one becomes a property read.
 
-### Tree shaking
+## Shake
 
-Each ES module is split into parts, one for each top-level statement. A part records what it declares, what it uses, and whether
-running it can have an effect. Marking starts at the entry points' exports and at every part with an effect, and spreads along the
-links ([`src/shake.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/shake.rs)).
+Each ES module is split into parts, one for each top-level statement. Pack starts from what the entry points export and from the
+statements that have an effect, and keeps every part they reach ([`src/shake.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/shake.rs)).
 
-The effect check is deliberately cautious: a call, a property read or anything it does not understand counts as an effect
-([`src/purity.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/purity.rs#L60)). Keeping code by mistake costs bytes; dropping it by mistake breaks the program. `/* @__PURE__ */`
-comments, `--pure`, a package's `"sideEffects": false` and calls of functions it can see to be harmless let it drop more.
-`--define` values are folded first, so code behind a condition that can never hold is left out, along with the modules only it
-loads ([`src/define.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/define.rs)).
+When Pack cannot tell whether a statement has an effect, it keeps it ([`src/purity.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/purity.rs)). Keeping code by mistake costs bytes;
+dropping it by mistake breaks the program. `/* @__PURE__ */` comments and `"sideEffects": false` in a package let it drop more.
 
-### Bundle writing
+More passes find code that is there but cannot matter:
 
-All the modules of an output file share one scope, so an import becomes a direct reference to the declaration and needs no wrapper
-code when the program runs ([`src/bundle.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/bundle.rs)).
+- **Conditions that never hold.** `--define` values are filled in, and code behind a condition that is always false is left out, with
+  the modules only that code loads ([`src/define.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/define.rs)).
+- **Objects that nothing changes.** If every module only reads `config.debug`, the read becomes the value
+  ([`src/frozen.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/frozen.rs)). That can show that more code is unused, so Pack [looks again](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/shake.rs#L145) when it does.
+- **Constants and parameters.** A constant can be written as its value where it is read ([`src/topconst.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/topconst.rs)), and so can a
+  parameter that is the same in every call ([`src/paramconst.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/paramconst.rs)).
+- **CommonJS exports.** When a program only reads some names of a CommonJS module, the other exports are cut
+  ([`src/cjs_exports.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/cjs_exports.rs)). Any use Pack does not understand keeps them all.
 
-The output is made from the **original source text with small edits** (renaming a name, removing `export`, replacing `ns.name` by
-the name). It is not printed again from the tree. CommonJS and JSON modules cannot share a scope in this way, so each runs inside
-a function the first time it is needed. On large inputs the modules are scanned for those edits on several threads
-([`src/bundle.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/bundle.rs#L2736)).
+## Write
 
-### Minifying
+All the ES modules of an output file normally share one scope. An import becomes a direct use of the declaration, with no wrapper code when the
+program runs. CommonJS modules cannot share a scope that way, so each becomes a function that runs when it is first needed.
 
-The finished bundle is parsed again, and the minifier works on its tokens: each rewrite decides to keep, drop or replace tokens,
-using the tree to decide ([`src/compress.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/compress.rs)). Names are chosen scope by scope ([`src/minify.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/minify.rs)).
+The output is the **original text with small edits**: a name changed, an `export` removed, a type left out. Pack does not print it
+again from the tree, which makes this stage cheap. Newer syntax is rewritten for older browsers in the same way
+([`src/bundle/lower.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/bundle/lower.rs)).
 
-A large bundle is cut between top-level statements and the pieces are parsed, analyzed and written on separate threads. Names that
-pieces share are chosen once for the whole bundle ([`src/minify/fragments.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/minify/fragments.rs)). The number of pieces is fixed
-([`src/minify/fragments.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/minify/fragments.rs#L57)) and does not follow the number of cores, so one core and many cores write the same text.
+## Minify
 
-## Design choices
+The minifier reads the bundle that was just written, because its names and scopes are what has to be shortened. It works on the words of the
+text, using the tree to decide which to keep, drop or replace ([`src/compress.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/compress.rs)). Then it gives names, scope by scope, shortest
+to the most used ([`src/minify.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/minify.rs)).
 
-### Build time
+**A bundle is cut into pieces.** From [16 KB](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/minify/fragments.rs#L77) on, it is cut between statements and the
+pieces are minified side by side ([`src/minify/fragments.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/minify/fragments.rs)). Names the pieces share are chosen once for all of them. Where the
+cuts are depends on the text and never on the number of cores, so [every machine writes the same output](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/minify/fragments.rs#L96).
 
-- Threads are used where the work repays starting them ([`src/par.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/par.rs#L15)).
-- Scope analysis happens during the parse ([`src/semantic.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/semantic.rs#L611)), and later stages reuse the linker's table instead of
-  reading import syntax again ([`src/link.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/link.rs#L71)).
-- Editing the source text avoids printing every module from its tree ([`src/bundle.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/bundle.rs)).
-- A one-time build with nothing left to do ends without freeing its trees and text piece by piece; the operating system takes the
-  memory back ([`src/main.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/main.rs#L2486)).
-- `RATHKIT_CACHE=on` keeps what the minifier made of a chunk between runs. An entry is used only when everything it depends on
-  matches byte for byte ([`src/cache.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/cache.rs)). In this release it is off unless you turn it on.
+Two steps win back what the cuts and the single pass would miss:
 
-`RATHKIT_TIMING=1` prints the time and memory after each stage.
+- A function or constant that is used once, in another piece, is [moved to that piece first](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/minify/relocate.rs), where it can be written in place.
+- While it writes, the minifier [notes the places that could still get shorter](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/minify/leftover.rs). Only those statements are
+  read a second time.
 
-### Memory
+**Style sheets** have a minifier of their own ([`src/css.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/css.rs)). It also tries
+[a few orders for the declarations in a rule](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/css_order.rs) and keeps the one that is smallest with gzip. Declarations that could affect each other
+keep their order.
 
-- Source positions and node references are small integers into shared storage, as described under Parsing.
-- Once the text of the chunks is made, a one-time build drops what only bundle writing needed, before the minifier asks for its
-  own memory ([`src/bundle.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/bundle.rs#L891)).
-- Peak memory has limits that grow with the number of modules and the size of the largest one, and a script fails when they are
-  exceeded ([`tools/run-worstcase.mjs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/tools/run-worstcase.mjs), [the limits](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/docs/memory.md)).
+## Memory
 
-### Output size
+- Big programs do not hold two sets of trees at once. When the text of the output is made and at least
+  [1 MB of source](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/bundle.rs#L710) was read, a minified build drops the trees of the modules before the minifier makes its own.
+- On 64-bit Linux, the program has its own [allocator for small blocks](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/alloc.rs).
+- A build that is run once and has no plugins [ends without freeing its memory](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/main.rs#L2992) piece by piece. The operating system takes it back faster.
+- [Limits for peak memory](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/docs/memory.md) grow with the number of modules and the size of the biggest one.
+  [A script](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/tools/run-worstcase.mjs) fails when a build goes over them.
 
-- One scope for each output file removes the wrapper code between ES modules ([`src/bundle.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/bundle.rs)).
-- Tree shaking works on top-level statements and follows imports to the declaration ([`src/shake.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/shake.rs)).
-- The minifier shortens local names and rewrites syntax into shorter forms that mean the same ([`src/compress.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/compress.rs)).
+## Rebuilds and the development server
 
-### Watching and the development server
+`--watch` and `rkp serve` run the same stages again, and keep what did not change:
 
-Watch mode runs the same pipeline again and keeps what it can from the last build:
+- **Modules.** An unchanged file is not read or parsed again. When an edit leaves the imports as they were,
+  [only the changed modules are replaced in the last graph](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/graph.rs#L743).
+- **What was worked out from a module** stays with it for the next build ([`src/graph.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/graph.rs#L161)).
+- **Minified pieces.** A piece with the same text and the same shared names is [used again](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/minify/fragments.rs#L430).
 
-- In a build without plugins, a module whose file has not changed is not read or parsed again ([`src/graph.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/graph.rs#L104)).
-- On Linux, file changes come from the kernel's file events, so unchanged files do not need to be looked at, and imports already
-  resolved stay resolved until a file is added, removed or renamed ([`src/watch.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/watch.rs), [`src/graph.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/graph.rs#L136),
-  [`src/graph.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/graph.rs#L161)). macOS and Windows poll.
-- What bundle writing worked out for an unchanged module, and each minified piece that would come out the same, are used again
-  ([`src/bundle.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/bundle.rs#L457), [`src/minify/fragments.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/minify/fragments.rs#L265)).
+A rebuild has to write what a fresh build writes, and [a script](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/tools/check-rebuild.mjs) compares the two after each of several kinds of edit.
 
-A test compares the output of such a rebuild with a fresh build ([`tools/run-rebuild.mjs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/tools/run-rebuild.mjs)).
+On Linux, Pack hears of changes from the kernel ([`src/watch.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/watch.rs)). On macOS and Windows it checks the files every 80 milliseconds.
 
-`rkp serve` keeps the build in memory and serves it over HTTP ([`src/serve.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/serve.rs)). Without `--hmr` a script change reloads the
-page, because the output is one program. With `--hmr` the modules are written as separate functions in a table, without tree
-shaking or minifying, so one can be replaced in a running page ([`src/bundle/registry.rs`](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/src/bundle/registry.rs)).
+Minified output is also kept on disk between runs. An entry is used only when the text, the settings and the program that made it match
+exactly ([`src/cache.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/cache.rs)). `RATHKIT_CACHE=off` turns this off.
+
+### Hot updates
+
+A normal bundle is one program, so [`rkp serve`](/docs/pack/) reloads the page when a script changes. With `--hmr`, each module is written as a function in a
+table, and the page gets only the modules that changed ([`src/bundle/registry.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/bundle/registry.rs)). Nothing is shaken or minified in that mode.
+
+## Plugins
+
+Plugins are JavaScript, so a Node process runs them and Pack talks to it over a pipe ([`src/plugins.rs`](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/plugins.rs)). All kinds of plugins are
+turned into one set of hooks there. Without a config file that lists plugins, no such process is started.
+
+With plugins, a rebuild asks them for each module again, because only they know what its text is. If the text is the same as before,
+[the parsed module is used again](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/src/graph.rs#L239).
 
 ## How correctness is checked
 
-A faster or smaller build is worth nothing if the program changes. The main checks compare Pack with an outside authority: Node
-runs the sources and the output and both must print the same, V8 judges the parser, and the TypeScript compiler judges the
-TypeScript parser. The [README](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/README.md#how-it-is-checked) lists each layer and how to run it.
+A smaller or faster build is worth nothing if the program changes. The main checks compare Pack with something other than itself:
+
+- Node runs the sources and the bundle, and both must print the same.
+- V8 judges the JavaScript parser, and the TypeScript compiler judges the TypeScript parser.
+- Bundles minified in pieces are compared with the same bundles minified in one pass.
+
+[The full list](https://github.com/rathkit/pack/blob/v0.8.0-beta.0/docs/how-it-is-checked.md) says what each check covers and how to run it.
 
 ## Where Pack still falls short
 
-Open issues, as of 2026-12-01. Each says how it will be judged done.
+Known problems, as of 2026-12-31:
 
-| What | Plan | Issue | Planned for |
-| --- | --- | --- | --- |
-| Some output still holds code nothing needs | Drop more inside function bodies and behind values that never change, measured on every benchmark project | [#190](https://github.com/rathkit/pack/issues/190) | 0.6.0-beta.0 |
-| Small functions are not inlined across modules | Shrink the list of projects where the output is larger than it could be, one case at a time | [#126](https://github.com/rathkit/pack/issues/126) | 0.6.0-beta.0 |
-| Some minifier rewrites are not done, such as removing dead parameters and turning `if` chains into `switch` | Measure each and keep only those that shrink output | [#127](https://github.com/rathkit/pack/issues/127) | 0.6.0-beta.0 |
-| Rebuild time in watch mode on some projects | Find the cause on the affected projects first | [#177](https://github.com/rathkit/pack/issues/177) | 0.7.0-beta.0 |
-| Hot update latency, most of all on a project with many modules | Look first at what the development server does after the rebuild | [#178](https://github.com/rathkit/pack/issues/178) | 0.7.0-beta.0 |
-| Development server start on some projects | Find the cause; a persistent cache is one candidate | [#179](https://github.com/rathkit/pack/issues/179) | 0.7.0-beta.0 |
-| Development server memory on a large project | Profile it and record the cause | [#204](https://github.com/rathkit/pack/issues/204) | Not scheduled |
+- Rebuilds of `ng serve` through Pack spend much of their time waiting for plugins ([#441](https://github.com/rathkit/pack/issues/441), planned for 0.9.0-beta.0).
+- A long chain of small functions next to a big library takes long to minify ([#383](https://github.com/rathkit/pack/issues/383), not scheduled).
+- `export default` of an import, inside an import cycle, can give a later value than Node does ([#379](https://github.com/rathkit/pack/issues/379), not scheduled).
+- The output formats UMD, AMD and SystemJS are missing ([#112](https://github.com/rathkit/pack/issues/112), planned for 1.0.0-rc.1).
 
-Two known limits are choices for now: one very large module is parsed on one thread
-([why](https://github.com/rathkit/pack/blob/v0.5.0-beta.0/docs/single-module-parse.md)), and file change events are used on Linux only.
+Other limits: `--app` builds cannot be watched, `--hmr` does not work with module federation, and file events are used on Linux only.
