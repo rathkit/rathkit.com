@@ -1,7 +1,8 @@
-// Writes the RTE API reference, the recipes and the stability page from RTE's own docs folder.
-//   node scripts/rte-docs-pages.mjs <folder that holds api/, recipes/, STABILITY.md, PLUGINS.md and RELEASING.md> <tag>
+// Writes the RTE API reference, the recipes, the guides and the stability page from RTE's own docs folder.
+//   node scripts/rte-docs-pages.mjs <folder that holds api/, recipes/, guides/, STABILITY.md, PLUGINS.md and RELEASING.md> <tag>
 // Run it again with a newer folder and tag after a release. It owns src/content/docs/docs/rte/api/,
-// src/content/docs/docs/rte/recipes/, stability.md, plugins.md and support.md in the same folder and replaces what is in them.
+// recipes/ and guides/ beside it, stability.md, plugins.md and support.md in the same folder, and replaces what is in them.
+// A release from before the guides has no guides/ folder, and gets no guide pages.
 // The text is RTE's: change it there, not here. This script only adds the page header the site needs, turns links
 // between those pages into site links, points links to the other RTE docs at the tag, and fills in the version.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -17,7 +18,10 @@ const docs = join(root, 'src/content/docs/docs/rte');
 const github = `https://github.com/rathkit/rte/blob/${tag}/docs/`;
 
 const apiNames = readdirSync(join(from, 'api')).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''));
-const recipeNames = readdirSync(join(from, 'recipes')).filter((f) => f.endsWith('.md') && f !== 'README.md').map((f) => f.replace(/\.md$/, ''));
+const pagesIn = (folder) => existsSync(join(from, folder)) ? readdirSync(join(from, folder)).filter((f) => f.endsWith('.md') && f !== 'README.md').map((f) => f.replace(/\.md$/, '')) : [];
+const folders = { recipes: pagesIn('recipes'), guides: pagesIn('guides') };
+const indexTitles = { recipes: 'Recipes', guides: 'Guides' };
+if (!folders.recipes.length) throw new Error('recipes/ has no pages');
 
 const header = (what) => `<!-- Written by scripts/rte-docs-pages.mjs from ${what} at ${tag}. Do not edit: change it in the RTE repository and run the script again. -->`;
 
@@ -25,13 +29,15 @@ const header = (what) => `<!-- Written by scripts/rte-docs-pages.mjs from ${what
 function link(target, where) {
   if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(target)) return target;
   const [path, hash = ''] = target.split('#');
-  const name = path.replace(/^(\.\.\/|\.\/)+/, '').replace(/^(api|recipes)\//, '').replace(/\.md$/, '');
+  const [, inFolder, name] = path.replace(/^(\.\.\/|\.\/)+/, '').replace(/\.md$/, '').match(/^(?:(api|recipes|guides)\/)?(.*)$/);
+  // A link that names no folder stays in the folder of its own page; two folders may hold a page of one name.
+  const folder = inFolder ?? where;
   const anchor = hash ? `#${hash}` : '';
-  if (name === 'index' && where === 'api') return `/docs/rte/api/${anchor}`;
-  if (apiNames.includes(name) && name !== 'index') return `/docs/rte/api/${name}/${anchor}`;
+  if (name === 'index' && folder === 'api') return `/docs/rte/api/${anchor}`;
+  if (folder === 'api' && apiNames.includes(name) && name !== 'index') return `/docs/rte/api/${name}/${anchor}`;
   if (name === 'STABILITY') return `/docs/rte/stability/${anchor}`;
-  if (name === 'README' && where === 'recipes') return `/docs/rte/recipes/${anchor}`;
-  if (recipeNames.includes(name)) return `/docs/rte/recipes/${name}/${anchor}`;
+  if (folders[folder]?.length && name === 'README') return `/docs/rte/${folder}/${anchor}`;
+  if (folders[folder]?.includes(name)) return `/docs/rte/${folder}/${name}/${anchor}`;
   if (/^[A-Z][A-Z0-9-]*$/.test(name)) return `${github}${name}.md${anchor}`;
   throw new Error(`${where}: a link goes to ${target}, which is not a page of these docs and not an RTE doc`);
 }
@@ -104,17 +110,20 @@ for (const name of apiNames) {
   count += 1;
 }
 
-// Recipes: a heading becomes the title.
-const recipes = join(docs, 'recipes');
-clean(recipes);
-for (const name of ['README', ...recipeNames]) {
-  const text = readFileSync(join(from, 'recipes', `${name}.md`), 'utf8');
-  const h1 = text.match(/^# (.+)\n/);
-  if (!h1) throw new Error(`recipes/${name}.md has no heading`);
-  const body = text.slice(h1[0].length);
-  const title = name === 'README' ? 'Recipes' : h1[1].replace(/^Recipe:\s*/i, '').replace(/^./, (c) => c.toUpperCase());
-  writeFileSync(join(recipes, name === 'README' ? 'index.md' : `${name}.md`), page(title, describe(body), rewrite(body, 'recipes'), `recipes/${name}.md`));
-  count += 1;
+// Recipes and guides: a heading becomes the title, and README.md is the index.
+for (const [folder, names] of Object.entries(folders)) {
+  if (!names.length) continue;
+  const out = join(docs, folder);
+  clean(out);
+  for (const name of ['README', ...names]) {
+    const text = readFileSync(join(from, folder, `${name}.md`), 'utf8');
+    const h1 = text.match(/^# (.+)\n/);
+    if (!h1) throw new Error(`${folder}/${name}.md has no heading`);
+    const body = text.slice(h1[0].length);
+    const title = h1[1].replace(/^Recipe:\s*/i, '').replace(/^./, (c) => c.toUpperCase());
+    writeFileSync(join(out, name === 'README' ? 'index.md' : `${name}.md`), page(name === 'README' ? indexTitles[folder] : title, describe(body), rewrite(body, folder), `${folder}/${name}.md`));
+    count += 1;
+  }
 }
 
 // Stability.

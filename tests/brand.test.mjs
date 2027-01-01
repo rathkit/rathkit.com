@@ -10,7 +10,8 @@ const css = Object.fromEntries(files.map((f) => [f, readFileSync(f, 'utf8')]));
 
 test('no gradients, no drop shadows, no round corners', () => {
   for (const [f, text] of Object.entries(css)) {
-    assert.ok(!/gradient\(/.test(text), `${f}: gradient`);
+    // A mask only fades what is there and paints no color, so it may use one.
+    assert.ok(!/gradient\(/.test(text.replace(/mask-image: linear-gradient\(/g, '')), `${f}: gradient`);
     for (const [, v] of text.matchAll(/box-shadow: ([^;]+);/g)) assert.match(v, /^(none|inset 0 0 0 1px )/, `${f}: ${v}`);
     for (const [, v] of text.matchAll(/border-radius: ([^;]+);/g)) assert.match(v, /^(var\(--rk-radius\)|[0-4]px)$/, `${f}: ${v}`);
   }

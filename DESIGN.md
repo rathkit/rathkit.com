@@ -50,5 +50,5 @@ All of it sits behind `prefers-reduced-motion: no-preference`, and the page is c
 
 ## Not allowed
 
-Gradients, drop shadows, round pills, purple, indigo or amber accents, and Starlight's default hero.
+Gradients (except a mask that fades content running under a control, such as the tabs of a live example), drop shadows, round pills, purple, indigo or amber accents, and Starlight's default hero.
 `tests/brand.test.mjs` checks the first three and stray hex values.

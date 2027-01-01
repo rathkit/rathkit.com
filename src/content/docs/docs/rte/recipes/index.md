@@ -3,7 +3,7 @@ title: "Recipes"
 description: "Short pages that do one thing the way it is meant to be done, each with code that is run by a test."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from recipes/README.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from recipes/README.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
 Short pages that do one thing the way it is meant to be done, each with code that is run by a test. The code on a page is what the
 test ran, so it does not go stale: a change that breaks a recipe fails the build until the recipe or the change is fixed.

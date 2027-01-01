@@ -1,0 +1,12 @@
+---
+// Starlight's page body, with each `<!-- live: rte/quick-start -->` in the Markdown replaced by that example.
+// A marker keeps the pages plain Markdown, so the pages written from a product's repository can have examples too.
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import LiveExample from './LiveExample.astro';
+
+const html = await Astro.slots.render('default');
+// Text, example name, text, example name, text.
+const parts = html.split(/<!--\s*live:\s*([\w/-]+)\s*-->/);
+---
+
+<Default>{parts.map((part, i) => (i % 2 ? <LiveExample name={part} /> : <Fragment set:html={part} />))}</Default>

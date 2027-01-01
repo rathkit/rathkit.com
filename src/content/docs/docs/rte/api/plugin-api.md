@@ -3,9 +3,9 @@ title: "Plugin API"
 description: "Every member of the plugin API: what a plugin is, what it is given, and what it hands back."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/plugin-api.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/plugin-api.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
-A plugin is an object with an `id`, the `api` versions it supports and a `setup(host)` function. Each member is `stable` or `experimental`; the rule is in [Plugins](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/PLUGINS.md) and `RELEASING.md`.
+A plugin is an object with an `id`, the `api` versions it supports and a `setup(host)` function. Each member is `stable` or `experimental`; the rule is in [Plugins](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/PLUGINS.md) and `RELEASING.md`.
 
 ## Plugin
 

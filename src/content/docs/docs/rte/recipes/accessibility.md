@@ -3,10 +3,10 @@ title: "Accessibility notes"
 description: "What the editor does for keyboard and screen reader users is audited in ACCESSIBILITY.md and its limits are in KNOWN-ISSUES.md."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from recipes/accessibility.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from recipes/accessibility.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
-What the editor does for keyboard and screen reader users is audited in [ACCESSIBILITY.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/ACCESSIBILITY.md) and its limits are in
-[KNOWN-ISSUES.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/KNOWN-ISSUES.md). This page is the other half: what the page around the editor has to do, because no editor can do it
+What the editor does for keyboard and screen reader users is audited in [ACCESSIBILITY.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/ACCESSIBILITY.md) and its limits are in
+[KNOWN-ISSUES.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/KNOWN-ISSUES.md). This page is the other half: what the page around the editor has to do, because no editor can do it
 for you. Each point below is checked in the recipe's test.
 
 ```html
@@ -35,7 +35,7 @@ const editor = createEditor({
   framework wrappers take a `label` that does the same. Without one the element logs a warning. A `<label for>` does not work on a `<div>`, which is why the label above is tied by `aria-labelledby`.
 - **A hint is a description.** `aria-describedby` is read after the name and the role, which is the right place for how to leave the editor
   and for the rules (a length, a format). Keep it short: it is read every time the editor takes the focus.
-- **Tab can mean more than leaving.** In a list Tab indents, in a table it moves between cells, and Escape followed by Tab leaves in every case ([ACCESSIBILITY.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/ACCESSIBILITY.md)). Say so in the hint, as above, so
+- **Tab can mean more than leaving.** In a list Tab indents, in a table it moves between cells, and Escape followed by Tab leaves in every case ([ACCESSIBILITY.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/ACCESSIBILITY.md)). Say so in the hint, as above, so
   nobody is stuck who does not know.
 - **A status region for what is not in the text.** `role="status"` is a polite live region: set its text and a screen reader says it
   without moving the focus. Use it for a limit reached, a save that failed ([saving and loading](/docs/rte/recipes/saving-and-loading/)) and an upload

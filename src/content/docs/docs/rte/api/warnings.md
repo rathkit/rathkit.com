@@ -3,9 +3,9 @@ title: "Warning codes"
 description: "The codes a warning carries to onWarning, and what the editor does after each."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/warnings.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/warnings.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
-A problem the editor carried on from is reported to `onWarning`, never thrown. The `code` is stable and can be switched on (see [Errors](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/ERRORS.md)).
+A problem the editor carried on from is reported to `onWarning`, never thrown. The `code` is stable and can be switched on (see [Errors](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/ERRORS.md)).
 
 | Code | Status | When | What happens |
 | --- | --- | --- | --- |
@@ -22,6 +22,6 @@ A problem the editor carried on from is reported to `onWarning`, never thrown. T
 | `missing-label` | stable | `<rte-editor>` has no `label`, `aria-label` or `aria-labelledby`; or a dialog given to `createDialog` in `@rathkit/rte-headless` has no `aria-label` or `aria-labelledby` | Nothing; it has no accessible name until one is given |
 | `late-options` | stable | `options` was set on `<rte-editor>` after it was connected | Nothing; they have no effect |
 | `listener-failed` | stable | Your `change`, `focus`, `blur` or `selection` listener, a `subscribe` listener or a `select` callback threw | The listener was skipped; the others still ran |
-| `unsupported-browser` | stable | The browser lacks a platform feature the editor needs (it is below the support window in [SUPPORT.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/SUPPORT.md)); the message names what is missing | Nothing; the editor starts, but how it behaves is not promised. `missingFeatures()` from `@rathkit/rte-core/dom` asks the same question before an editor is made |
-| `large-document` | experimental | The document has more than 50,000 top-level blocks, the size the editor is held to (loading and scrolling stay within budget at 50,000 paragraphs, see [MEASUREMENTS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/MEASUREMENTS.md)). Made once each time a document grows past it, not on every edit | Nothing; the editor carries on, and loading and editing slow down in step with the size |
-| `deprecated` | stable | An option or feature that is deprecated was used (today: `uploadImage`). Made once when the editor is set up, never again for the same use. See "Support, deprecation and version policy" in [RELEASING.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/RELEASING.md) | Nothing; it keeps working until the release the message names |
+| `unsupported-browser` | stable | The browser lacks a platform feature the editor needs (it is below the support window in [SUPPORT.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/SUPPORT.md)); the message names what is missing | Nothing; the editor starts, but how it behaves is not promised. `missingFeatures()` from `@rathkit/rte-core/dom` asks the same question before an editor is made |
+| `large-document` | experimental | The document has more than 50,000 top-level blocks, the size the editor is held to (loading and scrolling stay within budget at 50,000 paragraphs, see [MEASUREMENTS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/MEASUREMENTS.md)). Made once each time a document grows past it, not on every edit | Nothing; the editor carries on, and loading and editing slow down in step with the size |
+| `deprecated` | stable | An option or feature that is deprecated was used (today: `uploadImage`). Made once when the editor is set up, never again for the same use. See "Support, deprecation and version policy" in [RELEASING.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/RELEASING.md) | Nothing; it keeps working until the release the message names |

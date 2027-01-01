@@ -3,7 +3,7 @@ title: "@rathkit/rte-themes"
 description: "Preset themes for the Rathkit RTE interface: design token values, as plain CSS."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/rte-themes.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/rte-themes.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
 `@rathkit/rte-themes` {{rte}}
 

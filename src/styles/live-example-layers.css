@@ -1,0 +1,2 @@
+/* The editor's styles come after the docs theme's, whichever file loads first: the theme's reset takes every margin away. */
+@layer starlight, rathkit;

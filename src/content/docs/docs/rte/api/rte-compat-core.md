@@ -3,7 +3,7 @@ title: "@rathkit/rte-compat-core"
 description: "The shared part of the compatibility packages: a table of what each setting of another editor comes to here, and the code that builds an editor from it."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/rte-compat-core.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/rte-compat-core.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
 `@rathkit/rte-compat-core` {{rte}}
 

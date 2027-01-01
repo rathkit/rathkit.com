@@ -3,11 +3,11 @@ title: "A plugin of your own"
 description: "A plugin is an object with an id, the plugin API versions it works with, and a setup function that gets the host."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from recipes/custom-plugin.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from recipes/custom-plugin.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
 A plugin is an object with an `id`, the plugin API versions it works with, and a `setup` function that gets the host. It adds commands,
 keys, toolbar items and repairs through the host, and returns nothing the editor has to keep. The whole of the interface is in
-[PLUGINS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/PLUGINS.md) and the [API reference](/docs/rte/api/plugin-api/); this page builds one, a command that puts today's date at the caret.
+[PLUGINS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/PLUGINS.md) and the [API reference](/docs/rte/api/plugin-api/); this page builds one, a command that puts today's date at the caret.
 
 ## The plugin
 
@@ -36,7 +36,7 @@ engine.commands.run("acme.today.insert", { date: new Date("2026-12-20T12:00:00Z"
 ```
 
 - **Names start with the plugin's id.** `acme.today.insert` cannot collide with a command of the editor or of another plugin. A name that
-  is already taken is reported (`plugin-failed`, [ERRORS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/ERRORS.md)) and that plugin is left out; the editor keeps working without it.
+  is already taken is reported (`plugin-failed`, [ERRORS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/ERRORS.md)) and that plugin is left out; the editor keeps working without it.
 - **Changes go through `ctx.apply`.** It runs the edit on the current document and selection, makes one undo step, and tells everyone who
   subscribed. A command that does not change the document (it only reads) says `mutates: false`.
 - **The toolbar item names the command; it holds no markup.** The styled interface draws it with the command's label and shows it

@@ -3,7 +3,7 @@ title: "@rathkit/rte-ui"
 description: "The styled editor interface: a toolbar and dialogs on the headless layer, themeable with tokens, presets, icons and messages."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/rte-ui.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/rte-ui.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
 `@rathkit/rte-ui` {{rte}}
 

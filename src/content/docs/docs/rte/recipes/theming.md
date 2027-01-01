@@ -3,11 +3,13 @@ title: "Theming"
 description: "The styled interface is drawn with about thirty-five CSS custom properties (--rte-*), named for what they are for (--rte-accent, --rte-border, --rte-radius-m), not for a value."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from recipes/theming.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from recipes/theming.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
 The styled interface is drawn with about thirty-five CSS custom properties (`--rte-*`), named for what they are for (`--rte-accent`,
 `--rte-border`, `--rte-radius-m`), not for a value. A theme is a small file that sets them; your brand is another small set on top. The
-full list, the presets and the style provider are in [UI.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/UI.md).
+full list, the presets and the style provider are in [UI.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/UI.md).
+
+<!-- live: rte/theming -->
 
 ## Pick a preset, change what is yours
 
@@ -65,4 +67,4 @@ Run it for every pair a token is used in: `--rte-accent` against `--rte-surface`
 
 `icons` replaces any icon with an `<svg>` you trust (it is parsed in a `<template>`; script and event handlers are refused, and the item
 shows its words instead), and `messages` renames any item or message, including for another language
-([LOCALIZATION.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/LOCALIZATION.md)). Neither needs a build step.
+([LOCALIZATION.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/LOCALIZATION.md)). Neither needs a build step.

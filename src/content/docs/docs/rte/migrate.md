@@ -110,7 +110,7 @@ A name for the same idea in each place. [EVENTS.md](https://github.com/rathkit/r
 | Bold, italic, underline, strike, code, sub and superscript, highlight | the commands `format.*` ([COMMANDS.md](https://github.com/rathkit/rte/blob/v{{rte}}/docs/COMMANDS.md)) |
 | Headings, quote, code block, rule, alignment, indent, direction | `block.*` commands |
 | Text and background color | `format.color`, `format.background` |
-| Font family and size | the fonts plugin, with a list you choose ([FONTS.md](https://github.com/rathkit/rte/blob/v{{rte}}/docs/FONTS.md)) |
+| Font family and size | the fonts plugin, with a list you choose ([fonts](/docs/rte/guides/fonts/)) |
 | Lists, checklists | the lists plugin ([LISTS.md](https://github.com/rathkit/rte/blob/v{{rte}}/docs/LISTS.md)) |
 | Tables | the tables plugin ([TABLES.md](https://github.com/rathkit/rte/blob/v{{rte}}/docs/TABLES.md)) |
 | Links | built in, with the address check and scheme policy ([LINKS.md](https://github.com/rathkit/rte/blob/v{{rte}}/docs/LINKS.md)) |

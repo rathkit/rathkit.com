@@ -3,7 +3,7 @@ title: "@rathkit/rte-icons"
 description: "The icons the editor interface uses, one SVG string each."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/rte-icons.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/rte-icons.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
 `@rathkit/rte-icons` {{rte}}
 

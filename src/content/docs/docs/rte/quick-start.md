@@ -73,6 +73,11 @@ See the [script-tag build](https://github.com/rathkit/rte/blob/v{{rte}}/docs/SCR
 
 ## Try it, or start from a project
 
+This is the styled editor, set up from JavaScript with `@rathkit/rte-core` and `@rathkit/rte-ui`. Change an option to see what it does
+to the editor and to the code. `savedHtml` stands for the HTML you have stored.
+
+<!-- live: rte/quick-start -->
+
 The [playground](/kit/rte/playground/) runs the editor with live options and a toggle for each toolbar item, and keeps your settings in the
 link. The [starters](/docs/rte/starters/) are small projects for eleven stacks, to copy. If you have a field today that you want to
 replace, see [Move a form to RTE](/docs/rte/migrate/).

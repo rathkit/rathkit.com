@@ -3,7 +3,7 @@ title: "@rathkit/rte-element"
 description: "The editor as a custom element, <rte-editor>, for any page or framework: form-associated, with properties, attributes and events."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/rte-element.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/rte-element.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
 `@rathkit/rte-element` {{rte}}
 

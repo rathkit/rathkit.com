@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { codeThemes } from './src/styles/code-themes.mjs';
 
 // The API reference pages are written by scripts/rte-docs-pages.mjs; the sidebar lists what is there.
@@ -41,7 +41,7 @@ export default defineConfig({
         { icon: 'heart', label: 'Sponsor', href: 'https://github.com/sponsors/rathpc' },
       ],
       routeMiddleware: './src/routeData.ts',
-      components: { Footer: './src/components/DocsFooter.astro', SocialIcons: './src/components/DocsNav.astro' },
+      components: { MarkdownContent: './src/components/DocsContent.astro', Footer: './src/components/DocsFooter.astro', SocialIcons: './src/components/DocsNav.astro' },
       sidebar: [
         { label: 'Rathkit', items: ['docs', 'docs/principles', 'docs/free-and-paid', 'docs/security', 'docs/verify'] },
         {
@@ -74,6 +74,8 @@ export default defineConfig({
                 { label: 'Compatibility packages', collapsed: true, items: apiPages.filter((n) => n.startsWith('rte-compat-')).map((name) => `docs/rte/api/${name}`) },
               ],
             },
+            // From the first RTE release that has guides; the script that writes the pages makes the folder.
+            ...(existsSync(new URL('./src/content/docs/docs/rte/guides/', import.meta.url)) ? [{ label: 'Guides', collapsed: true, items: [{ autogenerate: { directory: 'docs/rte/guides' } }] }] : []),
             { label: 'Recipes', collapsed: true, items: [{ autogenerate: { directory: 'docs/rte/recipes' } }] },
             'docs/rte/stability',
             'docs/rte/support',

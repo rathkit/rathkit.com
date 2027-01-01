@@ -31,6 +31,15 @@ test('the sidebar lists the API reference, the recipes and the stability page', 
   }
 });
 
+// A release from before the guides has no folder for them. Once it is there, the index and the sidebar must show it.
+test('the guides, when the release has them, are in the sidebar and in their index', { skip: !existsSync('src/content/docs/docs/rte/guides') }, () => {
+  assert.ok(page('docs/rte').includes('href="/docs/rte/guides/"'), 'the sidebar does not list the guides');
+  assert.ok(page('docs/rte/migrate').includes('href="/docs/rte/guides/fonts/"'), 'migrate.md is written by hand: its fonts link must go to the guide, the old file is gone');
+  const index = page('docs/rte/guides');
+  const main = index.slice(index.indexOf('<main'));
+  for (const file of readdirSync('src/content/docs/docs/rte/guides').filter((f) => f !== 'index.md')) assert.ok(main.includes(`href="/docs/rte/guides/${file.replace(/\.md$/, '')}/"`), `the guides index does not link ${file}`);
+});
+
 test('the recipes index links every recipe and the stability page names the release', () => {
   const index = page('docs/rte/recipes');
   const recipes = readdirSync('src/content/docs/docs/rte/recipes').filter((f) => f !== 'index.md').map((f) => f.replace(/\.md$/, ''));

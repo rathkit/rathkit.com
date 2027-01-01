@@ -17,15 +17,14 @@ const absolute = (md) => md.replace(/\]\((?!https?:)([^)]+)\)/g, `](${blob}$1)`)
 
 let status = root.match(/^\*\*Status: beta\.\*\*.*$/m)[0];
 status = one(status, `\`${version}\` of the 28 packages is on npm`, '`{{version}}` is on npm');
-const whatText = section(root, 'What this is');
-const planned = / The framework wrappers and plugins are[^\n]*?planned\./.exec(whatText);
-const what = planned ? one(whatText, planned[0], ' The framework wrappers and plugins are separate packages under the `@rathkit` npm scope.') : whatText;
+const zero = root.match(/^"Zero dependencies" is checked.*$/m)[0];
 const intro = absolute([
-  root.match(/^A rich text editor built from scratch.*$/m)[0], status,
-  'Install with `@next`: the `latest` tag is npm\'s placeholder (`0.0.0-stage`), not a release.', '```sh\nnpm install @rathkit/rte-core@next\n```',
-  what, section(root, 'What it does today'),
+  root.match(/^A rich text editor for the web, built from scratch.*$/m)[0], status,
+  'Install with `@next`: the `latest` tag is not the current release.', root.match(/```sh\nnpm install @rathkit[^`]*```/)[0],
+  zero,
+  'What it does: https://rathkit.com/docs/rte/features/. Short guides: https://rathkit.com/docs/rte/guides/. Recipes: https://rathkit.com/docs/rte/recipes/. API reference: https://rathkit.com/docs/rte/api/.',
 ].join('\n\n'));
-const packages = absolute(section(root, 'Using with a coding agent').split('\n').filter((l) => l.startsWith('|')).join('\n'));
+const packages = absolute(section(root, 'Packages').split('\n').filter((l) => l.startsWith('|')).join('\n'));
 const names = ['core', 'element', 'ui', 'headless', 'react', 'vue', 'svelte', 'angular', 'jquery', 'themes', 'icons', 'server'];
 const sections = Object.fromEntries(names.map((n) => [`rte-${n}`, section(read(`${n}.md`), 'Using with a coding agent')]));
 writeFileSync('src/data/rte-llms.json', JSON.stringify({ checked: version, source, intro, packages, sections }, null, 2) + '\n');

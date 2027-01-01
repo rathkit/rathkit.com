@@ -23,8 +23,6 @@ It is for the time in between: it is not a promise to behave like Plate, and whe
 npm install @rathkit/rte-compat-plate@next @rathkit/rte-compat-core@next @rathkit/rte-core@next @rathkit/rte-element@next @rathkit/rte-headless@next
 ```
 
-This package has no dependencies of its own. It works with `@rathkit/rte-compat-core`, `@rathkit/rte-core` and `@rathkit/rte-element` (peer dependencies, all optional so that npm installs nothing you did not ask for), so install the ones you use alongside it.
-
 ## Example
 
 ```js

@@ -3,7 +3,7 @@ title: "@rathkit/rte-angular"
 description: "The editor for Angular: a directive, signals and an Angular forms value accessor over the headless layer, with no editor or accessibility logic of its own."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/rte-angular.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/rte-angular.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
 `@rathkit/rte-angular` {{rte}}
 

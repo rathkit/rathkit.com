@@ -3,7 +3,7 @@ title: "Support, deprecation and versions"
 description: "What the editor promises about versions, which releases get fixes, how a name is deprecated before it is removed, and how security fixes are made."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from RELEASING.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from RELEASING.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
 What is promised about versions once the editor is 1.0, and how the beta behaves until then. The words "stable" and "experimental" are the ones in the stability lists above; the sentence "a release" means a version tag.
 
@@ -36,4 +36,4 @@ A deprecated name that is removed is a break and is listed in `tools/api-breaks.
 
 **What does not change under these rules.** The supported browsers and Node versions are the ones in `docs/SUPPORT.md`, and what is checked there is checked on every change. A browser that leaves the support window stops being tested in a minor release, with a note one release before. The packages have no runtime dependencies, so a fix in one is not waiting on another project.
 
-This is a section of [RELEASING.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/RELEASING.md), the release guide in the repository.
+This is a section of [RELEASING.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/RELEASING.md), the release guide in the repository.

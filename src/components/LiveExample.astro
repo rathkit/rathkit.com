@@ -1,0 +1,202 @@
+---
+// An editor beside its code: the reader changes an option, and both change. The examples are files from the product's
+// repository (src/examples/), in the shape its examples/README.md describes. Used through a marker: see DocsContent.astro.
+import { Code } from '@astrojs/starlight/components';
+import { combinations, keyOf, type Example } from '../lib/live-example';
+
+const examples = import.meta.glob<Example>('../examples/**/*.js', { eager: true });
+const { name } = Astro.props;
+const example = examples[`../examples/${name}.js`];
+if (!example) throw new Error(`no live example "${name}" in src/examples/`);
+const id = `live-${example.id}`;
+// What an example shows under its editor: room for it is held before it loads.
+const extras: Record<string, string> = { forms: 'message button output', upload: 'message button uploads' };
+// Every version of the code is drawn when the site is built, so no highlighter is sent to the reader.
+const versions = combinations(example.options).map((values) => ({ key: keyOf(example.options, values), code: example.snippet(values).trimEnd() }));
+const files = [
+  { file: 'main.js', lang: 'js', versions },
+  // The markup and the further files are the same for every choice.
+  { file: 'index.html', lang: 'html', versions: [{ key: undefined, code: example.markup }] },
+  ...(example.files ?? []).map(({ name: file, lang, code }) => ({ file, lang, versions: [{ key: undefined, code: code.trimEnd() }] })),
+];
+if (new Set(files.map(({ file }) => file)).size < files.length) throw new Error(`live example "${name}" has two files of one name`);
+---
+
+<section class="live not-content" data-live={name} aria-label={`Live example: ${example.title}`} data-pagefind-ignore>
+  <form class="options" hidden autocomplete="off">
+    {example.options.map((option) => (
+      <fieldset>
+        <legend>{option.label}</legend>
+        <div class="choices">
+          {option.values.map((value, i) => (
+            <label><input type="radio" name={`${id}-${option.name}`} value={i} checked={i === 0} data-option={option.name} data-demo={option.demo} /><span>{value.label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+  </form>
+  <div class="frame" data-extra={extras[example.id]}><div class="still" set:html={example.html} /></div>
+  {example.note && <p class="note">{example.note}</p>}
+  <div class="code">
+    {/* The arrow keys reach every tab, so the two buttons are for a mouse or a finger only. */}
+    <div class="bar">
+      <button type="button" class="more" tabindex="-1" aria-hidden="true" hidden><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5" /></svg></button>
+      <div class="tabs" role="tablist" aria-label="Files">
+        {files.map(({ file }, i) => (
+          <button type="button" role="tab" id={`${id}-tab-${i}`} aria-controls={`${id}-file-${i}`} aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1}>{file}</button>
+        ))}
+      </div>
+      <button type="button" class="more" tabindex="-1" aria-hidden="true" hidden><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5" /></svg></button>
+    </div>
+    <div class="files">
+      {files.map(({ file, lang, versions }, i) => (
+        <div class="file" role="tabpanel" id={`${id}-file-${i}`} aria-labelledby={`${id}-tab-${i}`} data-file={file} hidden={i > 0}>
+          {versions.map(({ key, code }, n) => <div data-version={key} hidden={n > 0}><Code code={code} lang={lang} frame="none" /></div>)}
+        </div>
+      ))}
+    </div>
+  </div>
+  {/* Without a script nothing can switch the tabs, so every file is shown under its name. */}
+  <noscript><style is:inline>
+    .live .bar { display: none !important; }
+    .live .files, .live .file { display: block !important; visibility: visible !important; }
+    .live [data-version][hidden] { display: none !important; }
+    .live .file::before { content: attr(data-file); display: block; padding: 8px 14px; font-weight: 600; }
+  </style></noscript>
+  <p class="said" role="status"></p>
+</section>
+
+<script>
+  for (const list of document.querySelectorAll<HTMLElement>('[data-live] [role="tablist"]')) {
+    const tabs = [...list.querySelectorAll<HTMLElement>('[role="tab"]')];
+    // With more tabs than fit, the row scrolls, and an arrow lies over each end that has more.
+    const [back, on] = [...list.parentElement!.querySelectorAll<HTMLButtonElement>('.more')] as [HTMLButtonElement, HTMLButtonElement];
+    const edges = () => {
+      back.hidden = list.scrollLeft <= 1;
+      on.hidden = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+      list.toggleAttribute('data-under-back', !back.hidden);
+      list.toggleAttribute('data-under-on', !on.hidden);
+    };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    for (const [button, way] of [[back, -1], [on, 1]] as const) {
+      button.addEventListener('click', () => list.scrollBy({ left: way * list.clientWidth * 0.7, behavior: calm.matches ? 'instant' : 'smooth' }));
+    }
+    list.addEventListener('scroll', edges, { passive: true });
+    new ResizeObserver(edges).observe(list.parentElement!);
+    const show = (tab: HTMLElement) => {
+      for (const one of tabs) {
+        const open = one === tab;
+        one.setAttribute('aria-selected', String(open));
+        one.tabIndex = open ? 0 : -1;
+        document.getElementById(one.getAttribute('aria-controls')!)!.hidden = !open;
+      }
+      // The open tab goes to the middle of the row, so its neighbors can be reached. Only the row scrolls, never the page.
+      list.scrollLeft += tab.getBoundingClientRect().left - list.getBoundingClientRect().left - (list.clientWidth - tab.offsetWidth) / 2;
+    };
+    list.addEventListener('click', (event) => {
+      const tab = (event.target as HTMLElement).closest<HTMLElement>('[role="tab"]');
+      if (tab) show(tab);
+    });
+    list.addEventListener('keydown', (event) => {
+      const at = tabs.indexOf(document.activeElement as HTMLElement);
+      const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: -1 }[event.key];
+      if (to === undefined || at < 0) return;
+      event.preventDefault();
+      const tab = tabs.at(to % tabs.length)!;
+      show(tab);
+      tab.focus({ preventScroll: true });
+    });
+    // An option changes the first file, so that is the one to show, unless it is about the demo only.
+    list.closest('[data-live]')!.querySelector('.options')!.addEventListener('change', (event) => {
+      if (!(event.target as HTMLElement).hasAttribute('data-demo')) show(tabs[0]!);
+    });
+  }
+  for (const stage of document.querySelectorAll<HTMLElement>('[data-live]')) {
+    // The editor is fetched only when the example is about to be seen.
+    const near = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      near.disconnect();
+      void import('../lib/live-example-run').then(({ run }) => run(stage));
+    }, { rootMargin: '300px' });
+    near.observe(stage);
+  }
+</script>
+
+<style>
+  .live { margin-block: 1.5rem; border: 1px solid var(--rk-line); border-radius: var(--rk-radius); background: var(--rk-panel); padding: 12px; display: grid; gap: 10px; min-width: 0; }
+  .options { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 0; }
+  /* Hidden options keep their room, so showing them moves nothing. */
+  .options[hidden] { display: flex !important; visibility: hidden; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { padding: 0 0 4px; font-size: 0.82rem; color: var(--rk-muted); }
+  .choices { display: flex; }
+  label { position: relative; cursor: pointer; }
+  label + label { margin-left: -1px; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label span { display: block; padding: 6px 12px; font: 500 0.85rem/1.4 var(--rk-font-display); color: var(--rk-fg); background: var(--rk-surface); border: 1px solid var(--rk-tick); }
+  input:checked + span { background: var(--rk-volt); color: var(--rk-volt-ink); border-color: var(--rk-cta-border); position: relative; }
+  input:focus-visible + span { outline: 2px solid var(--rk-cyan); outline-offset: 2px; position: relative; z-index: 1; }
+  /* The height the editor takes, held before it loads and while it is rebuilt, so the code below does not move. */
+  /* Clipped sideways: the toolbar is wider than a phone for a moment while it loads, and that made Chromium scroll the page. */
+  .frame { overflow-x: clip; min-width: 0; min-height: 248px; display: flex; flex-direction: column; }
+  .frame[data-extra] { min-height: 318px; }
+  .frame[data-extra~='output'] { min-height: 404px; }
+  .frame[data-extra~='uploads'] { min-height: 365px; }
+  .frame > :global(*) { min-width: 0; }
+  .frame > :global(:is(.still, .rte-root, form)) { flex: 1; }
+  /* The list of uploads comes and goes: this editor keeps its height, and the list takes its room from the text. */
+  .frame[data-extra~='uploads'] > :global(.rte-root:not([data-rte-fullscreen])) { flex: none; box-sizing: border-box; height: 300px; }
+  .frame[data-extra~='uploads'] :global([data-rte-part='content']) { min-height: 0; overflow: auto; }
+  .frame[data-extra~='uploads'] :global([aria-label='Notes']) { box-sizing: border-box; height: 100%; }
+  /* The docs theme's reset takes away the margin with which a browser centers a dialog. */
+  .frame :global(dialog) { margin: auto; }
+  .frame :global(form) { display: flex; flex-direction: column; margin: 0; min-width: 0; }
+  /* The message keeps its line while it is hidden, so showing it moves nothing. */
+  .frame :global(:is(form, div) > p[role='alert']) { margin: 0; padding-top: 6px; font-size: 0.85rem; font-weight: 600; line-height: 1.5; color: var(--rk-fg); }
+  .frame :global(p[role='alert'][hidden]) { display: block !important; visibility: hidden; }
+  .frame :global(:is(form > button, .rte-root ~ button)) { align-self: flex-start; margin: 4px 0 0; padding: 6px 12px; cursor: pointer; font: 500 0.85rem/1.4 var(--rk-font-display); color: var(--rk-fg); background: var(--rk-surface); border: 1px solid var(--rk-tick); }
+  .frame :global(:is(form > button, .rte-root ~ button):focus-visible) { outline: 2px solid var(--rk-cyan); outline-offset: 2px; }
+  /* One height whatever it holds: a long line wraps, and more than fits scrolls. */
+  .frame :global(pre[data-demo]) { box-sizing: border-box; height: 76px; margin: 10px 0 0; padding: 8px 10px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.8rem/1.5 var(--rk-font-mono); color: var(--rk-fg); background: var(--rk-surface); border: 1px solid var(--rk-line); }
+  .still { flex: 1; background: var(--rk-surface); color: var(--rk-fg); border: 1px solid var(--rk-line); padding: 14px; }
+  .still :global(:is(h2, p, ul)) { margin: 0 0 8px; }
+  .still :global(h2) { font-size: 1.25rem; }
+  .frame :global([aria-label='Notes']) { height: 140px; overflow: auto; }
+  .frame :global([data-rte-part='content']) { flex: 1; }
+  .frame :global([aria-label='Notes'] > * + *) { margin-top: 8px; }
+  /* Full screen: the docs layout keeps its main column in a layer under the header and sidebar, so the editor has to leave it. */
+  :global(.main-pane:has([data-rte-fullscreen])) { isolation: auto; }
+  .frame :global([data-rte-fullscreen] [aria-label='Notes']) { box-sizing: border-box; height: 100%; }
+  .note { margin: 0; font-size: 0.85rem; color: var(--rk-muted); }
+  .code { min-width: 0; border: 1px solid var(--rk-line); background: var(--rk-surface); }
+  .bar { position: relative; display: flex; background: var(--rk-sunk); border-bottom: 1px solid var(--rk-line); }
+  .tabs { display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  /* Tabs fade out before they reach an arrow. The arrow has no box of its own: the fade is what sets it apart. */
+  @property --under-back { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @property --under-on { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  .tabs {
+    mask-image: linear-gradient(to right, transparent var(--under-back), #000 calc(2 * var(--under-back)),
+      #000 calc(100% - 2 * var(--under-on)), transparent calc(100% - var(--under-on)));
+  }
+  .tabs[data-under-back] { --under-back: 32px; }
+  .tabs[data-under-on] { --under-on: 32px; }
+  @media (prefers-reduced-motion: no-preference) { .tabs { transition: --under-back 0.15s, --under-on 0.15s; } }
+  .more { position: absolute; z-index: 1; inset-block: 0; width: 36px; display: grid; place-items: center; margin: 0; padding: 0; border: 0; background: none; color: var(--rk-muted); cursor: pointer; }
+  .more[hidden] { display: none; }
+  .more:first-child { left: 0; }
+  .more:last-child { right: 0; }
+  @media (hover: hover) { .more:hover { color: var(--rk-fg); } }
+  .tabs button { flex: none; cursor: pointer; margin: 0; padding: 8px 14px; border: 0; border-top: 2px solid transparent; border-right: 1px solid var(--rk-line); background: none; color: var(--rk-muted); font: 500 0.82rem/1.5 var(--rk-font-mono); }
+  .tabs button:hover { color: var(--rk-fg); }
+  .tabs button[aria-selected='true'] { background: var(--rk-surface); color: var(--rk-fg); border-top-color: var(--rk-cyan); }
+  .tabs button:focus-visible { outline: 2px solid var(--rk-cyan); outline-offset: -2px; }
+  /* Every file and version lies in one place, so the area is as tall as the longest and switching moves nothing. */
+  .files, .file, .files [hidden] { grid-template-columns: minmax(0, 1fr); }
+  .files, .file { display: grid; min-width: 0; }
+  .file, .file > div { grid-area: 1 / 1; min-width: 0; }
+  .files [hidden] { display: grid !important; visibility: hidden; }
+  .files :global(.expressive-code pre) { border: 0 !important; background: none !important; }
+  .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+  .live { position: relative; }
+  @media (forced-colors: active) { input:checked + span { outline: 2px solid Highlight; outline-offset: -4px; } }
+</style>

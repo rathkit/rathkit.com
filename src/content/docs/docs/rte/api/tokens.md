@@ -3,9 +3,9 @@ title: "Style tokens"
 description: "The CSS custom properties the interface and the themes read and write."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/tokens.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/tokens.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
-Set these on `rte-ui` or any element above it to change how the interface looks. Each is `stable` or `experimental`: see [Stability](/docs/rte/stability/). How the themes use them is in [The interface](https://github.com/rathkit/rte/blob/v0.8.0-beta.0/docs/UI.md).
+Set these on `rte-ui` or any element above it to change how the interface looks. Each is `stable` or `experimental`: see [Stability](/docs/rte/stability/). How the themes use them is in [The interface](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/UI.md).
 
 | Token | Status |
 | --- | --- |

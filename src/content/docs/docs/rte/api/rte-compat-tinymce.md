@@ -3,7 +3,7 @@ title: "@rathkit/rte-compat-tinymce"
 description: "Moves a page off TinyMCE in steps: builds the editor from a TinyMCE settings object and answers its methods and events, with a table of what each one comes to."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/rte-compat-tinymce.md at v0.8.0-beta.0. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/rte-compat-tinymce.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
 
 `@rathkit/rte-compat-tinymce` {{rte}}
 

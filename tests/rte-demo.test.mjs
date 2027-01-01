@@ -10,7 +10,7 @@ const stage = html.match(/<div[^>]*data-rte-demo[\s\S]*?<\/p>\s*<\/div>/)?.[0] ?
 
 test('the demo runs the RTE version the site names', () => {
   const names = Object.keys(pkg.devDependencies).filter((n) => n.startsWith('@rathkit/rte-'));
-  assert.deepEqual(names.sort(), ['core', 'headless', 'icons', 'themes', 'ui'].map((n) => `@rathkit/rte-${n}`));
+  assert.deepEqual(names.sort(), ['core', 'element', 'headless', 'icons', 'themes', 'ui'].map((n) => `@rathkit/rte-${n}`));
   for (const name of names) {
     assert.equal(pkg.devDependencies[name], releases.rte.version,
       `${name} differs from releases.json: run pnpm add -D --save-exact ${names.map((n) => `${n}@${releases.rte.version}`).join(' ')}`);
