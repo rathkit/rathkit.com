@@ -3,7 +3,7 @@ title: "Suggestions"
 description: "Show a list at the caret when someone types a character such as @: for mentions, tags or short commands."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from guides/suggestions.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from guides/suggestions.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 Show a list at the caret when someone types a character such as `@`: for mentions, tags or short commands. You find the items and say what a choice puts in the text. This plugin is experimental, so its API may change.
 

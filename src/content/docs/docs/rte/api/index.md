@@ -3,7 +3,7 @@ title: "API reference"
 description: "Every export of every package, the options, events, commands, warning codes, style tokens and the plugin API."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/index.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/index.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 Written from the built packages, so the pages at a release's tag are the API of that release. Every name is on a page; a name that is exported but not described is listed as undocumented in `index.json`, and a check fails for it.
 

@@ -3,7 +3,7 @@ title: "Fonts"
 description: "Let people pick a font and a size from a list you choose."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from guides/fonts.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from guides/fonts.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 Let people pick a font and a size from a list you choose. Nothing outside the list is ever kept, so pasted text cannot bring its own fonts along. Without this plugin, the editor keeps no fonts at all.
 

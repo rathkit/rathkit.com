@@ -1,5 +1,5 @@
 {
-  "rte": { "version": "0.8.0-beta.1", "tested": "0.8.0-beta.1", "sri": "sha384-FifFj56b5bBOGo2JffLvQIYiztk3HulOQX+3jBzLKB8nVlS+nDx8Q+Y7PbuLa7Ei" },
+  "rte": { "version": "0.8.0-beta.2", "tested": "0.8.0-beta.2", "sri": "sha384-FqFTBkHGLCBRt9KZgJlZvlHAihxSCXGt3ykypKBQYKwo0rJS2sZxQPIEC8GOyDL7" },
   "pack": { "version": "0.8.0-beta.0", "tested": "0.8.0-beta.0" },
   "nx": { "version": "0.2.1-beta.0", "tested": "0.2.1-beta.0" }
 }

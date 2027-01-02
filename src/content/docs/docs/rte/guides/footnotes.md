@@ -3,7 +3,7 @@ title: "Footnotes"
 description: "A footnote is a numbered reference in the text, with its note in a list at the end."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from guides/footnotes.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from guides/footnotes.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 A footnote is a numbered reference in the text, with its note in a list at the end. The standard editor has them. `footnotes: false` leaves them out.
 

@@ -148,8 +148,6 @@ if (new Set(files.map(({ file }) => file)).size < files.length) throw new Error(
   .frame[data-extra~='uploads'] > :global(.rte-root:not([data-rte-fullscreen])) { flex: none; box-sizing: border-box; height: 300px; }
   .frame[data-extra~='uploads'] :global([data-rte-part='content']) { min-height: 0; overflow: auto; }
   .frame[data-extra~='uploads'] :global([aria-label='Notes']) { box-sizing: border-box; height: 100%; }
-  /* The docs theme's reset takes away the margin with which a browser centers a dialog. */
-  .frame :global(dialog) { margin: auto; }
   .frame :global(form) { display: flex; flex-direction: column; margin: 0; min-width: 0; }
   /* The message keeps its line while it is hidden, so showing it moves nothing. */
   .frame :global(:is(form, div) > p[role='alert']) { margin: 0; padding-top: 6px; font-size: 0.85rem; font-weight: 600; line-height: 1.5; color: var(--rk-fg); }

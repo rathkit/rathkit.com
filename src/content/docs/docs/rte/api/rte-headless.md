@@ -3,7 +3,7 @@ title: "@rathkit/rte-headless"
 description: "How a toolbar, menu, dialog or announcement should behave for keyboard and assistive technology, with no markup or CSS of its own."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/rte-headless.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/rte-headless.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 `@rathkit/rte-headless` {{rte}}
 

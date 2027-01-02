@@ -3,11 +3,11 @@ title: "An upload endpoint"
 description: "The editor sends no file anywhere on its own."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from recipes/upload-endpoint.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from recipes/upload-endpoint.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 The editor sends no file anywhere on its own. You give it one function, `upload`, and it calls that function for every image a person
 chooses, drops or pastes. This page is both ends of it: a server that stores the image, and the function that sends it. The contract
-between them is in [IMAGE-UPLOADS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/IMAGE-UPLOADS.md), and the server's routes and errors are in [SERVER.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/SERVER.md).
+between them is in [IMAGE-UPLOADS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/IMAGE-UPLOADS.md), and the server's routes and errors are in [SERVER.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/SERVER.md).
 
 <!-- live: rte/upload -->
 
@@ -71,7 +71,7 @@ On a page, the same function goes in the options: `createEditor({ element, uploa
 file and a pasted image all call it.
 
 - **A real `File`, always.** A chosen file arrives as it is, a pasted image as a `File` made from it; the function does not care which.
-- **Progress** needs `XMLHttpRequest`; `fetch` has none for an upload. [IMAGE-UPLOADS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/IMAGE-UPLOADS.md) has that version.
+- **Progress** needs `XMLHttpRequest`; `fetch` has none for an upload. [IMAGE-UPLOADS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/IMAGE-UPLOADS.md) has that version.
 - **A failure stays in the list** until it is retried or cancelled, so a person never loses an image to a network error. Reject with an
   `Error` whose message is fit to show: it is the reason the person sees, and the editor also calls `onImageRejected` with `upload-failed`.
 
@@ -79,4 +79,4 @@ file and a pasted image all call it.
 
 The editor checks the type and size before it sends, and that is a courtesy: anyone can send to the route without the editor. The
 server checks the bytes, the size and who is asking, and the HTML that mentions the image address is cleaned when it is stored
-([CONTENT-POLICY.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/CONTENT-POLICY.md)).
+([CONTENT-POLICY.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/CONTENT-POLICY.md)).

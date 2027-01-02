@@ -3,7 +3,7 @@ title: "Editing modes"
 description: "For a field that is not a whole document, such as a title or a short comment, give the editor a mode."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from guides/editing-modes.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from guides/editing-modes.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 For a field that is not a whole document, such as a title or a short comment, give the editor a `mode`.
 

@@ -3,7 +3,7 @@ title: "Options"
 description: "Every option the standard editor takes, with its type and whether it is stable."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/options.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/options.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 What `createEditor` takes, and so `<rte-editor>`, the framework wrappers and the compat packages. Each option is `stable` or `experimental`: see [Stability](/docs/rte/stability/).
 

@@ -3,7 +3,7 @@ title: "Forms and validation"
 description: "<rte-editor> is a form-associated custom element: it takes part in a <form> the way a text field does."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from recipes/forms-and-validation.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from recipes/forms-and-validation.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 `<rte-editor>` is a form-associated custom element: it takes part in a `<form>` the way a text field does. It submits its HTML under its
 `name`, resets to its starting content with the form, is restored after Back, honors `disabled`, and with `required` an empty document is
@@ -45,9 +45,9 @@ field.addEventListener("input", () => { if (!message.hidden && field.validity.va
   `validity` still work, the message is yours (in your language, in your style), and `role="alert"` makes it speak.
 - **Move the focus to the editor.** `field.focus()` puts the caret in the editing surface, so a keyboard user is where the problem is.
 - **What is submitted** is the editor's HTML, the same string `getHtml()` gives, under the element's `name`. A server must clean it
-  before it stores it ([CONTENT-POLICY.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/CONTENT-POLICY.md)); a `required` check in the browser is a courtesy, not a rule.
+  before it stores it ([CONTENT-POLICY.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/CONTENT-POLICY.md)); a `required` check in the browser is a courtesy, not a rule.
 - **Reset and restore.** `form.reset()` goes back to the content the editor started with, and is not reported as a change.
 - **Length.** `maxlength` refuses typing and pasting past it, so there is no invalid state for it; a count is for you to show.
 
-For a framework's own form handling, see [the React, Vue, Svelte, Angular and jQuery wrappers](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/EVENTS.md#where-each-one-is-per-package);
+For a framework's own form handling, see [the React, Vue, Svelte, Angular and jQuery wrappers](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/EVENTS.md#where-each-one-is-per-package);
 Angular's `ngModel` and reactive forms are in `@rathkit/rte-angular/forms`.

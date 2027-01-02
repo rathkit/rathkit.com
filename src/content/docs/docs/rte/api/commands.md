@@ -3,9 +3,9 @@ title: "Commands"
 description: "Every named command of the editor, with what it takes and whether it is stable."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/commands.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/commands.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
-Everything the editor does to a document is a named command: `editor.commands.run(name, argument)`. Each is `stable` or `experimental`: see [Stability](/docs/rte/stability/). The descriptions are the ones in [Commands](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/COMMANDS.md).
+Everything the editor does to a document is a named command: `editor.commands.run(name, argument)`. Each is `stable` or `experimental`: see [Stability](/docs/rte/stability/). The descriptions are the ones in [Commands](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/COMMANDS.md).
 
 | Command | Status | Takes | What it does |
 | --- | --- | --- | --- |

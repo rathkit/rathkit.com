@@ -3,14 +3,14 @@ title: "Saving and loading"
 description: "The editor keeps nothing anywhere: no localStorage, no cookies, no requests of its own."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from recipes/saving-and-loading.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from recipes/saving-and-loading.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 The editor keeps nothing anywhere: no `localStorage`, no cookies, no requests of its own. A document goes in as HTML and comes out as HTML,
 and what to do between is yours. This page loads a note from a server, saves it as it is edited, and says what to do when the save fails.
 
-The server side of it is one route that takes HTML and stores it. [SERVER.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/SERVER.md) has a ready-made one that cleans the HTML before
+The server side of it is one route that takes HTML and stores it. [SERVER.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/SERVER.md) has a ready-made one that cleans the HTML before
 it is stored, and that is the route to use: **a server must clean what it is sent**, because the editor's own cleaning runs in a browser
-that anyone can bypass. See [CONTENT-POLICY.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/CONTENT-POLICY.md).
+that anyone can bypass. See [CONTENT-POLICY.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/CONTENT-POLICY.md).
 
 ```js page:saving
 import { createEditor } from "@rathkit/rte-core/standard";
@@ -68,5 +68,5 @@ editor.on("blur", () => { clearTimeout(timer); void save(); }); // and when the 
 ## Other formats
 
 HTML is what the editor reads and writes everywhere, and it is the one to store. Markdown is a separate entry point
-(`@rathkit/rte-core/markdown`, see [MARKDOWN.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/MARKDOWN.md)), and a document stored as Markdown loses what Markdown cannot say: colors,
-alignment, merged cells. [EXPORT.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/EXPORT.md) lists what each format keeps.
+(`@rathkit/rte-core/markdown`, see [MARKDOWN.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/MARKDOWN.md)), and a document stored as Markdown loses what Markdown cannot say: colors,
+alignment, merged cells. [EXPORT.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/EXPORT.md) lists what each format keeps.

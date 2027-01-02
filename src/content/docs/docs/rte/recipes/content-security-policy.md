@@ -3,7 +3,7 @@ title: "A strict content security policy"
 description: "The editor runs under a policy that allows no inline script, no eval and no scripts from anywhere but your own site."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from recipes/content-security-policy.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from recipes/content-security-policy.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 The editor runs under a policy that allows no inline script, no `eval` and no scripts from anywhere but your own site. It needs one
 thing a strict policy usually withholds: **inline style attributes**, because the formatting in a document (a text color, an alignment, a
@@ -40,7 +40,7 @@ Content-Security-Policy:
 - **`connect-src`** is for your own `upload` and save functions; the editor makes no request itself.
 - **Embeds.** If you enable the embeds plugin, add `frame-src` with the providers you allow and no more, for example
   `frame-src https://www.youtube-nocookie.com https://player.vimeo.com`. The policy is the real guard here: the plugin refuses other
-  addresses, and the browser refuses a frame the policy does not list ([EMBEDS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/EMBEDS.md)).
+  addresses, and the browser refuses a frame the policy does not list ([EMBEDS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/EMBEDS.md)).
 - **Trusted Types** (`require-trusted-types-for 'script'`) is not part of the checked policy. Say so to anyone who asks.
 
 ## Sending it with a page

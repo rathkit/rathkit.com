@@ -3,7 +3,7 @@ title: "Collapsible sections"
 description: "A section has a summary that always shows, and content that opens and closes."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from guides/collapsible-sections.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from guides/collapsible-sections.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 A section has a summary that always shows, and content that opens and closes. It is saved as `<details>` and `<summary>`, so it also works on a page with no editor.
 

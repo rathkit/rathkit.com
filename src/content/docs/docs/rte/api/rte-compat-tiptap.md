@@ -3,7 +3,7 @@ title: "@rathkit/rte-compat-tiptap"
 description: "Moves a page off Tiptap in steps: builds the editor from a Tiptap settings object and answers its methods and events, with a table of what each one comes to."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/rte-compat-tiptap.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/rte-compat-tiptap.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 `@rathkit/rte-compat-tiptap` {{rte}}
 

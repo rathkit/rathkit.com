@@ -17,12 +17,12 @@
   },
   "devDependencies": {
     "@astrojs/starlight": "0.42.6",
-    "@rathkit/rte-core": "0.8.0-beta.1",
-    "@rathkit/rte-element": "0.8.0-beta.1",
-    "@rathkit/rte-headless": "0.8.0-beta.1",
-    "@rathkit/rte-icons": "0.8.0-beta.1",
-    "@rathkit/rte-themes": "0.8.0-beta.1",
-    "@rathkit/rte-ui": "0.8.0-beta.1",
+    "@rathkit/rte-core": "0.8.0-beta.2",
+    "@rathkit/rte-element": "0.8.0-beta.2",
+    "@rathkit/rte-headless": "0.8.0-beta.2",
+    "@rathkit/rte-icons": "0.8.0-beta.2",
+    "@rathkit/rte-themes": "0.8.0-beta.2",
+    "@rathkit/rte-ui": "0.8.0-beta.2",
     "astro": "7.4.7"
   }
 }

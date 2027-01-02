@@ -3,7 +3,7 @@ title: "@rathkit/rte-jquery"
 description: "The editor for jQuery: $(el).rteEditor(options) over the custom element, with rte:change events."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/rte-jquery.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/rte-jquery.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 `@rathkit/rte-jquery` {{rte}}
 

@@ -3,24 +3,24 @@ title: "Stability"
 description: "Which options, events, commands, element events, warning codes and style tokens are stable, and which are experimental."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from STABILITY.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from STABILITY.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 This page describes RTE {{rte}}.
 
 What a page that uses the editor can rely on, name by name: the options, the events, the commands, the events the element sends, the warning codes, and the style
-tokens. (The plugin API has its own list, in [PLUGINS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/PLUGINS.md).) Each name is `stable` or `experimental`. This page is written from
+tokens. (The plugin API has its own list, in [PLUGINS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/PLUGINS.md).) Each name is `stable` or `experimental`. This page is written from
 `tools/stability.txt`, and `pnpm check:stability` fails when the built packages, that file or this page differ, so a new, removed or
 changed name is a reviewed change.
 
 - **Stable** is the promise made for 1.0: the name stays, and so does what it takes and gives, with the rules in
-  [RELEASING.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/RELEASING.md) ("Stability of the options, events, commands and tokens"). Before 1.0 a stable name can still change in a
+  [RELEASING.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/RELEASING.md) ("Stability of the options, events, commands and tokens"). Before 1.0 a stable name can still change in a
   minor release, and the change is announced the way that section says. It is never changed in a patch release.
 - **Experimental** can change or go in any release, with a line in the changelog. Use it, and expect to read the changelog when you update.
 - A name that is on none of the lists below (an export that is not an option, an event, a command or a token) is covered by the export check,
   `pnpm check:api`, which fails when a name goes from a package: see "The compatibility check between releases".
 
 What the lists do not see: an option's shape is its own declaration with the names of other types in it, so a change inside such a type is not
-caught here; a command is its name, and what it takes is written in [COMMANDS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/COMMANDS.md); an event's payload is its declared type. Say a
+caught here; a command is its name, and what it takes is written in [COMMANDS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/COMMANDS.md); an event's payload is its declared type. Say a
 change to any of these in the changelog.
 
 <!-- stability:start -->

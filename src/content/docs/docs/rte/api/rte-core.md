@@ -3,7 +3,7 @@ title: "@rathkit/rte-core"
 description: "Document model, transforms, commands, view layer and plugin API for Rathkit RTE."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/rte-core.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/rte-core.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 `@rathkit/rte-core` {{rte}}
 

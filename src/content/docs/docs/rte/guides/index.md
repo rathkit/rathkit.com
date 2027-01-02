@@ -3,7 +3,7 @@ title: "Guides"
 description: "One short page for each thing the editor does, each with code that is run by a test."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from guides/README.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from guides/README.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 One short page for each thing the editor does, each with code that is run by a test.
 

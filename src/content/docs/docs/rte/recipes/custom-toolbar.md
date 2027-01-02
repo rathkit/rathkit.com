@@ -3,10 +3,10 @@ title: "A toolbar of your own"
 description: "There are three levels, and each is a smaller step than the next: choose what the styled toolbar shows, draw the buttons yourself and let the headless toolbar make them work, or build the whole thi..."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from recipes/custom-toolbar.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from recipes/custom-toolbar.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 There are three levels, and each is a smaller step than the next: choose what the styled toolbar shows, draw the buttons yourself and let
-the headless toolbar make them work, or build the whole thing on the commands. [UI.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/UI.md) and [HEADLESS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/HEADLESS.md) have the
+the headless toolbar make them work, or build the whole thing on the commands. [UI.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/UI.md) and [HEADLESS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/HEADLESS.md) have the
 details; this page does the second one, and the first and last in a few lines.
 
 ## 1. Choose what the styled toolbar shows
@@ -57,7 +57,7 @@ not do is draw anything: classes, icons and words are yours, and an item the edi
 
 Nothing needs the toolbar. A button of your own can call `editor.commands.run("format.bold")`, and read whether it is on and whether it
 can run with `editor.commands.state("format.bold")`, which is `{ enabled, active, value }`. `editor.commands.subscribe(name, callback)`
-tells you when that changes. The commands are listed in [COMMANDS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/COMMANDS.md).
+tells you when that changes. The commands are listed in [COMMANDS.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/COMMANDS.md).
 
 ```js page:toolbar-commands
 import { createEditor } from "@rathkit/rte-core/standard";

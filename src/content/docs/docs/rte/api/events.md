@@ -3,9 +3,9 @@ title: "Events"
 description: "What the editor reports, and the events the element sends, with the payload of each."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from api/events.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from api/events.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
-`ready` is the constructor returning, and the element's `rte-ready`; the rest are in the table. The same five are reported by every package, spelled the way its framework spells them (see [Events and options](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/EVENTS.md)).
+`ready` is the constructor returning, and the element's `rte-ready`; the rest are in the table. The same five are reported by every package, spelled the way its framework spells them (see [Events and options](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/EVENTS.md)).
 
 | Event | Status | What it is | Declared as |
 | --- | --- | --- | --- |

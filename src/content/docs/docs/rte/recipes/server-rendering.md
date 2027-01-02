@@ -3,7 +3,7 @@ title: "Server rendering"
 description: "Two different things are called server rendering, and the editor does one of them by design."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from recipes/server-rendering.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from recipes/server-rendering.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 Two different things are called server rendering, and the editor does one of them by design.
 
@@ -11,7 +11,7 @@ Two different things are called server rendering, and the editor does one of the
    is cleaned once, when it is stored, and sent as it is. This page has the code.
 2. **The editor inside a page that is rendered on a server** (Next.js, Nuxt, SvelteKit, Angular): the server sends an empty, named
    surface and the editor is made in the browser when the page loads. Every wrapper does this with no `ClientOnly` component and no
-   dynamic import of yours. That has a page of its own, with an example for each framework: [SERVER-RENDERING.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/SERVER-RENDERING.md),
+   dynamic import of yours. That has a page of its own, with an example for each framework: [SERVER-RENDERING.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/SERVER-RENDERING.md),
    and an app of each is built and run by `tools/ssr-apps`.
 
 ## Showing a document
@@ -36,7 +36,7 @@ const page = `<article class="note">${stored}</article>`;
 const again = exportHtml(importHtml(stored));
 ```
 
-- **`cleanHtml` is the server's copy of the editor's own reading.** It applies the same lists as [CONTENT-POLICY.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/CONTENT-POLICY.md)
+- **`cleanHtml` is the server's copy of the editor's own reading.** It applies the same lists as [CONTENT-POLICY.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/CONTENT-POLICY.md)
   (no script, no event handlers, no unsafe addresses) without a DOM, so it runs in Node, a worker or an edge function.
 - **Idempotent.** Cleaning what is already clean changes nothing, so it is safe to clean at both ends.
 - **Styles.** A document carries its formatting as inline styles, so a page with a strict policy needs `style-src-attr 'unsafe-inline'`
@@ -47,4 +47,4 @@ const again = exportHtml(importHtml(stored));
 
 `@rathkit/rte-core` (the model, `importHtml`, `exportHtml`, the engine and its plugins) and `@rathkit/rte-core/markdown` run in Node with
 no DOM; the element packages import in Node and do nothing until a page defines them. The list is in
-[SERVER-RENDERING.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.1/docs/SERVER-RENDERING.md#what-runs-on-a-server).
+[SERVER-RENDERING.md](https://github.com/rathkit/rte/blob/v0.8.0-beta.2/docs/SERVER-RENDERING.md#what-runs-on-a-server).

@@ -84,5 +84,7 @@ Please do not post suspected vulnerabilities in public issues.
 
 ## Published advisories
 
+- RTE: [GHSA-pjqw-4p77-rgrf](https://github.com/rathkit/rte/security/advisories/GHSA-pjqw-4p77-rgrf).
+  Upgrade to `0.8.0-beta.2` or later.
 - RTE: [GHSA-9mwr-pxj2-w3h9](https://github.com/rathkit/rte/security/advisories/GHSA-9mwr-pxj2-w3h9).
   Upgrade to `0.3.0-beta.1` or later.

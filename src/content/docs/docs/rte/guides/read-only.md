@@ -3,7 +3,7 @@ title: "Read-only and disabled"
 description: "Use read-only to show a document people can read, select and copy."
 ---
 
-<!-- Written by scripts/rte-docs-pages.mjs from guides/read-only.md at v0.8.0-beta.1. Do not edit: change it in the RTE repository and run the script again. -->
+<!-- Written by scripts/rte-docs-pages.mjs from guides/read-only.md at v0.8.0-beta.2. Do not edit: change it in the RTE repository and run the script again. -->
 
 Use **read-only** to show a document people can read, select and copy. Use **disabled** to switch the field off: it cannot be focused, and a form does not send it.
 
